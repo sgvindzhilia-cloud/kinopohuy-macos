@@ -87,7 +87,7 @@ struct HomeView: View {
                         KPRow(title: category.title, items: category.movies, seeAll: {
                             store.send(.delegate(.push(.category(category.category))))
                         }) { movie in
-                            CardView(movie: movie)
+                            CardView(movie: movie, rank: category.category == .popular ? category.movies.firstIndex { $0.id == movie.id }.flatMap { $0 < 10 ? $0 + 1 : nil } : nil)
                                 .equatable()
                         }
                     }
@@ -257,10 +257,7 @@ struct HomeView: View {
         } label: {
             Image(hi: "ellipsis")
         }
-        .menuStyle(.button)
-        .buttonStyle(KPIconButtonStyle())
-        .menuIndicator(.hidden)
-        .fixedSize()
+        .kpGlassMenu(circle: true, size: .extraLarge)
         .help("Почему это, не сегодня, не моё")
         .popover(isPresented: $whyPresented, arrowEdge: .bottom) {
             WhyThisView(titleId: id, name: name) {

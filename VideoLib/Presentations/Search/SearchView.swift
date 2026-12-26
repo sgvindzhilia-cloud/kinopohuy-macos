@@ -54,19 +54,17 @@ struct SearchView: View {
         .kpScreenBackground()
     }
 
+    /// The system's glass capsule, as wide as the page.
     private var field: some View {
-        let compact = metrics.compact
-        let radius: CGFloat = compact ? 12 : 14
-        return HStack(spacing: compact ? 10 : 12) {
+        HStack(spacing: 8) {
             Image(hi: "magnifyingglass")
-                .font(.system(size: compact ? 16 : 18, weight: .semibold))
+                .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(KP.fg55)
             TextField(text: $store.query) {
                 Text(verbatim: "Фильмы, сериалы, мультфильмы…")
-                    .foregroundStyle(KP.fg55)
             }
             .textFieldStyle(.plain)
-            .font(KP.font(compact ? 19 : 21, .semibold))
+            .font(KP.font(15))
             .foregroundStyle(KP.fg)
             .focused($fieldFocused)
             if !store.query.isEmpty {
@@ -75,15 +73,21 @@ struct SearchView: View {
                     fieldFocused = true
                 } label: {
                     Image(hi: "xmark")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(KP.fg55)
+                        .frame(width: 24, height: 24)
+                        .contentShape(Rectangle())
                 }
-                .buttonStyle(KPIconButtonStyle(diameter: 26))
+                .buttonStyle(.plain)
+                .help("Очистить")
             }
         }
-        .padding(.horizontal, compact ? 16 : 18)
-        .padding(.vertical, compact ? 10 : 12)
-        .background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(KP.surface))
-        .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(fieldFocused ? KP.fg38 : KP.line, lineWidth: 1))
-        .frame(maxWidth: compact ? 680 : 760)
+        .padding(.horizontal, 14)
+        .frame(height: 40)
+        .frame(maxWidth: .infinity)
+        .contentShape(Capsule())
+        .onTapGesture { fieldFocused = true }
+        .kpGlass(in: Capsule())
         .kpGutter()
     }
 

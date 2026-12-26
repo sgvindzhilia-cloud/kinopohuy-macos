@@ -341,10 +341,7 @@ struct PickForMeView: View {
                     } label: {
                         Image(hi: "ellipsis")
                     }
-                    .menuStyle(.button)
-                    .buttonStyle(KPIconButtonStyle(diameter: 26))
-                    .menuIndicator(.hidden)
-                    .fixedSize()
+                    .kpGlassMenu(circle: true)
                     .help("Не сегодня, не моё, уже смотрел")
                 }
             }

@@ -35,6 +35,7 @@ struct SettingsView: View {
             }
             .opacity(0)
         }
+        .background(KPToolbarWindow())
         .frame(minWidth: 715, idealWidth: 780, maxWidth: 1240, minHeight: 540, idealHeight: 660, maxHeight: .infinity)
         .environment(\.colorScheme, .dark)
     }

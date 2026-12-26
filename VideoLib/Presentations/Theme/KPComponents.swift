@@ -1,120 +1,5 @@
 import SwiftUI
 
-// MARK: - Poster card
-
-/// A title's poster (2:3) with its name and facts under it. Under the pointer it grows a little and gets
-/// a thin lit edge. The caller wraps it in a link or a button.
-struct KPPosterCard<Poster: View>: View {
-    var title: String?
-    var subtitle: String?
-    /// The countries that made it, on a line of its own. Empty: not known, the line's place is kept (so a row stays
-    /// even); nil: this kind of card has no such line.
-    var producer: String?
-    /// Top left: the rating («7.8»), as on the site, a dark badge.
-    var rating: String?
-    var ratingColor: Color = .black.opacity(0.62)
-    /// Top right: what it is («Сериал»), when the row mixes kinds.
-    var kind: String?
-    /// Bottom of the poster: what's new or where you are («2 сезон 5 серия»).
-    var note: String?
-    /// 0…1: watched so far, a bar along the bottom.
-    var progress: Double?
-    /// nil: the size tier's card width.
-    var width: CGFloat?
-    /// Height over width: 1.5 for a poster, 0.6 for a collection's wide cover.
-    var aspect: CGFloat = 1.5
-    /// false: it doesn't grow or ring under the pointer (a card dimmed by «Скрыть» or «Не моё», under its note).
-    var interactive = true
-    @ViewBuilder var poster: () -> Poster
-
-    @State private var hover = false
-    @Environment(\.kpMetrics) private var metrics
-    @Environment(\.kpScrollState) private var scrollState
-
-    var body: some View {
-        let width = width ?? metrics.card
-        VStack(alignment: .leading, spacing: 8) {
-            poster()
-                .frame(width: width, height: width * aspect)
-                .scaleEffect(KPDemo.posterScale, anchor: .top)
-                .clipShape(RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous))
-                .overlay(alignment: .topLeading) {
-                    if let rating {
-                        KPBadge(text: rating, color: ratingColor).padding(7)
-                    }
-                }
-                .overlay(alignment: .topTrailing) {
-                    if let kind {
-                        KPBadge(text: kind).padding(7)
-                    }
-                }
-                .overlay(alignment: .bottom) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        if let note {
-                            KPBadge(text: note, color: .black.opacity(0.7))
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        if let progress {
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(Color.white.opacity(0.25))
-                                Capsule().fill(KP.fg)
-                                    .frame(width: max(6, (width - 16) * min(1, max(0, progress))))
-                            }
-                            .frame(height: 4)
-                        }
-                    }
-                    .padding(8)
-                }
-                .overlay {
-                    RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous)
-                        .strokeBorder(.white.opacity(0.35), lineWidth: 1)
-                        .opacity(lifted ? 1 : 0)
-                }
-                .scaleEffect(lifted ? 1.05 : 1, anchor: .bottom)
-
-            if title != nil || subtitle != nil || producer != nil {
-                VStack(alignment: .leading, spacing: 3) {
-                    if let title {
-                        Text(verbatim: title)
-                            .font(KP.font(metrics.cardTitle, .semibold))
-                            .foregroundStyle(hover ? KP.fg : KP.fg80)
-                            .lineLimit(2)
-                    }
-                    if let subtitle {
-                        Text(verbatim: subtitle)
-                            .font(KP.font(metrics.cardSubtitle))
-                            .foregroundStyle(KP.fg55)
-                            .lineLimit(1)
-                    }
-                    if let producer, !producer.isEmpty {
-                        Text(verbatim: "Пр-во: \(producer)")
-                            .font(KP.font(metrics.cardSubtitle))
-                            .foregroundStyle(KP.fg55)
-                            .lineLimit(1)
-                            .help("Производство: \(producer)")
-                    }
-                }
-                .frame(width: width, height: metrics.captionHeight + (producer == nil ? 0 : 18), alignment: .topLeading) // every row the same height
-            }
-        }
-        .frame(width: width)
-        .animation(.spring(response: 0.32, dampingFraction: 0.72), value: interactive)
-        .contentShape(Rectangle())
-        .onHover { inside in
-            // Cards gliding under a still pointer while scrolling don't light up (leaving always counts).
-            if inside, scrollState?.isScrolling == true { return }
-            hover = inside
-        }
-        .animation(.spring(response: 0.32, dampingFraction: 0.72), value: hover)
-        .zIndex(hover ? 1 : 0)
-    }
-
-    /// Grown, ringed and shadowed: under the pointer, unless it's a card that stays still.
-    private var lifted: Bool {
-        hover && interactive
-    }
-}
-
 /// A grey poster-sized block while a row or a grid loads.
 struct KPPosterPlaceholder: View {
     var width: CGFloat?
@@ -122,13 +7,9 @@ struct KPPosterPlaceholder: View {
 
     var body: some View {
         let width = width ?? metrics.card
-        VStack(alignment: .leading, spacing: 8) {
-            RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous)
-                .fill(KP.surface)
-                .frame(width: width, height: width * 1.5)
-            RoundedRectangle(cornerRadius: 4).fill(KP.surface).frame(width: width * 0.7, height: 12)
-            RoundedRectangle(cornerRadius: 4).fill(KP.surface).frame(width: width * 0.45, height: 10)
-        }
+        RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous)
+            .fill(KP.surface)
+            .frame(width: width, height: width * 1.5)
         .phaseAnimator([1.0, 0.55]) { view, opacity in
             view.opacity(opacity)
         } animation: { _ in
@@ -150,8 +31,6 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
     var spacing: CGFloat?
     /// «Все»: the row's full list.
     var seeAll: (() -> Void)?
-    /// Cards with a name under the picture (the arrows centre on the picture above it); false for tiles.
-    var captioned = true
     /// Where the row opens (e.g. just before the episode you're on); nil: at its start.
     var startAt: Item.ID?
     @ViewBuilder var card: (Item) -> Card
@@ -208,7 +87,6 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
                 }
                 .padding(.leading, 10 + inset)
                 .padding(.trailing, 10)
-                .padding(.bottom, captioned ? metrics.captionHeight + 8 : 0) // centred on the posters, not the names under them
                 .opacity(hover && items.count > perPage ? 1 : 0)
                 .animation(.easeOut(duration: 0.15), value: hover)
             }
@@ -335,7 +213,6 @@ struct KPHero<Art: View, Actions: View>: View {
                         .scaleEffect(8)
                         .frame(width: w, height: h)
                         .opacity(0.8)
-                        // It reaches the window's left edge, so the glass sidebar has the picture's colours to bend.
                         .mask {
                             LinearGradient(stops: KP.easedStops(.black, from: 0.75, to: 1, start: 0, end: 0.6), startPoint: .leading, endPoint: .trailing)
                         }
@@ -365,6 +242,15 @@ struct KPHero<Art: View, Actions: View>: View {
                 .overlay {
                     // A breath of grain: dark gradients on an 8-bit screen otherwise step in visible bands.
                     KPDither()
+                }
+            }
+            .clipped()
+            // Mirrored and blurred past its own edge, under the glass sidebar.
+            .viewModifier { view in
+                if #available(macOS 26.0, *) {
+                    view.backgroundExtensionEffect()
+                } else {
+                    view
                 }
             }
 
@@ -468,7 +354,6 @@ struct KPHero<Art: View, Actions: View>: View {
         }
         .frame(height: height ?? (details ? metrics.heroDetails : metrics.heroHome))
         .frame(maxWidth: .infinity)
-        .clipped()
         .onAppear {
             withAnimation(.easeOut(duration: 2.4)) { settled = true }
             if entrance, !entered {

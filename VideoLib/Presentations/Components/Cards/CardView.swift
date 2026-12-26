@@ -6,6 +6,7 @@ struct CardView: View {
     private let fixedWidth: CGFloat?
     private let onOpen: (() -> Void)?
     private let feedbackMenu: Bool
+    private let rank: Int?
 
     @Environment(\.kpMetrics) private var metrics
     @Environment(\.kpNavigate) private var navigate
@@ -14,14 +15,16 @@ struct CardView: View {
 
     /// reservesSpace: kept for the callers; every card now keeps two lines for its name. width: nil is the size tier's.
     /// onOpen: runs as the card opens its title (search remembers the query that led there).
+    /// rank: its place in a top («Популярное»), a large number on the poster.
     /// feedbackMenu: right-click «Не моё · Скрыть · Уже смотрел · Не сегодня»; by default on, except on draggable cards
     /// (a bookmarks folder), whose caller puts its own menu on them and an inner one would hide it.
-    init(movie: MovieSimple, draggable: Bool = false, reservesSpace _: Bool = false, width: CGFloat? = nil, feedbackMenu: Bool? = nil, onOpen: (() -> Void)? = nil) {
+    init(movie: MovieSimple, draggable: Bool = false, reservesSpace _: Bool = false, width: CGFloat? = nil, feedbackMenu: Bool? = nil, rank: Int? = nil, onOpen: (() -> Void)? = nil) {
         self.movie = movie
         self.draggable = draggable
         fixedWidth = width
         self.feedbackMenu = feedbackMenu ?? !draggable
         self.onOpen = onOpen
+        self.rank = rank
     }
 
     /// How far this Mac got into it, for a film only: a series' row is its last episode played here, which may be long
@@ -78,6 +81,7 @@ struct CardView: View {
             title: movie.name,
             subtitle: caption.subtitle,
             producer: caption.producer,
+            rank: rank,
             rating: movie.cat?.rating.map(KP.ratingText),
             ratingColor: movie.cat?.rating.map(KP.ratingColor) ?? .black.opacity(0.62),
             note: movie.info?.title,
@@ -99,6 +103,6 @@ struct CardView: View {
 
 extension CardView: Equatable {
     nonisolated static func == (lhs: CardView, rhs: CardView) -> Bool {
-        lhs.movie.id == rhs.movie.id
+        lhs.movie.id == rhs.movie.id && lhs.rank == rhs.rank
     }
 }

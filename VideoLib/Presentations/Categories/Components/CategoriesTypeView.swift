@@ -1,20 +1,13 @@
 import SwiftUI
 
-/// One kind of title in «Каталог»: its genres as capsules, and «Лучшие» for a genre and a year.
+/// One kind of title in «Каталог»: its genres as capsules.
 struct CategoriesTypeView: View {
     private let type: MovieType
 
-    init?(type: MovieType) {
+    init(type: MovieType) {
         self.type = type
-
-        guard let genre = type.best.genres.first, let year = type.best.years.first else { return nil }
-
-        bestGenre = genre
-        bestYear = year
     }
 
-    @State private var bestGenre: MovieGenre
-    @State private var bestYear: MovieYear
     @Environment(\.kpMetrics) private var metrics
 
     var body: some View {
@@ -38,45 +31,6 @@ struct CategoriesTypeView: View {
                     GenreChip(genre: genre)
                 }
             }
-
-            HStack(spacing: 10) {
-                Image(hi: "trophy.fill")
-                    .foregroundStyle(KP.sun)
-                Text(verbatim: type.best.name)
-                    .font(KP.font(14, .semibold))
-                    .foregroundStyle(KP.fg80)
-
-                Picker(selection: $bestGenre) {
-                    ForEach(type.best.genres) { genre in
-                        Text(genre.name).tag(genre)
-                    }
-                } label: {
-                    EmptyView()
-                }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-
-                Picker(selection: $bestYear) {
-                    ForEach(type.best.years) { year in
-                        Text(year.name).tag(year)
-                    }
-                } label: {
-                    EmptyView()
-                }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-
-                KPRouteLink(route: .list(.init(name: type.name, listId: bestGenre.genreId + (bestYear.year != 0 ? "\(bestYear.year)/" : "")))) {
-                    Text(verbatim: "Показать")
-                }
-                .buttonStyle(KPSecondaryButtonStyle(size: 13))
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(KP.surface))
-            .fixedSize()
         }
         .kpGutter()
     }

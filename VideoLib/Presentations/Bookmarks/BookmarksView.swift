@@ -133,10 +133,7 @@ struct BookmarksView: View {
         } label: {
             Label("Фильтры", image: "hi.line.3.horizontal.decrease")
         }
-        .menuStyle(.button)
-        .buttonStyle(KPSecondaryButtonStyle(size: 13))
-        .menuIndicator(.hidden)
-        .fixedSize()
+        .kpGlassMenu()
         .disabled(store.movies.isLoading || store.selectedBookmark == nil)
     }
 }

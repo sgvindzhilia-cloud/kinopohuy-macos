@@ -95,7 +95,7 @@ struct WatchOptionsView: View {
                     let slots = season.episodes.map(EpisodeSlot.released) + schedule.announced(after: season).map(EpisodeSlot.announced)
                     // Opens at the episode you're on (one before it shows too), not at the season's first.
                     let currentIndex = slots.firstIndex { if case let .released(episode) = $0 { episode == store.selectedEpisode } else { false } }
-                    KPRow(title: "", items: slots, itemWidth: metrics.episodeTile.width, spacing: 12, captioned: false, startAt: currentIndex.map { slots[max(0, $0 - 1)].id }) { slot in
+                    KPRow(title: "", items: slots, itemWidth: metrics.episodeTile.width, spacing: 12, startAt: currentIndex.map { slots[max(0, $0 - 1)].id }) { slot in
                         switch slot {
                         case let .released(episode):
                             EpisodeTile(

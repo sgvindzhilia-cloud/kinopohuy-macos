@@ -12,8 +12,6 @@ struct ContentView: View {
 
     @Default(.isLoggedIn) private var isLoggedIn
     @Default(.mirror) private var mirror
-    @Default(.isUserPremium) private var isUserPremium
-    @Default(.snow) private var snow
     @Default(.showLogo) private var showLogo
 
     @Bindable private var ui = AppUI.shared
@@ -21,9 +19,34 @@ struct ContentView: View {
 
     private var visibleTabs: [Tabs] { Tabs.barOrder.filter { isLoggedIn || !$0.needAccount } }
 
-    /// The sections switch in place beside the glass sidebar; a title, list or person opened from one is pushed on the
-    /// shared stack (the system toolbar is hidden: back, sections and the account float over the page).
+    /// The system's split view: the glass sidebar and, beside it, the open section; a title, list or person opened from
+    /// one is pushed on the shared stack.
     private var shell: some View {
+        NavigationSplitView(columnVisibility: .constant(.all)) {
+            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select) {
+                if showLogo {
+                    KPLogo(height: 18, sun: Image(.kinoPohuySun))
+                        .padding(.leading, 6)
+                        .padding(.bottom, 8)
+                }
+            } tools: {
+                sidebarTools
+            } account: {
+                sidebarAccount
+            }
+            .navigationSplitViewColumnWidth(min: 210, ideal: 230, max: 280)
+            .toolbar(removing: .sidebarToggle)
+        } detail: {
+            pages
+        }
+        .background(KPToolbarWindow())
+        .frame(minWidth: 1100, minHeight: 680)
+        .kpMetricsFromWindow()
+        .environment(\.kpScrollState, scrollState)
+        .environment(\.kpWatchHistory, KPWatchHistory(byId: Dictionary(watchHistory.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })))
+    }
+
+    private var pages: some View {
         ZStack(alignment: .topLeading) {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
                 root(for: store.selectedTab)
@@ -34,7 +57,6 @@ struct ContentView: View {
                 PathView(store: store)
                     .kpScreenChrome()
             }
-            .environment(\.kpLeadingInset, KP.sidebarInset)
             .environment(\.kpNavigate, KPNavigateAction(id: ObjectIdentifier(pageFade)) { [store, pageFade] route in
                 pageFade.run(key: route) { store.send(.pushRoute(route)) }
             })
@@ -50,34 +72,31 @@ struct ContentView: View {
                 .opacity(pageFade.cover)
                 .ignoresSafeArea()
                 .allowsHitTesting(pageFade.blocking)
+        }
+        .ignoresSafeArea(edges: .top)
+        .background(KP.bg.ignoresSafeArea())
+        .toolbar { backItem }
+        .toolbar(removing: .title)
+        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+    }
 
-            // The window has no title bar: it's moved by this strip along the top.
-            Color.clear
-                .frame(height: 28)
-                .contentShape(Rectangle())
-                .gesture(WindowDragGesture())
-                .allowsWindowActivationEvents(true)
+    /// «Назад» in the window's toolbar; its own glass, so nothing is drawn while there's nowhere to go.
+    @ToolbarContentBuilder
+    private var backItem: some ToolbarContent {
+        if #available(macOS 26.0, *) {
+            ToolbarItem(placement: .navigation) { backButton }
+                .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .navigation) { backButton }
+        }
+    }
 
-            KPBackButton(canGoBack: !store.path.isEmpty) {
-                pageFade.run {
-                    if let last = store.path.ids.last { store.send(.path(.popFrom(id: last))) }
-                }
-            }
-            .padding(.leading, KP.sidebarInset + KP.gutter)
-            .padding(.top, 14)
-
-            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select) {
-                sidebarHeader
-            } tools: {
-                sidebarTools
+    private var backButton: some View {
+        KPBackButton(canGoBack: !store.path.isEmpty) {
+            pageFade.run {
+                if let last = store.path.ids.last { store.send(.path(.popFrom(id: last))) }
             }
         }
-        .ignoresSafeArea()
-        .background(KP.bg)
-        .frame(minWidth: 1100, minHeight: 680)
-        .kpMetricsFromWindow()
-        .environment(\.kpScrollState, scrollState)
-        .environment(\.kpWatchHistory, KPWatchHistory(byId: Dictionary(watchHistory.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })))
     }
 
     /// A section: switch to it, or back to its start if it's the one open.
@@ -98,51 +117,28 @@ struct ContentView: View {
         }
     }
 
-    /// The logo if it's on, the account, the days of premium left.
+    /// At the sidebar's foot, as in the TV app: the account, or «Войти».
     @ViewBuilder
-    private var sidebarHeader: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if showLogo {
-                KPLogo(height: 18, sun: Image(.kinoPohuySun))
-                    .padding(.leading, 8)
-                    .padding(.bottom, 4)
-            }
-
-            if isLoggedIn {
-                Menu {
-                    Button("Выйти из аккаунта") {
-                        store.isSignOutPresented = true
-                    }
-                } label: {
-                    Label("Профиль", image: "hi.person.fill")
+    private var sidebarAccount: some View {
+        if isLoggedIn {
+            Menu {
+                Button("Выйти из аккаунта") {
+                    store.isSignOutPresented = true
                 }
-                .menuStyle(.button)
-                .menuIndicator(.hidden)
-                .buttonStyle(KPSidebarRowStyle())
-                .help("Аккаунт")
-            } else {
-                Button {
-                    store.send(.signInTapped)
-                } label: {
-                    Label("Войти", image: "hi.person.fill")
-                }
-                .buttonStyle(KPSidebarRowStyle())
+            } label: {
+                Label("Профиль", image: "hi.person.fill")
             }
-
-            if let isUserPremium, !KPDemo.isOn {
-                Link(destination: mirror.appending(path: "payments", directoryHint: .notDirectory)) {
-                    Label {
-                        Text(verbatim: "Премиум · \(isUserPremium) дн.")
-                    } icon: {
-                        Image(hi: "crown.fill")
-                    }
-                    .font(KP.font(12, .semibold))
-                    .foregroundStyle(Const.premiumGradient)
-                    .padding(.leading, 12)
-                }
-                .buttonStyle(.plain)
-                .help("Дней премиума осталось")
+            .menuStyle(.button)
+            .menuIndicator(.hidden)
+            .buttonStyle(KPSidebarRowStyle())
+            .help("Аккаунт")
+        } else {
+            Button {
+                store.send(.signInTapped)
+            } label: {
+                Label("Войти", image: "hi.person.fill")
             }
+            .buttonStyle(KPSidebarRowStyle())
         }
     }
 
@@ -236,15 +232,6 @@ struct ContentView: View {
 
             if !SiteAddress.isConfigured(newMirror) {
                 isOnboardingPresented = true
-            }
-        }
-        .overlay {
-            let weekOfYear = Calendar.current.component(.weekOfYear, from: .now)
-
-            if snow, weekOfYear <= 2 || weekOfYear >= 51 {
-                SnowflakesView()
-                    .allowsHitTesting(false)
-                    .ignoresSafeArea()
             }
         }
     }

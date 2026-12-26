@@ -1,16 +1,9 @@
 import SwiftUI
 
-// The floating glass sidebar, as in the TV app: the pages run the window's whole width and slide under it.
-
-extension KP {
-    static let sidebarWidth: CGFloat = 212
-    static let sidebarMargin: CGFloat = 8
-    /// How much further right the content starts, on top of the usual gutter.
-    static let sidebarInset: CGFloat = 206
-}
+// The system's own glass sidebar (NavigationSplitView), its rows as in the TV app.
 
 extension EnvironmentValues {
-    /// The room a page leaves at its left for the sidebar; 0 where there is none (the player, other windows).
+    /// Extra room a page leaves at its left. The system's sidebar already keeps pages clear of itself: 0.
     @Entry var kpLeadingInset: CGFloat = 0
 }
 
@@ -31,8 +24,8 @@ private struct KPGutter: ViewModifier {
     }
 }
 
-/// The account at the top, the sections, then the tools.
-struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View>: View {
+/// The sections, the tools under «Ещё», the account at the foot.
+struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Account: View>: View {
     let tabs: [Tab]
     let selected: Tab
     let title: (Tab) -> String
@@ -40,82 +33,80 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View>: View 
     let select: (Tab) -> Void
     @ViewBuilder var header: () -> Header
     @ViewBuilder var tools: () -> Tools
+    @ViewBuilder var account: () -> Account
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            header()
-                .padding(.bottom, 12)
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 0) {
+                header()
 
-            ForEach(tabs) { tab in
-                Button {
-                    select(tab)
-                } label: {
-                    Label(title(tab), image: "hi." + (symbol(tab)))
+                heading("Смотреть")
+
+                ForEach(tabs) { tab in
+                    Button {
+                        select(tab)
+                    } label: {
+                        Label(title(tab), image: "hi." + symbol(tab))
+                    }
+                    .buttonStyle(KPSidebarRowStyle(selected: tab == selected))
+                    .accessibilityAddTraits(tab == selected ? .isSelected : [])
                 }
-                .buttonStyle(KPSidebarRowStyle(selected: tab == selected))
+
+                heading("Ещё")
+                    .padding(.top, 14)
+
+                tools()
             }
-
-            Text(verbatim: "Ещё")
-                .font(KP.font(11, .semibold))
-                .foregroundStyle(KP.fg55)
-                .padding(.leading, 10)
-                .padding(.top, 18)
-                .padding(.bottom, 4)
-
-            tools()
-
-            Spacer(minLength: 0)
+            .padding(.horizontal, 10)
         }
-        .padding(.horizontal, 8)
-        .padding(.top, 44) // the traffic lights
-        .padding(.bottom, 12)
-        .frame(width: KP.sidebarWidth)
-        .frame(maxHeight: .infinity)
-        .background {
-            // The window has no title bar: the sidebar's empty parts move it.
-            Color.clear
-                .contentShape(Rectangle())
-                .gesture(WindowDragGesture())
-                .allowsWindowActivationEvents(true)
+        .scrollIndicators(.never)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            account()
+                .padding(10)
         }
-        .kpGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .padding(KP.sidebarMargin)
+    }
+
+    private func heading(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(KP.font(11, .semibold))
+            .foregroundStyle(KP.fg55)
+            .padding(.leading, 6)
+            .frame(height: 28)
     }
 }
 
-/// A sidebar's row: the open section is white with dark text.
+/// A sidebar's row, on the TV app's measures: 32 pt tall, the open section on the system's blue.
 struct KPSidebarRowStyle: ButtonStyle {
     var selected = false
 
     func makeBody(configuration: Configuration) -> some View {
         KPHoverable { hover in
             configuration.label
-                .labelStyle(KPSidebarLabelStyle())
-                .font(KP.font(13, selected ? .semibold : .regular))
-                .foregroundStyle(selected ? KP.ink : hover ? KP.fg : KP.fg80)
+                .labelStyle(KPSidebarLabelStyle(selected: selected))
+                .font(KP.font(13, .medium))
+                .foregroundStyle(selected ? Color.white : KP.fg80)
                 .lineLimit(1)
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .frame(height: 32)
                 .background {
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(selected ? KP.fg : hover ? KP.chip : Color.clear)
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(selected ? Color(nsColor: .systemBlue) : configuration.isPressed ? KP.chipStrong : hover ? KP.chip : Color.clear)
                 }
                 .contentShape(Rectangle())
-                .scaleEffect(configuration.isPressed ? 0.97 : 1)
-                .animation(.snappy(duration: 0.15), value: hover)
-                .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
         }
     }
 }
 
 private struct KPSidebarLabelStyle: LabelStyle {
+    let selected: Bool
+
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 9) {
             configuration.icon
-                .font(.system(size: 11.5, weight: .semibold))
-                .frame(width: 24, height: 24)
-                .background(Circle().fill(Color.gray.opacity(0.25)))
+                .font(.system(size: 16))
+                .foregroundStyle(selected ? Color.white : KP.fg55)
+                .frame(width: 22)
             configuration.title
         }
     }
@@ -144,6 +135,27 @@ struct KPBackButton: View {
         // Its own transaction: the page fade swaps the stack with animations off, which would make it pop.
         .onChange(of: canGoBack, initial: true) {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { shown = canGoBack }
+        }
+    }
+}
+
+/// Gives a window the system's tall toolbar strip even while nothing is in it: the close buttons then stand inside the
+/// sidebar and the window gets its large corners, as in the TV app and System Settings.
+struct KPToolbarWindow: NSViewRepresentable {
+    func makeNSView(context _: Context) -> NSView { Probe() }
+    func updateNSView(_: NSView, context _: Context) {}
+
+    private final class Probe: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard let window else { return }
+            DispatchQueue.main.async { @MainActor in
+                window.styleMask.insert(.fullSizeContentView)
+                window.titlebarAppearsTransparent = true
+                window.titlebarSeparatorStyle = .none
+                if window.toolbar == nil { window.toolbar = NSToolbar() }
+                window.toolbarStyle = .unified
+            }
         }
     }
 }

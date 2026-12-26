@@ -36,13 +36,13 @@ jobs:
       - name: Pictures of the app
         continue-on-error: true
         run: |
+          shot() { screencapture -x -t png "$RUNNER_TEMP/$1.png"; sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$1.png" --out "$RUNNER_TEMP/$1.jpg" >/dev/null; echo "@@BEGIN$1"; base64 -i "$RUNNER_TEMP/$1.jpg" -b 2000; echo "@@END$1"; }
           defaults write com.kinopohuy.mac AppleLanguages -array ru
-          open "/Applications/КиноПохуй.app"; sleep 15
-          screencapture -x -t png "$RUNNER_TEMP/1.png"
+          defaults write com.kinopohuy.mac mirror -string '"https://example.com/"'
+          open "/Applications/КиноПохуй.app"; sleep 15; shot 1
           osascript -e 'tell application "System Events" to keystroke "," using command down' || true
-          sleep 4
-          screencapture -x -t png "$RUNNER_TEMP/2.png"
-          for n in 1 2; do
-            sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$n.png" --out "$RUNNER_TEMP/$n.jpg" >/dev/null
-            echo "@@BEGIN$n"; base64 -i "$RUNNER_TEMP/$n.jpg" -b 2000; echo "@@END$n"
-          done
+          sleep 4; shot 2
+          osascript -e 'tell application "КиноПохуй" to quit' || true
+          cd VideoLib/Presentations/Theme
+          xcrun swiftc -swift-version 5 -parse-as-library -target arm64-apple-macos26.0 KP.swift KPMetrics.swift KPGlass.swift KPSidebar.swift KPScrollState.swift KPDemo.swift KPPosterCard.swift ../../../scripts/cards/Sample.swift -o "$RUNNER_TEMP/cards" 2>&1 | grep error: | head -20 || true
+          "$RUNNER_TEMP/cards" & sleep 6; shot 3; kill $! || true

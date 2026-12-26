@@ -13,7 +13,6 @@ struct GeneralSettings: View {
     @Default(.isLoggedIn) private var isLoggedIn
     @Default(.isUserPremium) private var isUserPremium
     @Default(.showLogo) private var showLogo
-    @Default(.snow) private var snow
     @Default(.recentSearches) private var recentSearches
 
     @Dependency(\.appRouter) private var appRouter
@@ -54,8 +53,7 @@ struct GeneralSettings: View {
         }
 
         SettingsGroup(title: "Вид") {
-            SettingsToggle(title: "Логотип и название в боковом меню", subtitle: "Выключено: меню начинается сразу с профиля", isOn: $showLogo)
-            SettingsToggle(title: "Снег на Новый год", subtitle: "Последние две недели декабря и первые две января", isOn: $snow)
+            SettingsToggle(title: "Логотип и название в боковом меню", subtitle: "Над разделами в боковом меню", isOn: $showLogo)
         }
 
         SettingsGroup(title: "Поиск") {

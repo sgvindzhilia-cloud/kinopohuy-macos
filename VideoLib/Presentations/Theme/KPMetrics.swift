@@ -32,9 +32,6 @@ struct KPMetrics: Equatable, Sendable {
     // Rows and cards
     var card: CGFloat
     var cardGap: CGFloat
-    var captionHeight: CGFloat
-    var cardTitle: CGFloat
-    var cardSubtitle: CGFloat
     var rowArrow: CGFloat
     /// Between a heading and what it heads.
     var stackGap: CGFloat
@@ -73,7 +70,7 @@ struct KPMetrics: Equatable, Sendable {
         compact: false,
         display: 46, displayLong: 36, pageTitle: 26, section: 17, sectionCount: 13, body: 15, facts: 13, kicker: 11, original: 15,
         heroHome: 620, heroDetails: 660, heroColumn: 660, heroBottom: 36, heroSpacing: 14,
-        card: 168, cardGap: 16, captionHeight: 51, cardTitle: 13, cardSubtitle: 11, rowArrow: 36, stackGap: 12, sectionGap: 36, screenBottom: 44,
+        card: 176, cardGap: 18, rowArrow: 36, stackGap: 12, sectionGap: 36, screenBottom: 44,
         control: 36, controlFont: 13, controlPadding: 20, controlSmall: 30, topBarControl: 28, tabFont: 13.5, pillFont: 13, pillPaddingH: 14, pillPaddingV: 7,
         episodeTile: CGSize(width: 176, height: 99), episodeNumber: 34, personPhoto: 84, personColumn: 100,
         playerMain: 76, playerSkip: 52, playerTransport: 38, playerTitle: 28, playerSubtitle: 14
@@ -83,7 +80,7 @@ struct KPMetrics: Equatable, Sendable {
         compact: true,
         display: 40, displayLong: 32, pageTitle: 26, section: 17, sectionCount: 13, body: 13, facts: 13, kicker: 11, original: 15,
         heroHome: 540, heroDetails: 590, heroColumn: 640, heroBottom: 28, heroSpacing: 12,
-        card: 148, cardGap: 14, captionHeight: 49, cardTitle: 13, cardSubtitle: 11, rowArrow: 32, stackGap: 10, sectionGap: 28, screenBottom: 36,
+        card: 156, cardGap: 18, rowArrow: 32, stackGap: 10, sectionGap: 28, screenBottom: 36,
         control: 36, controlFont: 13, controlPadding: 16, controlSmall: 28, topBarControl: 28, tabFont: 13, pillFont: 13, pillPaddingH: 12, pillPaddingV: 6,
         episodeTile: CGSize(width: 160, height: 90), episodeNumber: 30, personPhoto: 72, personColumn: 88,
         playerMain: 64, playerSkip: 44, playerTransport: 34, playerTitle: 24, playerSubtitle: 13

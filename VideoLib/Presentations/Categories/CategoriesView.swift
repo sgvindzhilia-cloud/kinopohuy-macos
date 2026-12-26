@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// «Каталог»: films, series, cartoons, anime — each with its genres and the site's «лучшие» by genre and year.
+/// «Каталог»: films, series, cartoons, anime — each with its genres.
 struct CategoriesView: View {
     @Bindable var store: StoreOf<CategoriesFeature>
 
@@ -14,9 +14,7 @@ struct CategoriesView: View {
 
                 if let types = store.types.data, !types.isEmpty {
                     ForEach(types) { type in
-                        if let typeView = CategoriesTypeView(type: type) {
-                            typeView.equatable()
-                        }
+                        CategoriesTypeView(type: type).equatable()
                     }
                 }
             }
