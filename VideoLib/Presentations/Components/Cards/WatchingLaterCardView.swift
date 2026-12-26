@@ -22,22 +22,6 @@ struct WatchingLaterCardView: View {
 
     private var simple: MovieSimple { movie.simple }
 
-    /// «1 сезон 7 серия (Дубляж)» → «1 сезон 7 серия · Дубляж»; a watched one says so.
-    private var note: String? {
-        if movie.watched { return L("Просмотрено") }
-        let info = movie.watchingInfo.trim()
-        guard !info.isEmpty else { return nil }
-        // The demo keeps only a series' place («1 сезон 7 серия»), never a voice-over.
-        if KPDemo.isOn {
-            let place = info.substringBefore("(").trim()
-            return place.contains("сери") ? place : nil
-        }
-        guard info.contains("(") else { return info }
-        let voice = info.substringAfter("(").substringBeforeLast(")").trim()
-        let place = info.substringBefore("(").trim()
-        return [place, voice].filter { !$0.isEmpty }.joined(separator: " · ")
-    }
-
     /// This Mac's progress, only if it's for where the site says you are: watched on, say, the TV since, a bar for an
     /// earlier episode would be wrong.
     private var progress: WatchHistory? {
@@ -48,11 +32,11 @@ struct WatchingLaterCardView: View {
         return same(entry.season, place.season) && same(entry.episode, place.episode) ? entry : nil
     }
 
-    /// «Осталось 42 мин · 12.10.2026», or «2017–2021 · 12.10.2026».
+    /// Where you are in a series («1 сезон 7 серия»), or a film's year.
     private var subtitle: String? {
-        let parts = [progress?.remainingText ?? movie.years, movie.date.replacingOccurrences(of: "-", with: ".").trim().firstLetterUppercased]
-            .filter { !$0.isEmpty }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        if let place = movie.place { return L("\(place.season) сезон \(place.episode) серия") }
+        let years = movie.years
+        return years.isEmpty ? nil : years
     }
 
     var body: some View {
@@ -60,8 +44,6 @@ struct WatchingLaterCardView: View {
             KPPosterCard(
                 title: movie.name,
                 subtitle: subtitle,
-                kind: movie.watched ? nil : movie.episodesLeft,
-                note: note,
                 progress: progress?.fraction,
                 width: fixedWidth ?? metrics.card,
                 interactive: RecCardMarks.shared.mark(movie.watchLaterId.id) == nil

@@ -176,6 +176,34 @@ struct KPIconButtonStyle: ButtonStyle {
     }
 }
 
+/// Several icons in one glass capsule (bookmark, download, share).
+struct KPIconGroup<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        HStack(spacing: 0) {
+            content()
+                .buttonStyle(KPGroupIconStyle())
+        }
+        .padding(.horizontal, 4)
+        .kpButtonGlass(in: Capsule())
+    }
+}
+
+private struct KPGroupIconStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        KPHoverable { hover in
+            configuration.label
+                .labelStyle(.iconOnly)
+                .font(.system(size: 16))
+                .foregroundStyle(hover ? KP.fg : KP.fg80)
+                .frame(width: 36, height: 36)
+                .contentShape(Rectangle())
+                .opacity(configuration.isPressed ? 0.6 : 1)
+        }
+    }
+}
+
 /// A menu's glass capsule with a name in it, as tall as the round ones.
 struct KPMenuCapsuleStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled

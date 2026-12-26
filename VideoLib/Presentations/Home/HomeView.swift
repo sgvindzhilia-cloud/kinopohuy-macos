@@ -272,7 +272,7 @@ extension MovieDetailed {
     var heroFacts: [String] {
         var facts: [String] = []
         if let year = displayYear { facts.append(year) }
-        if let countries, !countries.isEmpty { facts.append(L("Производство: ") + countries.prefix(2).map(\.name).joined(separator: ", ")) }
+        if let countries, !countries.isEmpty { facts.append(countries.prefix(2).map(\.name).joined(separator: ", ")) }
         if let genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
         if let duration, duration > 0 {
             facts.append(duration >= 60 ? L("\(duration / 60) ч \(duration % 60) мин") : L("\(duration) мин"))
@@ -340,14 +340,14 @@ private struct HeroDots: View {
     }
 }
 
-/// A card in «Новые серии»: «Новая» at the corner, the episode on the poster («5 сезон, 8 серия»), the day and the
-/// voice-over under it. A followed series that isn't in the continue list gets its poster from its page a moment later.
+/// A card in «Новые серии»: the name and the episode («5 сезон, 8 серия»); the day and the voice-over on hover. A followed
+/// series that isn't in the continue list gets its poster from its page a moment later.
 private struct NewEpisodeCardView: View {
     let episode: HomeFeature.NewEpisode
 
     var body: some View {
         KPRouteLink(route: .details(episode.simple)) {
-            KPPosterCard(title: episode.name, subtitle: episode.detail, kind: L("Новая"), note: episode.place) {
+            KPPosterCard(title: episode.name, subtitle: episode.place) {
                 ZStack {
                     KP.surface
                     Image(hi: "sparkles.tv")
@@ -360,6 +360,7 @@ private struct NewEpisodeCardView: View {
             }
         }
         .buttonStyle(.plain)
+        .help(episode.detail)
     }
 }
 

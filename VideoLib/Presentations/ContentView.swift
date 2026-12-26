@@ -20,44 +20,9 @@ struct ContentView: View {
 
     private var visibleTabs: [Tabs] { Tabs.barOrder.filter { isLoggedIn || !$0.needAccount } }
 
-    /// The system's split view: the glass sidebar and, beside it, the open section; a title, list or person opened from
-    /// one is pushed on the shared stack.
+    /// The sections switch in place beside the glass sidebar; a title, list or person opened from one is pushed on the
+    /// shared stack. Pages run the window's whole width, under the sidebar.
     private var shell: some View {
-        NavigationSplitView(columnVisibility: .constant(.all)) {
-            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select, isFullScreen: isFullScreen) {
-                if showLogo {
-                    KPLogo(height: 18, mark: Image(.appLogo))
-                        .padding(.leading, 6)
-                        .padding(.bottom, 8)
-                }
-            } tools: {
-                sidebarTools
-            } account: {
-                sidebarAccount
-            }
-            .frame(minWidth: 240)
-            .background(KPSidebarWidth(width: 250))
-            .navigationSplitViewColumnWidth(min: 250, ideal: 250, max: 320)
-            .toolbar(removing: .sidebarToggle)
-        } detail: {
-            pages
-        }
-        .background(KPToolbarWindow())
-        // In full screen the empty toolbar strip would cut the sidebar's top off: it hides, and «Назад» moves onto the page.
-        .windowToolbarFullScreenVisibility(.onHover)
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willEnterFullScreenNotification)) { note in
-            if let window = note.object as? NSWindow, window == Windows.videolib.window { isFullScreen = true }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { note in
-            if let window = note.object as? NSWindow, window == Windows.videolib.window { isFullScreen = false }
-        }
-        .frame(minWidth: 1100, minHeight: 680)
-        .kpMetricsFromWindow()
-        .environment(\.kpScrollState, scrollState)
-        .environment(\.kpWatchHistory, KPWatchHistory(byId: Dictionary(watchHistory.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })))
-    }
-
-    private var pages: some View {
         ZStack(alignment: .topLeading) {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
                 root(for: store.selectedTab)
@@ -68,6 +33,7 @@ struct ContentView: View {
                 PathView(store: store)
                     .kpScreenChrome()
             }
+            .environment(\.kpLeadingInset, KP.sidebarInset)
             .environment(\.kpNavigate, KPNavigateAction(id: ObjectIdentifier(pageFade)) { [store, pageFade] route in
                 pageFade.run(key: route) { store.send(.pushRoute(route)) }
             })
@@ -84,28 +50,41 @@ struct ContentView: View {
                 .ignoresSafeArea()
                 .allowsHitTesting(pageFade.blocking)
 
-            if isFullScreen {
-                backButton
-                    .padding(.leading, KP.gutter)
-                    .padding(.top, 14)
+            // The window has no title bar: it's moved by this strip along the top.
+            Color.clear
+                .frame(height: 28)
+                .contentShape(Rectangle())
+                .gesture(WindowDragGesture())
+                .allowsWindowActivationEvents(true)
+
+            backButton
+                .padding(.leading, KP.sidebarInset + KP.gutter)
+                .padding(.top, 14)
+
+            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select, isFullScreen: isFullScreen) {
+                if showLogo {
+                    KPLogo(height: 18, mark: Image(.appLogo))
+                        .padding(.leading, 6)
+                        .padding(.bottom, 8)
+                }
+            } tools: {
+                sidebarTools
+            } account: {
+                sidebarAccount
             }
         }
-        .ignoresSafeArea(edges: .top)
-        .background(KP.bg.ignoresSafeArea())
-        .toolbar { backItem }
-        .toolbar(removing: .title)
-        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
-    }
-
-    /// «Назад» in the window's toolbar; its own glass, so nothing is drawn while there's nowhere to go.
-    @ToolbarContentBuilder
-    private var backItem: some ToolbarContent {
-        if #available(macOS 26.0, *) {
-            ToolbarItem(placement: .navigation) { if !isFullScreen { backButton } }
-                .sharedBackgroundVisibility(.hidden)
-        } else {
-            ToolbarItem(placement: .navigation) { if !isFullScreen { backButton } }
+        .ignoresSafeArea()
+        .background(KP.bg)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willEnterFullScreenNotification)) { note in
+            if let window = note.object as? NSWindow, window == Windows.videolib.window { isFullScreen = true }
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willExitFullScreenNotification)) { note in
+            if let window = note.object as? NSWindow, window == Windows.videolib.window { isFullScreen = false }
+        }
+        .frame(minWidth: 1100, minHeight: 680)
+        .kpMetricsFromWindow()
+        .environment(\.kpScrollState, scrollState)
+        .environment(\.kpWatchHistory, KPWatchHistory(byId: Dictionary(watchHistory.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })))
     }
 
     private var backButton: some View {

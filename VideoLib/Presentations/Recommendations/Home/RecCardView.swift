@@ -8,15 +8,9 @@ extension TitleFeatures {
     /// The card's corner: Kinopoisk's rating, else IMDb's, else the site's, as the site's own cards show one.
     var cornerRating: Float? { (kpRating ?? imdbRating ?? siteRating).map(Float.init) }
 
-    /// Under the card's name: «2019 · Комедия», or the country when the genre isn't known yet.
+    /// Under the card's name: «2019 · США · Комедия».
     var cardSubtitle: String? {
-        var parts: [String] = []
-        if let year { parts.append(String(year)) }
-        if let genre = genres.first {
-            parts.append(genre)
-        } else if let country = countries.first {
-            parts.append(country)
-        }
+        let parts = [year.map { String($0) }, countries.first, genres.first].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -99,8 +93,7 @@ struct RecCardView: View {
             // A clean poster, as in the site's rows; the reason is the line under the name, where the year usually is.
             KPPosterCard(
                 title: item.title.name,
-                subtitle: item.rec.reason.short.isEmpty ? item.title.cardSubtitle : item.rec.reason.short,
-                producer: item.title.countries.prefix(2).joined(separator: ", "),
+                subtitle: item.title.cardSubtitle,
                 rating: item.title.cornerRating.map(KP.ratingText),
                 ratingColor: item.title.cornerRating.map(KP.ratingColor) ?? .black.opacity(0.62),
                 width: width

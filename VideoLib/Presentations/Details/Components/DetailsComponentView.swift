@@ -198,18 +198,15 @@ struct DetailsComponentView: View {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// «2024 · США, Великобритания · 2 ч 4 мин · закончится в 23:40 · Драма, Триллер». The age is in the kicker; the
-    /// end time comes right after the length, before the genres, so a long line cuts the genres (they are in «О
-    /// фильме» below) rather than it.
+    /// «2024 · США, Великобритания · 2 ч 4 мин · закончится в 23:40», on one line; the genres are in «О фильме» below.
     private func heroFacts(_ details: MovieDetailed) -> [String] {
         var facts: [String] = []
         if let year = details.displayYear { facts.append(year) }
-        if let countries = details.countries, !countries.isEmpty { facts.append(L("Производство: ") + countries.prefix(2).map(\.name).joined(separator: ", ")) }
+        if let countries = details.countries, !countries.isEmpty { facts.append(countries.prefix(2).map(\.name).joined(separator: ", ")) }
         if let duration = details.duration, duration > 0 {
             facts.append(duration >= 60 ? L("\(duration / 60) ч \(duration % 60) мин") : L("\(duration) мин"))
         }
         if let endsAt = endsAt(details) { facts.append(endsAt) }
-        if let genres = details.genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
         return facts
     }
 
@@ -219,7 +216,7 @@ struct DetailsComponentView: View {
         let remaining = Double(duration * 60) - (store.selection?.resumePosition ?? 0)
         guard remaining > 60 else { return nil }
         let end = Calendar.current.dateComponents([.hour, .minute], from: now.addingTimeInterval(remaining))
-        return String(format: L("закончится в %d:%02d"), end.hour ?? 0, end.minute ?? 0)
+        return String(format: L("закончится в %02d:%02d"), end.hour ?? 0, end.minute ?? 0)
     }
 
     /// «В ролях»: the directors first (signed «режиссёр»), then the cast.
@@ -395,41 +392,45 @@ struct DetailsComponentView: View {
             .disabled(store.selection?.details == nil)
         }
 
-        if isLoggedIn {
-            // A filled mark once it's in any folder.
-            let bookmarked = store.isBookmarked == true
-            Button {
-                store.send(.bookmarksTapped)
-            } label: {
-                Image(hi: bookmarked ? "bookmark.fill" : "bookmark")
-                    .contentTransition(.opacity)
-            }
-            .buttonStyle(KPIconButtonStyle())
-            .help(bookmarked ? L("Уже в закладках: изменить папки") : L("Добавить в закладки"))
-        }
-
         if store.feedback.titleId != nil {
             LikeButtons(store: store.scope(state: \.feedback, action: \.feedback))
         }
 
-        if details.available, downloader.isRunning {
-            Button {
-                store.send(.downloadTapped)
-            } label: {
-                Image(hi: "arrow.down.circle")
+        KPIconGroup {
+            if isLoggedIn {
+                // A filled mark once it's in any folder.
+                let bookmarked = store.isBookmarked == true
+                Button {
+                    store.send(.bookmarksTapped)
+                } label: {
+                    Image(hi: bookmarked ? "bookmark.fill" : "bookmark")
+                        .contentTransition(.opacity)
+                }
+                .help(bookmarked ? L("Уже в закладках: изменить папки") : L("Добавить в закладки"))
             }
-            .buttonStyle(KPIconButtonStyle())
-            .help(L("Скачать"))
-        }
 
-        if details.available, hasExternalPlayer {
-            Button {
-                store.send(.openExternalPlayerTapped)
-            } label: {
-                Image(hi: "arrow.up.forward.app")
+            if details.available, downloader.isRunning {
+                Button {
+                    store.send(.downloadTapped)
+                } label: {
+                    Image(hi: "arrow.down.circle")
+                }
+                .help(L("Скачать"))
             }
-            .buttonStyle(KPIconButtonStyle())
-            .help(L("Открыть во внешнем плеере"))
+
+            if details.available, hasExternalPlayer {
+                Button {
+                    store.send(.openExternalPlayerTapped)
+                } label: {
+                    Image(hi: "arrow.up.forward.app")
+                }
+                .help(L("Открыть во внешнем плеере"))
+            }
+
+            ShareLink(item: mirror.appending(path: store.id, directoryHint: .notDirectory)) {
+                Image(hi: "square.and.arrow.up")
+            }
+            .help(L("Поделиться"))
         }
 
         Button {
@@ -439,7 +440,6 @@ struct DetailsComponentView: View {
                 Image(hi: "bubble.left.and.bubble.right")
                 if details.commentsCount > 0 {
                     Text(verbatim: "\(details.commentsCount)")
-                        .font(KP.font(metrics.controlFont, .semibold))
                 }
             }
         }
@@ -453,12 +453,6 @@ struct DetailsComponentView: View {
                 }
             }
         #endif
-
-        ShareLink(item: mirror.appending(path: store.id, directoryHint: .notDirectory)) {
-            Image(hi: "square.and.arrow.up")
-        }
-        .buttonStyle(KPIconButtonStyle())
-        .help(L("Поделиться"))
     }
 
     // MARK: - Facts

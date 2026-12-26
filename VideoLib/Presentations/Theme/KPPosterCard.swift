@@ -5,8 +5,6 @@ import SwiftUI
 struct KPPosterCard<Poster: View>: View {
     var title: String?
     var subtitle: String?
-    /// The countries that made it, on a line of its own; empty or nil: not known.
-    var producer: String?
     /// Its place in a top («1»), large at the top left; the rating then goes to the right.
     var rank: Int?
     /// Top left: the rating («7.8»), as on the site, a dark badge.
@@ -14,8 +12,6 @@ struct KPPosterCard<Poster: View>: View {
     var ratingColor: Color = .black.opacity(0.62)
     /// Top right: what it is («Сериал»), when the row mixes kinds.
     var kind: String?
-    /// Over the name: what's new or where you are («2 сезон 5 серия»).
-    var note: String?
     /// 0…1: watched so far, a bar along the bottom.
     var progress: Double?
     /// nil: the size tier's card width.
@@ -31,7 +27,7 @@ struct KPPosterCard<Poster: View>: View {
     @Environment(\.kpScrollState) private var scrollState
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous) }
-    private var hasCaption: Bool { title != nil || subtitle != nil || note != nil }
+    private var hasCaption: Bool { title != nil || subtitle != nil }
 
     var body: some View {
         let width = width ?? metrics.card
@@ -91,12 +87,6 @@ struct KPPosterCard<Poster: View>: View {
 
     private func caption(width: CGFloat) -> some View {
         VStack(spacing: 3) {
-            if let note {
-                Text(verbatim: note)
-                    .font(KP.font(11, .medium))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .lineLimit(1)
-            }
             if let title {
                 Text(verbatim: title)
                     .font(KP.font(15, .bold))
@@ -110,13 +100,6 @@ struct KPPosterCard<Poster: View>: View {
                     .font(KP.font(11))
                     .foregroundStyle(.white.opacity(0.65))
                     .lineLimit(1)
-            }
-            if let producer, !producer.isEmpty {
-                Text(verbatim: L("Пр-во: \(producer)"))
-                    .font(KP.font(11))
-                    .foregroundStyle(.white.opacity(0.65))
-                    .lineLimit(1)
-                    .help(L("Производство: \(producer)"))
             }
             if let progress {
                 ZStack(alignment: .leading) {

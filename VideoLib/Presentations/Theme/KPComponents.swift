@@ -245,14 +245,6 @@ struct KPHero<Art: View, Actions: View>: View {
                 }
             }
             .clipped()
-            // Mirrored and blurred past its own edge, under the glass sidebar.
-            .viewModifier { view in
-                if #available(macOS 26.0, *) {
-                    view.backgroundExtensionEffect()
-                } else {
-                    view
-                }
-            }
 
             VStack(alignment: .leading, spacing: metrics.heroSpacing) {
                 VStack(alignment: .leading, spacing: metrics.heroSpacing) {
@@ -305,8 +297,7 @@ struct KPHero<Art: View, Actions: View>: View {
                                         Text(verbatim: facts.joined(separator: "  ·  "))
                                             .font(KP.font(metrics.facts, .medium))
                                             .foregroundStyle(KP.fg70)
-                                            .lineLimit(2)
-                                        .fixedSize(horizontal: false, vertical: true)
+                                            .lineLimit(1)
                                     }
                                 }
                                 .transition(.opacity)

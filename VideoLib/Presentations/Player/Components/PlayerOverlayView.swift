@@ -61,13 +61,14 @@ struct PlayerOverlayView: View {
         }
         .onAppear {
             isFullScreen = Windows.player.window?.styleMask.contains(.fullScreen) == true
-            hideTrafficLights()
+            syncTrafficLights(fullScreen: isFullScreen)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in
-            hideTrafficLights()
+            syncTrafficLights(fullScreen: false)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in
             isFullScreen = Windows.player.window?.styleMask.contains(.fullScreen) == true
+            syncTrafficLights(fullScreen: isFullScreen)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.willExitFullScreenNotification)) { _ in
             isFullScreen = false
@@ -92,10 +93,11 @@ struct PlayerOverlayView: View {
         #endif
     }
 
-    /// The system's three buttons give way to the player's own, as in the TV app (⌘W and ⌘M keep working).
-    private func hideTrafficLights() {
+    /// In a window the system's three buttons give way to the player's own, as in the TV app (⌘W and ⌘M keep working); in
+    /// full screen they are on the strip that comes down with the menu bar.
+    private func syncTrafficLights(fullScreen: Bool) {
         for button in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
-            Windows.player.window?.standardWindowButton(button)?.isHidden = true
+            Windows.player.window?.standardWindowButton(button)?.isHidden = !fullScreen
         }
     }
 
@@ -186,7 +188,7 @@ struct PlayerOverlayView: View {
             .frame(height: metrics.playerTransport)
             .kpClearGlass(in: Capsule())
         }
-        .padding(.top, 20)
+        .padding(.top, isFullScreen ? 44 : 20) // clear of that strip
         .padding(.horizontal, KP.gutter / 2) // no traffic lights here: the player has its own buttons
     }
 

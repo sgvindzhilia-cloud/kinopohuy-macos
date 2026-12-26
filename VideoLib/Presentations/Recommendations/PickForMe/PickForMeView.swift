@@ -399,7 +399,7 @@ struct PickForMeView: View {
                         Button {
                             store.send(.watch(item.titleId))
                         } label: {
-                            KPPosterCard(title: title.name, subtitle: item.reason.short.isEmpty ? title.cardSubtitle : item.reason.short, rating: title.cornerRating.map(KP.ratingText), ratingColor: title.cornerRating.map(KP.ratingColor) ?? .black.opacity(0.62), width: 132) {
+                            KPPosterCard(title: title.name, subtitle: title.cardSubtitle, rating: title.cornerRating.map(KP.ratingText), ratingColor: title.cornerRating.map(KP.ratingColor) ?? .black.opacity(0.62), width: 132) {
                                 KPRemoteImage(url: title.poster, downsample: KP.cardPosterPixels())
                             }
                         }

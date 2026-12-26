@@ -1,9 +1,17 @@
 import SwiftUI
 
-// The system's own glass sidebar (NavigationSplitView), its rows as in the TV app.
+// The floating glass sidebar, as in the TV app. Not NavigationSplitView: the system takes the window's toolbar away and
+// back as pages open, and with it the sidebar's top and the close buttons jump.
+
+extension KP {
+    static let sidebarWidth: CGFloat = 242
+    static let sidebarMargin: CGFloat = 8
+    /// How much further right the content starts, on top of the usual gutter.
+    static let sidebarInset: CGFloat = sidebarMargin + sidebarWidth - 16
+}
 
 extension EnvironmentValues {
-    /// Extra room a page leaves at its left. The system's sidebar already keeps pages clear of itself: 0.
+    /// The room a page leaves at its left for the sidebar; 0 where there is none (the player, other windows).
     @Entry var kpLeadingInset: CGFloat = 0
 }
 
@@ -31,42 +39,63 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Accoun
     let title: (Tab) -> String
     let symbol: (Tab) -> String
     let select: (Tab) -> Void
-    /// No toolbar strip above it then.
+    /// No close buttons in it then.
     var isFullScreen = false
     @ViewBuilder var header: () -> Header
     @ViewBuilder var tools: () -> Tools
     @ViewBuilder var account: () -> Account
 
     var body: some View {
-        ScrollView(.vertical) {
-            VStack(alignment: .leading, spacing: 0) {
-                header()
+        VStack(alignment: .leading, spacing: 0) {
+            KPTrafficLights()
+                .frame(width: 62, height: 16)
+                .padding(.leading, 11)
+                .opacity(isFullScreen ? 0 : 1)
+                .allowsHitTesting(!isFullScreen)
+                .frame(height: isFullScreen ? 14 : 46, alignment: .top)
+                .padding(.top, isFullScreen ? 0 : 10)
+                .clipped()
 
-                heading(L("Смотреть"))
+            ScrollView(.vertical) {
+                VStack(alignment: .leading, spacing: 0) {
+                    header()
 
-                ForEach(tabs) { tab in
-                    Button {
-                        select(tab)
-                    } label: {
-                        Label(title(tab), image: "hi." + symbol(tab))
+                    heading(L("Смотреть"))
+
+                    ForEach(tabs) { tab in
+                        Button {
+                            select(tab)
+                        } label: {
+                            Label(title(tab), image: "hi." + symbol(tab))
+                        }
+                        .buttonStyle(KPSidebarRowStyle(selected: tab == selected))
+                        .accessibilityAddTraits(tab == selected ? .isSelected : [])
                     }
-                    .buttonStyle(KPSidebarRowStyle(selected: tab == selected))
-                    .accessibilityAddTraits(tab == selected ? .isSelected : [])
+
+                    heading(L("Ещё"))
+                        .padding(.top, 14)
+
+                    tools()
                 }
-
-                heading(L("Ещё"))
-                    .padding(.top, 14)
-
-                tools()
+                .padding(.horizontal, 10)
             }
-            .padding(.horizontal, 10)
-            .padding(.top, isFullScreen ? 10 : 0)
-        }
-        .scrollIndicators(.never)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+            .scrollIndicators(.never)
+            .scrollBounceBehavior(.basedOnSize)
+
             account()
                 .padding(10)
         }
+        .frame(width: KP.sidebarWidth)
+        .frame(maxHeight: .infinity)
+        .background {
+            // The window has no title bar: the sidebar's empty parts move it.
+            Color.clear
+                .contentShape(Rectangle())
+                .gesture(WindowDragGesture())
+                .allowsWindowActivationEvents(true)
+        }
+        .kpGlass(in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(KP.sidebarMargin)
     }
 
     private func heading(_ text: String) -> some View {
@@ -201,5 +230,76 @@ struct KPSidebarWidth: NSViewRepresentable {
                 split.setPosition(width, ofDividerAt: 0)
             }
         }
+    }
+}
+
+/// The system's own close, minimise and full-screen buttons, placed in the sidebar and staying there; the window's, which
+/// the system moves about, are hidden while it isn't in full screen.
+struct KPTrafficLights: NSViewRepresentable {
+    func makeNSView(context _: Context) -> NSView { Group() }
+    func updateNSView(_: NSView, context _: Context) {}
+
+    private final class Group: NSView {
+        private static let pitch: CGFloat = 23
+        private var buttons: [NSButton] = []
+        private var observers: [any NSObjectProtocol] = []
+        private var inside = false
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            observers.forEach(NotificationCenter.default.removeObserver)
+            observers = []
+            guard let window else { return }
+
+            if buttons.isEmpty {
+                let mask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable]
+                for (index, type) in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].enumerated() {
+                    guard let button = NSWindow.standardWindowButton(type, for: mask) else { continue }
+                    button.setFrameOrigin(NSPoint(x: CGFloat(index) * Self.pitch, y: 0))
+                    addSubview(button)
+                    buttons.append(button)
+                }
+            }
+            for button in buttons { button.target = window }
+            if buttons.count == 3 { buttons[2].action = #selector(NSWindow.toggleFullScreen(_:)) }
+
+            let names: [Notification.Name] = [
+                NSWindow.didBecomeKeyNotification, NSWindow.didResignKeyNotification, NSWindow.didResizeNotification,
+                NSWindow.willEnterFullScreenNotification, NSWindow.didExitFullScreenNotification,
+            ]
+            for name in names {
+                observers.append(NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.sync(entering: name == NSWindow.willEnterFullScreenNotification) }
+                })
+            }
+            DispatchQueue.main.async { @MainActor [weak self] in self?.sync(entering: false) }
+        }
+
+        /// The window's own buttons show only in full screen, on the strip that comes down with the menu bar.
+        private func sync(entering: Bool) {
+            guard let window else { return }
+            let fullScreen = entering || window.styleMask.contains(.fullScreen)
+            for type in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
+                window.standardWindowButton(type)?.isHidden = !fullScreen
+            }
+            for button in buttons { button.needsDisplay = true }
+        }
+
+        override func updateTrackingAreas() {
+            super.updateTrackingAreas()
+            trackingAreas.forEach(removeTrackingArea)
+            addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
+        }
+
+        override func mouseEntered(with _: NSEvent) { hover(true) }
+        override func mouseExited(with _: NSEvent) { hover(false) }
+
+        private func hover(_ value: Bool) {
+            inside = value
+            for button in buttons { button.needsDisplay = true }
+        }
+
+        /// The buttons ask the view they're in whether the pointer is over any of them, to show their signs together.
+        @objc(_mouseInGroup:) private func mouseInGroup(_: NSButton) -> Bool { inside }
     }
 }

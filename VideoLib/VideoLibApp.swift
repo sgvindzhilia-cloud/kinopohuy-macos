@@ -262,7 +262,7 @@ struct VideoLibApp: App {
                 .environment(cookiesManager)
                 .preferredColorScheme(.dark) // КиноПохуй is dark, like the TV
         }
-        .windowToolbarStyle(.unified)
+        .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1440, height: 900)
         .windowResizability(.contentMinSize)
         .defaultPosition(.center)

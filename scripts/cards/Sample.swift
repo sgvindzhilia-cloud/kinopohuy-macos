@@ -15,8 +15,8 @@ struct Sample: App {
                 }
                 .padding(.horizontal, 14).frame(height: 40).kpGlass(in: Capsule())
                 HStack(spacing: 18) {
-                    KPPosterCard(title: "Северный маяк", subtitle: "2026 · Драмы", producer: "Норвегия", rank: 1, rating: "7.8") { fill(.blue, .white) }
-                    KPPosterCard(title: "Очень длинное название одного сериала", subtitle: "2025 · Фантастика", producer: "США, Канада", rating: "8.1", note: "2 сезон 5 серия") { fill(.orange, .purple) }
+                    KPPosterCard(title: "Северный маяк", subtitle: "2026 · Драмы", rank: 1, rating: "7.8") { fill(.blue, .white) }
+                    KPPosterCard(title: "Очень длинное название одного сериала", subtitle: "2025 · Фантастика", rating: "8.1") { fill(.orange, .purple) }
                     KPPosterCard(title: "Туман", subtitle: "2024 · Триллеры", kind: "Сериал", progress: 0.4) { fill(.gray, .white) }
                     KPPosterCard(title: "Комедии", kind: "128", width: 240, aspect: 0.6) { fill(.red, .yellow) }
                 }
