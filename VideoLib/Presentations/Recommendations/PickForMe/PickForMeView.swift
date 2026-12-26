@@ -73,11 +73,11 @@ struct PickForMeView: View {
     private var field: some View {
         HStack(spacing: 10) {
             Image(hi: "text.bubble")
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
             TextField(
                 "",
                 text: $store.text,
-                prompt: Text(verbatim: "Например: лёгкое на полтора часа, смотрим вдвоём").foregroundStyle(KP.fg38)
+                prompt: Text(verbatim: "Например: лёгкое на полтора часа, смотрим вдвоём").foregroundStyle(KP.fg55)
             )
             .textFieldStyle(.plain)
             .font(KP.font(15, .medium))
@@ -87,7 +87,7 @@ struct PickForMeView: View {
             if !store.text.isEmpty {
                 Text(verbatim: "⏎")
                     .font(KP.font(13, .semibold))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
             }
         }
         .padding(.horizontal, 14)
@@ -103,7 +103,7 @@ struct PickForMeView: View {
                         .foregroundStyle(KP.fg55)
                     Image(hi: "arrow.right")
                         .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                     Text(verbatim: turn.reply)
                         .foregroundStyle(KP.fg70)
                 }
@@ -340,13 +340,9 @@ struct PickForMeView: View {
                         Button("Подробнее") { store.send(.open(main.titleId)) }
                     } label: {
                         Image(hi: "ellipsis")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(KP.fg80)
-                            .frame(width: 30, height: 30)
-                            .background(Circle().fill(KP.chip))
                     }
                     .menuStyle(.button)
-                    .buttonStyle(.plain)
+                    .buttonStyle(KPIconButtonStyle(diameter: 26))
                     .menuIndicator(.hidden)
                     .fixedSize()
                     .help("Не сегодня, не моё, уже смотрел")

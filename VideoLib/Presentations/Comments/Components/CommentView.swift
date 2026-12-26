@@ -30,7 +30,7 @@ struct CommentView: View {
 
                     Text(comment.date)
                         .font(KP.font(13))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                 }
 
                 CommentTextView(text: comment.text)

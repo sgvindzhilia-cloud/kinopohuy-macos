@@ -40,7 +40,7 @@ struct AboutHero: View {
 
             Text(verbatim: AppInfo.copyright)
                 .font(KP.font(11.5, .medium))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
         }
     }
 }
@@ -100,7 +100,7 @@ struct UpstreamCredit: View {
     var body: some View {
         Text(verbatim: AppInfo.upstreamCredit)
             .font(KP.font(11.5, .medium))
-            .foregroundStyle(KP.fg38)
+            .foregroundStyle(KP.fg55)
             .textSelection(.enabled)
     }
 }

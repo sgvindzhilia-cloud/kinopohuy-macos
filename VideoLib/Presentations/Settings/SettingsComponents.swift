@@ -55,134 +55,44 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     }
 }
 
-// MARK: - Sidebar
+// MARK: - Sections and rows
 
-/// The sections down the left on a glass panel, as in the main window: the chosen one is white; ⌘1…⌘7 to jump between
-/// them.
-struct SettingsSidebar: View {
-    @Binding var selection: SettingsSection
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 10) {
-                Image(.kinoPohuySun)
-                    .resizable()
-                    .interpolation(.high)
-                    .frame(width: 30, height: 30)
-
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: "Настройки")
-                        .font(KP.font(15, .bold))
-                        .foregroundStyle(KP.fg)
-                    Text(verbatim: AppInfo.name)
-                        .font(KP.font(12, .medium))
-                        .foregroundStyle(KP.fg38)
-                }
-            }
-            .padding(.horizontal, 8)
-            .padding(.bottom, 16)
-
-            ForEach(Array(SettingsSection.shown.enumerated()), id: \.element) { index, section in
-                Button {
-                    withAnimation(.snappy(duration: 0.2)) {
-                        selection = section
-                    }
-                } label: {
-                    Label(section.title, image: "hi." + section.symbol)
-                }
-                .buttonStyle(KPSidebarRowStyle(selected: selection == section))
-                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
-            }
-
-            Spacer(minLength: 16)
-
-            Text(verbatim: AppInfo.versionLine)
-                .font(KP.font(11.5, .medium).monospacedDigit())
-                .foregroundStyle(KP.fg38)
-                .padding(.horizontal, 8)
-        }
-        .padding(.horizontal, 8)
-        .padding(.top, 44) // under the traffic lights
-        .padding(.bottom, 14)
-        .frame(maxHeight: .infinity, alignment: .top)
-        .kpGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .padding(KP.sidebarMargin)
-    }
-}
-
-// MARK: - Cards and rows
-
-/// A group of settings on a rounded card, with a quiet heading above it and a footnote below; its rows are split by
-/// hairlines.
+/// A section of the grouped form, with its heading and footnote.
 struct SettingsGroup<Content: View>: View {
     var title: String?
     var footer: String?
     @ViewBuilder var content: () -> Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        Section {
+            content()
+        } header: {
             if let title {
                 Text(verbatim: title)
-                    .font(KP.font(12, .semibold))
-                    .foregroundStyle(KP.fg55)
-                    .padding(.leading, 4)
             }
-
-            VStack(spacing: 0) {
-                Group(subviews: content()) { rows in
-                    ForEach(rows) { row in
-                        row
-
-                        if row.id != rows.last?.id {
-                            Rectangle()
-                                .fill(KP.line)
-                                .frame(height: 1)
-                                .padding(.leading, 16)
-                        }
-                    }
-                }
-            }
-            .background(KP.chip.opacity(0.4), in: .rect(cornerRadius: 12, style: .continuous))
-            .overlay(KP.line, in: .rect(cornerRadius: 12, style: .continuous).stroke(lineWidth: 1))
-
+        } footer: {
             if let footer {
                 Text(verbatim: footer)
-                    .font(KP.font(12))
-                    .foregroundStyle(KP.fg38)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 4)
             }
         }
     }
 }
 
-/// One setting: its name and a quieter line saying what it does on the left, the control on the right.
+/// One setting: its name and a quieter line saying what it does, the control at the right.
 struct SettingsRow<Control: View>: View {
     let title: String
     var subtitle: String?
     @ViewBuilder var control: () -> Control
 
     var body: some View {
-        HStack(alignment: .center, spacing: 16) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: title)
-                    .font(KP.font(13.5, .medium))
-                    .foregroundStyle(KP.fg)
-
-                if let subtitle, !subtitle.isEmpty {
-                    Text(verbatim: subtitle)
-                        .font(KP.font(12))
-                        .foregroundStyle(KP.fg55)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
+        LabeledContent {
             control()
+        } label: {
+            Text(verbatim: title)
+            if let subtitle, !subtitle.isEmpty {
+                Text(verbatim: subtitle)
+            }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .frame(minHeight: 48)
     }
 }
 
@@ -193,14 +103,13 @@ struct SettingsToggle: View {
     @Binding var isOn: Bool
 
     var body: some View {
-        SettingsRow(title: title, subtitle: subtitle) {
-            Toggle(isOn: $isOn) {
-                Text(verbatim: title)
+        Toggle(isOn: $isOn) {
+            Text(verbatim: title)
+            if let subtitle, !subtitle.isEmpty {
+                Text(verbatim: subtitle)
             }
-            .toggleStyle(.switch)
-            .labelsHidden()
-            .controlSize(.small)
         }
+        .toggleStyle(.switch)
     }
 }
 

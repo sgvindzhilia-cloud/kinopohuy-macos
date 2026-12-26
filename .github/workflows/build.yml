@@ -33,3 +33,16 @@ jobs:
       - name: Compiler errors
         if: failure()
         run: grep -E "error:" "$RUNNER_TEMP/kp.log" | sort -u | head -50 || true
+      - name: Pictures of the app
+        continue-on-error: true
+        run: |
+          defaults write com.kinopohuy.mac AppleLanguages -array ru
+          open "/Applications/КиноПохуй.app"; sleep 15
+          screencapture -x -t png "$RUNNER_TEMP/1.png"
+          osascript -e 'tell application "System Events" to keystroke "," using command down' || true
+          sleep 4
+          screencapture -x -t png "$RUNNER_TEMP/2.png"
+          for n in 1 2; do
+            sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$n.png" --out "$RUNNER_TEMP/$n.jpg" >/dev/null
+            echo "@@BEGIN$n"; base64 -i "$RUNNER_TEMP/$n.jpg" -b 2000; echo "@@END$n"
+          done

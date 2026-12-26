@@ -547,7 +547,7 @@ struct DetailsComponentView: View {
                 KPSectionTitle(title: "Выход серий")
                 Text(verbatim: group.name)
                     .font(KP.font(metrics.sectionCount, .medium))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
                 Spacer()
                 if more {
                     KPLinkButton(title: "Всё расписание") { isSchedulePresented = true }
@@ -569,7 +569,7 @@ struct DetailsComponentView: View {
                             if let original = item.originalEpisodeName {
                                 Text(verbatim: original)
                                     .font(KP.font(12))
-                                    .foregroundStyle(KP.fg38)
+                                    .foregroundStyle(KP.fg55)
                                     .lineLimit(1)
                             }
                         }
@@ -627,11 +627,11 @@ private struct PersonCircle: View {
                     } else if !initials.isEmpty {
                         Text(verbatim: initials)
                             .font(KP.font(metrics.personPhoto * 0.3, .bold))
-                            .foregroundStyle(KP.fg38)
+                            .foregroundStyle(KP.fg55)
                     } else {
                         Image(hi: "person.fill")
                             .font(.system(size: 30))
-                            .foregroundStyle(KP.fg38)
+                            .foregroundStyle(KP.fg55)
                     }
                 }
                 .frame(width: metrics.personPhoto, height: metrics.personPhoto)
@@ -648,7 +648,7 @@ private struct PersonCircle: View {
                     if let role {
                         Text(verbatim: role)
                             .font(KP.font(11.5, .medium))
-                            .foregroundStyle(KP.fg38)
+                            .foregroundStyle(KP.fg55)
                     }
                 }
                 .frame(width: metrics.personColumn)
@@ -672,7 +672,7 @@ private struct FactRow<Value: View>: View {
         HStack(alignment: .firstTextBaseline, spacing: 16) {
             Text(verbatim: label)
                 .font(KP.font(13, .medium))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
                 .frame(width: 108, alignment: .leading)
             value()
                 .font(KP.font(metrics.facts, .medium))
@@ -815,14 +815,14 @@ private struct FranchiseRow: View {
             Spacer()
             Text(verbatim: part.year)
                 .font(KP.font(13, .medium))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
             if let rating = part.rating {
                 KPBadge(text: KP.ratingText(rating), color: KP.ratingColor(rating))
             }
             if !part.current, part.franchiseId != nil {
                 Image(hi: "chevron.right")
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
             }
         }
         .padding(.horizontal, 12)

@@ -4,7 +4,7 @@ import SwiftUI
 
 extension KP {
     static let sidebarWidth: CGFloat = 212
-    static let sidebarMargin: CGFloat = 10
+    static let sidebarMargin: CGFloat = 8
     /// How much further right the content starts, on top of the usual gutter.
     static let sidebarInset: CGFloat = 206
 }
@@ -56,7 +56,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View>: View 
             }
 
             Text(verbatim: "Ещё")
-                .font(KP.font(12, .semibold))
+                .font(KP.font(11, .semibold))
                 .foregroundStyle(KP.fg55)
                 .padding(.leading, 10)
                 .padding(.top, 18)
@@ -78,7 +78,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View>: View 
                 .gesture(WindowDragGesture())
                 .allowsWindowActivationEvents(true)
         }
-        .kpGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .kpGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .padding(KP.sidebarMargin)
     }
 }
@@ -91,14 +91,14 @@ struct KPSidebarRowStyle: ButtonStyle {
         KPHoverable { hover in
             configuration.label
                 .labelStyle(KPSidebarLabelStyle())
-                .font(KP.font(13.5, selected ? .semibold : .medium))
+                .font(KP.font(13, selected ? .semibold : .regular))
                 .foregroundStyle(selected ? KP.ink : hover ? KP.fg : KP.fg80)
                 .lineLimit(1)
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(height: 36)
+                .frame(height: 32)
                 .background {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .fill(selected ? KP.fg : hover ? KP.chip : Color.clear)
                 }
                 .contentShape(Rectangle())

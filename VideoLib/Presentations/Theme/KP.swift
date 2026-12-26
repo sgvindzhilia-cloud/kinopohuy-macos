@@ -1,23 +1,23 @@
 import CoreText
 import SwiftUI
 
-/// КиноПохуй's look, shared with the TV app: macOS's own dark grey, Inter, white text at a few opacity tiers, a white
-/// capsule for the main action, Liquid Glass for everything that floats. No accent colour.
+/// КиноПохуй's look, shared with the TV app: the system's own colours, type, buttons and Liquid Glass, white for
+/// the main action and for what's chosen, no accent colour. Only the icons aren't Apple's (Hugeicons).
 enum KP {
-    static let bg = Color(red: 29 / 255, green: 29 / 255, blue: 29 / 255) // #1D1D1D, the dark windows of macOS itself (System Settings)
+    static let bg = Color(nsColor: .windowBackgroundColor)
     static let fg = Color.white
-    static let fg80 = fg.opacity(0.8)
-    static let fg70 = fg.opacity(0.7)
-    static let fg55 = fg.opacity(0.65)
-    static let fg38 = fg.opacity(0.5)
+    static let fg80 = Color(nsColor: .labelColor)
+    static let fg70 = Color(nsColor: .labelColor)
+    static let fg55 = Color(nsColor: .secondaryLabelColor)
+    static let fg38 = Color(nsColor: .tertiaryLabelColor)
     static let ink = Color(red: 29 / 255, green: 29 / 255, blue: 29 / 255)
     static let surface = Color(red: 46 / 255, green: 46 / 255, blue: 46 / 255) // #2E2E2E, their buttons
     static let surfaceHigh = Color(red: 58 / 255, green: 58 / 255, blue: 58 / 255)
-    static let line = Color.white.opacity(0.12)
-    static let chip = Color.white.opacity(0.1)
-    static let chipStrong = Color.white.opacity(0.2)
+    static let line = Color(nsColor: .separatorColor)
+    static let chip = Color(nsColor: .quaternarySystemFill)
+    static let chipStrong = Color(nsColor: .tertiarySystemFill)
     static let good = fg
-    static let bad = Color(red: 1, green: 69 / 255, blue: 58 / 255)
+    static let bad = Color(nsColor: .systemRed)
     static let sun = fg // no accent colour: what was orange is white
     static let sunGradient = LinearGradient(colors: [fg, fg], startPoint: .leading, endPoint: .trailing)
 
@@ -30,86 +30,92 @@ enum KP {
     static let cardWidth: CGFloat = 168
     static func cardPosterPixels() -> CGSize { CGSize(width: cardWidth * 3, height: cardWidth * 4.5) }
 
-    /// Inter at a given weight (its variable file's named instances); the system font if it didn't load.
+    /// The system font, SF Pro, as everywhere in macOS.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
-        guard fontsRegistered else { return .system(size: size, weight: weight) }
-        return .custom(interName(weight), size: size)
-    }
-
-    private static func interName(_ weight: Font.Weight) -> String {
-        switch weight {
-        case .ultraLight: "InterVariable-ExtraLight"
-        case .thin: "InterVariable-Thin"
-        case .light: "InterVariable-Light"
-        case .medium: "InterVariable-Medium"
-        case .semibold: "InterVariable-SemiBold"
-        case .bold: "InterVariable-Bold"
-        case .heavy: "InterVariable-ExtraBold"
-        case .black: "InterVariable-Black"
-        default: "InterVariable"
-        }
-    }
-
-    nonisolated(unsafe) private static var fontsRegistered = false
-
-    /// Once at launch, before anything is drawn.
-    static func registerFonts(in bundle: Bundle = .main) {
-        guard !fontsRegistered, let url = bundle.url(forResource: "InterVariable", withExtension: "ttf") else { return }
-        fontsRegistered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        .system(size: size, weight: weight)
     }
 }
 
 // MARK: - Buttons
 
-/// The main action: a white capsule with dark text («Смотреть»). Its height is the size tier's control height;
-/// `size` 13 or less asks for the small capsule.
-struct KPPrimaryButtonStyle: ButtonStyle {
-    var size: CGFloat = 15
+/// The system's glass button in the app's few shapes: Apple's own sizes, paddings, corners and press. `prominent` is the
+/// white one.
+private struct KPSystemButton: View {
+    let configuration: PrimitiveButtonStyleConfiguration
+    var prominent = false
+    var size: ControlSize = .large
+    var shape: ButtonBorderShape = .capsule
+    /// The label's width; nil: its own.
+    var width: CGFloat?
 
-    @Environment(\.kpMetrics) private var metrics
+    var body: some View {
+        styled
+            .buttonBorderShape(shape)
+            .controlSize(size)
+    }
 
-    func makeBody(configuration: Configuration) -> some View {
-        let small = size <= 13
-        return KPHoverable { hover in
+    @ViewBuilder
+    private var styled: some View {
+        if #available(macOS 26.0, *) {
+            if prominent {
+                prominentButton.buttonStyle(.glassProminent).tint(.white)
+            } else {
+                plainButton.buttonStyle(.glass)
+            }
+        } else {
+            if prominent {
+                prominentButton.buttonStyle(.borderedProminent).tint(.white)
+            } else {
+                plainButton.buttonStyle(.bordered)
+            }
+        }
+    }
+
+    private var prominentButton: some View {
+        // Its own label: the system would write white on white.
+        Button(role: configuration.role, action: configuration.trigger) {
             configuration.label
-                .font(KP.font(small ? 12.5 : metrics.controlFont, .semibold))
                 .foregroundStyle(KP.ink)
+                .fontWeight(.semibold)
                 .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false) // the capsule grows with its label, never truncates it
-                .padding(.horizontal, small ? 12 : metrics.controlPadding)
-                .frame(height: small ? metrics.controlSmall : metrics.control)
-                .background(Capsule().fill(hover ? Color.white : KP.fg))
-                .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
-                .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
-                .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
+                .frame(width: width)
+        }
+    }
+
+    @ViewBuilder
+    private var plainButton: some View {
+        if let width {
+            Button(role: configuration.role, action: configuration.trigger) {
+                configuration.label
+                    .lineLimit(1)
+                    .frame(width: width)
+            }
+        } else {
+            // From the configuration itself, so it also works as a menu's button.
+            Button(configuration)
         }
     }
 }
 
-/// A sheet's action, a fixed-width capsule: the main one white, the rest a chip; faded while it can't be used.
-struct KPSheetButtonStyle: ButtonStyle {
+/// The main action («Смотреть»); `size` 13 or less asks for the regular size instead of the extra large.
+struct KPPrimaryButtonStyle: PrimitiveButtonStyle {
+    var size: CGFloat = 15
+
+    func makeBody(configuration: Configuration) -> some View {
+        KPSystemButton(configuration: configuration, prominent: true, size: size <= 13 ? .regular : .extraLarge)
+            .fixedSize()
+    }
+}
+
+/// A sheet's action, all of one width: the main one white.
+struct KPSheetButtonStyle: PrimitiveButtonStyle {
     var primary = false
     var enabled = true
     var width: CGFloat = 240
 
-    @Environment(\.isEnabled) private var isEnabled
-
     func makeBody(configuration: Configuration) -> some View {
-        let on = enabled && isEnabled
-        return KPHoverable { hover in
-            configuration.label
-                .font(KP.font(14, .semibold))
-                .foregroundStyle(primary ? KP.ink : KP.fg)
-                .lineLimit(1)
-                .frame(width: width, height: 34)
-                .kpPillGround(selected: primary)
-                .contentShape(Capsule())
-                .opacity(on ? 1 : 0.38)
-                .scaleEffect(configuration.isPressed && on ? 0.97 : 1)
-                .animation(.easeOut(duration: 0.15), value: hover)
-                .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
-                .animation(.easeInOut(duration: 0.2), value: on)
-        }
+        KPSystemButton(configuration: configuration, prominent: primary, size: .large, width: width - 28)
+            .disabled(!enabled)
     }
 }
 
@@ -121,52 +127,35 @@ extension View {
     }
 }
 
-/// Everything else next to it: a glass capsule («Подробнее», «В закладки»); `size` 13 or less is the small one.
-struct KPSecondaryButtonStyle: ButtonStyle {
+/// Everything else next to it («Подробнее», «В закладки»); `size` 13 or less is the regular size.
+struct KPSecondaryButtonStyle: PrimitiveButtonStyle {
     var size: CGFloat = 15
 
-    @Environment(\.kpMetrics) private var metrics
-
     func makeBody(configuration: Configuration) -> some View {
-        let small = size <= 13
-        return KPHoverable { hover in
-            configuration.label
-                .font(KP.font(small ? 12.5 : metrics.controlFont, .semibold))
-                .foregroundStyle(KP.fg)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .padding(.horizontal, small ? 12 : metrics.controlPadding)
-                .frame(height: small ? metrics.controlSmall : metrics.control)
-                .contentShape(Capsule())
-                .kpClearGlass(in: Capsule(), interactive: true)
-                .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
-                .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
-                .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
-        }
+        KPSystemButton(configuration: configuration, size: size <= 13 ? .regular : .extraLarge)
+            .fixedSize()
     }
 }
 
-/// A round icon button (the row arrows, the player's controls).
-struct KPIconButtonStyle: ButtonStyle {
-    /// nil: the size tier's control height (next to capsules); a fixed value for the top bar, rows and sheets.
+/// A round icon button (the row arrows, a title's actions). Not filled: a bare icon that lights up under the pointer.
+struct KPIconButtonStyle: PrimitiveButtonStyle {
+    /// nil: beside the large capsules; otherwise the nearest of the system's sizes.
     var diameter: CGFloat? = nil
     var filled = true
 
-    @Environment(\.kpMetrics) private var metrics
-
     func makeBody(configuration: Configuration) -> some View {
-        let diameter = diameter ?? metrics.control
-        return KPHoverable { hover in
-            configuration.label
-                .font(.system(size: diameter * 0.4, weight: .semibold))
-                .foregroundStyle(hover ? KP.fg : KP.fg80)
-                .frame(width: diameter, height: diameter)
-                .contentShape(Circle())
-                .kpIconSurface(filled: filled, hover: hover)
-                .scaleEffect(configuration.isPressed ? 0.9 : hover && filled ? 1.06 : 1)
-                .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
-                .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
+        if filled {
+            KPSystemButton(configuration: configuration, size: controlSize, shape: .circle)
+                .fixedSize()
+        } else {
+            Button(configuration)
+                .buttonStyle(.accessoryBar)
         }
+    }
+
+    private var controlSize: ControlSize {
+        guard let diameter else { return .extraLarge }
+        return diameter >= 34 ? .extraLarge : diameter >= 28 ? .large : .regular
     }
 }
 
@@ -180,42 +169,47 @@ struct KPPill: View {
     var progress: Double? = nil
     let action: () -> Void
 
-    @State private var hover = false
-    @Environment(\.kpMetrics) private var metrics
-
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: 6) {
-                Text(verbatim: title)
-                    .font(KP.font(metrics.pillFont, selected ? .semibold : .medium))
-                if let detail, !detail.isEmpty {
-                    Text(verbatim: detail)
-                        .font(KP.font(metrics.pillFont - 1.5, .medium).monospacedDigit())
-                        .opacity(0.55)
-                }
-            }
-                .lineLimit(1)
-                .foregroundStyle(selected ? KP.ink : dimmed ? KP.fg38 : KP.fg)
-                .padding(.horizontal, metrics.pillPaddingH)
-                .padding(.vertical, metrics.pillPaddingV)
-                .kpPillGround(selected: selected)
-                .overlay(alignment: .bottom) {
-                    if let progress, progress > 0, !selected {
-                        GeometryReader { proxy in
-                            Capsule()
-                                .fill(KP.sun)
-                                .frame(width: max(4, proxy.size.width * min(1, progress)), height: 3)
-                        }
-                        .frame(height: 3)
-                        .padding(.horizontal, 12)
-                        .offset(y: -3)
-                    }
-                }
-                .contentShape(Capsule())
+        if selected {
+            Button(action: action) { label }
+                .buttonStyle(KPPillStyle(selected: true))
+        } else {
+            Button(action: action) { label }
+                .buttonStyle(KPPillStyle(selected: false))
         }
-        .buttonStyle(.plain)
-        .onHover { hover = $0 }
-        .animation(.snappy(duration: 0.15), value: hover)
+    }
+
+    private var label: some View {
+        HStack(spacing: 6) {
+            Text(verbatim: title)
+            if let detail, !detail.isEmpty {
+                Text(verbatim: detail)
+                    .monospacedDigit()
+                    .opacity(0.55)
+            }
+        }
+        .lineLimit(1)
+        .opacity(dimmed && !selected ? 0.5 : 1)
+        .overlay(alignment: .bottom) {
+            if let progress, progress > 0, !selected {
+                GeometryReader { proxy in
+                    Capsule()
+                        .fill(KP.fg)
+                        .frame(width: max(4, proxy.size.width * min(1, progress)), height: 2)
+                }
+                .frame(height: 2)
+                .offset(y: 3)
+            }
+        }
+    }
+}
+
+private struct KPPillStyle: PrimitiveButtonStyle {
+    let selected: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        KPSystemButton(configuration: configuration, prominent: selected, size: .large)
+            .fixedSize()
     }
 }
 
@@ -306,7 +300,7 @@ struct KPSectionTitle: View {
             if let count {
                 Text(verbatim: "\(count)")
                     .font(KP.font(metrics.sectionCount, .medium))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
             }
         }
     }

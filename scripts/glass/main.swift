@@ -35,7 +35,7 @@ struct Row: View {
         Text(t).font(.system(size: 15, weight: .semibold)).padding(.horizontal, 18).frame(height: 40).glassEffect(glass, in: Capsule())
     }
     var body: some View {
-        VStack(spacing: 26) {
+        VStack(spacing: 18) {
             HStack {
                 round("xmark", 40)
                 HStack(spacing: 20) { Image(systemName: "pip.enter"); Image(systemName: "airplayvideo"); Image(systemName: "arrow.up.left.and.arrow.down.right") }
@@ -43,6 +43,14 @@ struct Row: View {
                 Spacer()
                 Text(clear ? "Glass.clear" : "Glass.regular").font(.system(size: 14, weight: .bold))
             }
+            HStack(spacing: 8) {
+                Button {} label: { Label("Смотреть", systemImage: "play.fill").foregroundStyle(.black).fontWeight(.semibold) }.buttonStyle(.glassProminent).tint(.white)
+                Button("Подробнее", systemImage: "info.circle") {}.buttonStyle(.glass)
+                Button("Ещё", systemImage: "ellipsis") {}.labelStyle(.iconOnly).buttonStyle(.glass).buttonBorderShape(.circle)
+                Button("Фильмы") {}.buttonStyle(.glass).controlSize(.large)
+                Button("Сериалы") {}.buttonStyle(.glass).controlSize(.large)
+            }
+            .buttonBorderShape(.capsule).controlSize(.extraLarge)
             HStack(spacing: 80) { round("gobackward.10", 58); round("pause.fill", 84); round("goforward.10", 58) }
             HStack(spacing: 10) { pill("О сериале"); pill("Серии"); round("backward.end.fill", 40); round("forward.end.fill", 40); Spacer(); pill("20:48 · закончится в 21:25"); pill("7.8") }
         }
@@ -53,8 +61,8 @@ struct Row: View {
 final class Delegate: NSObject, NSApplicationDelegate {
     var window: NSWindow!
     func applicationDidFinishLaunching(_: Notification) {
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1160, height: 640), styleMask: [.borderless], backing: .buffered, defer: false)
-        window.contentView = NSHostingView(rootView: ZStack { Scene1(); VStack(spacing: 44) { Row(clear: true); Row(clear: false) }.padding(36) }.frame(width: 1160, height: 640).environment(\.colorScheme, .dark))
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1160, height: 760), styleMask: [.borderless], backing: .buffered, defer: false)
+        window.contentView = NSHostingView(rootView: ZStack { Scene1(); VStack(spacing: 36) { Row(clear: true); Row(clear: false) }.padding(36) }.frame(width: 1160, height: 760).environment(\.colorScheme, .dark))
         window.level = .floating
         window.center()
         window.makeKeyAndOrderFront(nil)

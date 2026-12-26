@@ -32,7 +32,7 @@ struct RenameBookmarkSheetView: View {
                             .multilineTextAlignment(.center)
                     }
 
-                    TextField("key.name", text: $store.name, prompt: Text(verbatim: "Название").foregroundStyle(KP.fg38))
+                    TextField("key.name", text: $store.name, prompt: Text(verbatim: "Название").foregroundStyle(KP.fg55))
                         .textFieldStyle(.plain)
                         .font(KP.font(16, .medium))
                         .foregroundStyle(KP.fg)

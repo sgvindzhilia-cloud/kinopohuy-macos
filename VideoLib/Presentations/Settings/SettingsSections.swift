@@ -29,7 +29,6 @@ struct GeneralSettings: View {
 
                 SiteAddressEditor()
             }
-            .padding(16)
         }
 
         SettingsGroup(title: "Аккаунт") {

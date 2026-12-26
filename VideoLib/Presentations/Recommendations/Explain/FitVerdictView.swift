@@ -63,7 +63,7 @@ struct FitVerdictView: View {
             if let label {
                 Text(verbatim: label)
                     .font(KP.font(13, .medium))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
                     .frame(width: 108, alignment: .leading)
             }
             content(verdict)

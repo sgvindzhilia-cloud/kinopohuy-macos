@@ -2,18 +2,18 @@ import SwiftUI
 
 extension View {
     /// The glass of Apple's own player: next to no fill, what's behind it only softened, a hairline of light all round.
-    /// Every button and pill that isn't the white one.
+    /// Only over a film or its picture, as Apple advises; elsewhere the system's buttons and the regular glass.
     func kpClearGlass<S: InsettableShape>(in shape: S, interactive: Bool = false) -> some View {
         modifier(KPClearGlass(shape: shape, interactive: interactive))
     }
 
-    /// A pill's ground: solid white for the chosen one, clear glass for the rest.
+    /// A pill's ground: solid white for the chosen one, glass for the rest.
     @ViewBuilder
     func kpPillGround(selected: Bool = false) -> some View {
         if selected {
             background(Capsule().fill(KP.fg))
         } else {
-            kpClearGlass(in: Capsule())
+            kpGlass(in: Capsule())
         }
     }
 }
@@ -69,18 +69,6 @@ extension View {
                 }
                 .environment(\.colorScheme, .dark)
             }
-        }
-    }
-}
-
-extension View {
-    /// A round icon button's ground: glass, or nothing until the pointer is over it.
-    @ViewBuilder
-    func kpIconSurface(filled: Bool, hover: Bool) -> some View {
-        if filled {
-            kpClearGlass(in: Circle(), interactive: true)
-        } else {
-            background(Circle().fill(hover ? KP.chip : Color.clear))
         }
     }
 }

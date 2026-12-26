@@ -38,7 +38,7 @@ private struct ScheduleSection: View {
                         .foregroundStyle(KP.fg)
                     Text(verbatim: "\(group.items.count)")
                         .font(KP.font(13, .semibold))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                     Spacer()
                     Image(hi: "chevron.down")
                         .font(.system(size: 12, weight: .bold))
@@ -65,7 +65,7 @@ private struct ScheduleSection: View {
                                 if let original = item.originalEpisodeName {
                                     Text(verbatim: original)
                                         .font(KP.font(12.5))
-                                        .foregroundStyle(KP.fg38)
+                                        .foregroundStyle(KP.fg55)
                                         .lineLimit(1)
                                 }
                             }

@@ -58,7 +58,7 @@ private struct DaySection: View {
                         .foregroundStyle(KP.fg)
                     Text(verbatim: "\(group.releasedEpisodes.count)")
                         .font(KP.font(13, .semibold))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                     Spacer()
                     Image(hi: "chevron.down")
                         .font(.system(size: 12, weight: .bold))
@@ -101,7 +101,7 @@ private struct UpdateRow: View {
                         .lineLimit(1)
                     Text(verbatim: item.season.trimmingCharacters(in: CharacterSet(charactersIn: "() ")))
                         .font(KP.font(12.5))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                         .lineLimit(1)
                 }
                 Spacer(minLength: 10)
@@ -125,7 +125,7 @@ private struct UpdateRow: View {
                 }
                 Image(hi: "chevron.right")
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
                     .opacity(hover ? 1 : 0)
             }
             .padding(.horizontal, 12)

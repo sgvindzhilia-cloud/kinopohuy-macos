@@ -63,7 +63,7 @@ struct SearchView: View {
                 .foregroundStyle(KP.fg55)
             TextField(text: $store.query) {
                 Text(verbatim: "Фильмы, сериалы, мультфильмы…")
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
             }
             .textFieldStyle(.plain)
             .font(KP.font(compact ? 19 : 21, .semibold))

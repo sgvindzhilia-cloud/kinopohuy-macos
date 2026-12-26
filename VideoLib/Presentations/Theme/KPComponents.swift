@@ -83,7 +83,7 @@ struct KPPosterCard<Poster: View>: View {
                     if let subtitle {
                         Text(verbatim: subtitle)
                             .font(KP.font(metrics.cardSubtitle))
-                            .foregroundStyle(KP.fg38)
+                            .foregroundStyle(KP.fg55)
                             .lineLimit(1)
                     }
                     if let producer, !producer.isEmpty {
@@ -558,7 +558,7 @@ struct KPErrorView: View {
         VStack(spacing: 16) {
             Image(hi: "wifi.exclamationmark")
                 .font(.system(size: 28, weight: .medium))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
             Text(verbatim: message)
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg70)
@@ -583,7 +583,7 @@ struct KPEmptyView: View {
         VStack(spacing: 14) {
             Image(hi: symbol)
                 .font(.system(size: 28, weight: .medium))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
             Text(verbatim: message)
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg55)

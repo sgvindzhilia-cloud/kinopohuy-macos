@@ -155,7 +155,6 @@ struct RecommendationsSettings: View {
                     }
                 }
             }
-            .padding(16)
             .animation(.smooth(duration: 0.3), value: profile)
         }
     }

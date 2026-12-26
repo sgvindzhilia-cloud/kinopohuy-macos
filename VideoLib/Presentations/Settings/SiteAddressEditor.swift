@@ -85,7 +85,7 @@ struct SiteAddressEditor: View {
                 .font(.system(size: prominent ? 15 : 13, weight: .medium))
                 .foregroundStyle(focused ? KP.fg70 : KP.fg38)
 
-            TextField(text: $text, prompt: Text(verbatim: prompt).foregroundStyle(KP.fg38)) {
+            TextField(text: $text, prompt: Text(verbatim: prompt).foregroundStyle(KP.fg55)) {
                 Text(verbatim: "Адрес сайта")
             }
             .textFieldStyle(.plain)

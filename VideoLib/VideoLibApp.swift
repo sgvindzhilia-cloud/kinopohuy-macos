@@ -223,7 +223,6 @@ struct VideoLibApp: App {
     @Default(.mirror) private var mirror
 
     init() {
-        KP.registerFonts()
 
         prepareDependencies {
             $0.defaultDatabase = try! Self.appDatabase()

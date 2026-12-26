@@ -81,7 +81,7 @@ private struct FolderRow: View {
                 Spacer()
                 Text(verbatim: "\(bookmark.count)")
                     .font(KP.font(13, .semibold).monospacedDigit())
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
                     .contentTransition(.numericText(value: Double(bookmark.count)))
             }
             .padding(.horizontal, 14)

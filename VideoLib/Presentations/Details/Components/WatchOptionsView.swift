@@ -32,7 +32,7 @@ struct WatchOptionsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(verbatim: "Озвучка")
                         .font(KP.font(12, .semibold))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                         .kpGutter()
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
@@ -283,7 +283,7 @@ private struct AnnouncedEpisodeTile: View {
                 .foregroundStyle(KP.fg.opacity(0.22))
             Text(verbatim: entry.date.isEmpty ? "скоро" : EpisodeSchedule.withoutYear(entry.date))
                 .font(KP.font(metrics.compact ? 12 : 12.5, .semibold))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
                 .lineLimit(1)
         }
         .padding(metrics.compact ? 10 : 12)

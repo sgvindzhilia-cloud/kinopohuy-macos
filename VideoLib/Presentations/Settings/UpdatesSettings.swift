@@ -47,7 +47,6 @@ struct UpdatesSettings: View {
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .opacity(canCheck ? 1 : 0.45)
             }
-            .padding(16)
         }
 
         SettingsGroup(title: "Автоматически", footer: footnote) {

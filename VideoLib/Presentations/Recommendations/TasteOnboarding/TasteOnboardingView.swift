@@ -158,7 +158,7 @@ struct TasteOnboardingView: View {
             if let counts = store.countsLine {
                 Text(verbatim: counts)
                     .font(KP.font(12.5, .medium))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
                     .padding(.top, 14)
             }
 
@@ -175,7 +175,7 @@ struct TasteOnboardingView: View {
             if !store.stack.isEmpty {
                 Text(verbatim: "Ваши тайтлы, по одной клавише на каждый — остановиться можно когда угодно")
                     .font(KP.font(12, .medium))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
                     .padding(.top, 8)
             }
 
@@ -249,7 +249,7 @@ struct TasteOnboardingView: View {
                     Text(verbatim: "Не смотрел")
                     Text(verbatim: "0 · ↓")
                         .font(KP.font(11, .semibold).monospacedDigit())
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                 }
                 .font(KP.font(13, .semibold))
                 .foregroundStyle(KP.fg55)
@@ -290,7 +290,7 @@ struct TasteOnboardingView: View {
                 VStack(spacing: 10) {
                     Image(hi: "film")
                         .font(.system(size: 28, weight: .medium))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                     Text(verbatim: title.name)
                         .font(KP.font(15, .bold))
                         .foregroundStyle(KP.fg70)
@@ -717,7 +717,7 @@ private struct RecommendationPreview: View {
         VStack(spacing: 8) {
             Text(verbatim: "Сейчас мы бы посоветовали")
                 .font(KP.font(12, .semibold))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
             HStack(spacing: 8) {
                 ForEach(titles.prefix(8)) { title in
                     KPRemoteImage(url: title.poster, downsample: CGSize(width: 96, height: 144))

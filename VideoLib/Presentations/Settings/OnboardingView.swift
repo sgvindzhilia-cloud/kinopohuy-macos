@@ -127,7 +127,7 @@ struct OnboardingView: View {
             } label: {
                 Text(verbatim: "Не сейчас — выйти")
                     .font(KP.font(12.5, .medium))
-                    .foregroundStyle(KP.fg38)
+                    .foregroundStyle(KP.fg55)
             }
             .buttonStyle(.plain)
             .padding(.top, 12)
@@ -175,7 +175,7 @@ struct OnboardingView: View {
 
             Text(verbatim: "Адрес можно сменить в любой момент: Настройки → Основное.")
                 .font(KP.font(12, .medium))
-                .foregroundStyle(KP.fg38)
+                .foregroundStyle(KP.fg55)
 
             // An address saved earlier (or in Settings while this is open) needs no new check to go on.
             if SiteAddress.isConfigured(mirror) {

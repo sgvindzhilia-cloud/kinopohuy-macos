@@ -78,7 +78,7 @@ struct PersonDetailsView: View {
                             HStack(alignment: .firstTextBaseline, spacing: 16) {
                                 Text(verbatim: label)
                                     .font(KP.font(13, .medium))
-                                    .foregroundStyle(KP.fg38)
+                                    .foregroundStyle(KP.fg55)
                                     .frame(width: 120, alignment: .leading)
                                 Text(verbatim: value)
                                     .font(KP.font(14, .medium))

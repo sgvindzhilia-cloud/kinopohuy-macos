@@ -256,14 +256,9 @@ struct HomeView: View {
             Button("Уже смотрел") { store.send(.tonightFeedback(id, .seen), animation: .easeInOut(duration: 0.5)) }
         } label: {
             Image(hi: "ellipsis")
-                .font(.system(size: metrics.control * 0.36, weight: .bold))
-                .foregroundStyle(KP.fg80)
-                .frame(width: metrics.control, height: metrics.control)
-                .contentShape(Circle())
-                .kpClearGlass(in: Circle(), interactive: true)
         }
         .menuStyle(.button)
-        .buttonStyle(.plain)
+        .buttonStyle(KPIconButtonStyle())
         .menuIndicator(.hidden)
         .fixedSize()
         .help("Почему это, не сегодня, не моё")
@@ -360,7 +355,7 @@ private struct NewEpisodeCardView: View {
                     KP.surface
                     Image(hi: "sparkles.tv")
                         .font(.system(size: 28, weight: .medium))
-                        .foregroundStyle(KP.fg38)
+                        .foregroundStyle(KP.fg55)
                     if let poster = episode.poster {
                         KPRemoteImage(url: poster, downsample: KP.cardPosterPixels(), clearPlaceholder: true)
                     }
