@@ -7,18 +7,28 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        # Whichever kind of Mac is free first.
+        os: [macos-26, xcode-27, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -version
+      - name: Pick Xcode 26 or later
+        run: |
+          app=$(ls -d /Applications/Xcode_2[67]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          app=${app:-/Applications/Xcode.app}
+          echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR=$app/Contents/Developer xcodebuild -version
       - name: Build
         run: DERIVED="$RUNNER_TEMP/kp" ./build-mac.sh --no-launch
       - name: Pack
         run: ditto -c -k --sequesterRsrc --keepParent "/Applications/КиноПохуй.app" KinoPohuy.app.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: KinoPohuy
+          name: KinoPohuy-${{ matrix.os }}
           path: KinoPohuy.app.zip
       - name: Compiler errors
         if: failure()
