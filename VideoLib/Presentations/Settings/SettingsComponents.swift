@@ -10,6 +10,9 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     case data
     case about
 
+    /// «Обновления» only where the app updates itself.
+    static let shown = allCases.filter { $0 != .updates || AppUpdates.startsUpdater }
+
     var id: Self {
         self
     }
@@ -79,7 +82,7 @@ struct SettingsSidebar: View {
             .padding(.horizontal, 8)
             .padding(.bottom, 16)
 
-            ForEach(Array(SettingsSection.allCases.enumerated()), id: \.element) { index, section in
+            ForEach(Array(SettingsSection.shown.enumerated()), id: \.element) { index, section in
                 Button {
                     withAnimation(.snappy(duration: 0.2)) {
                         selection = section

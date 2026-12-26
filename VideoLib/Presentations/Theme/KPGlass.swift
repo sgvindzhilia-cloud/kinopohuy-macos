@@ -23,20 +23,20 @@ private struct KPClearGlass<S: InsettableShape>: ViewModifier {
     let interactive: Bool
 
     func body(content: Content) -> some View {
-        Group {
-            if #available(macOS 26.0, *) {
-                content.glassEffect(interactive ? Glass.clear.interactive() : Glass.clear, in: shape)
-            } else {
-                content.background {
+        if #available(macOS 26.0, *) {
+            // The system draws all of it: the bending at the edges, the light along them.
+            content.glassEffect(interactive ? Glass.clear.interactive() : Glass.clear, in: shape)
+        } else {
+            content
+                .background {
                     shape.fill(.ultraThinMaterial)
                         .opacity(0.5)
                         .environment(\.colorScheme, .dark)
                 }
-            }
-        }
-        .overlay {
-            shape.strokeBorder(.white.opacity(0.2), lineWidth: 0.75)
-                .allowsHitTesting(false)
+                .overlay {
+                    shape.strokeBorder(.white.opacity(0.2), lineWidth: 0.75)
+                        .allowsHitTesting(false)
+                }
         }
     }
 }

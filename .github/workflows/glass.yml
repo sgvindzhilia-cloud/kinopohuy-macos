@@ -1,0 +1,22 @@
+name: Glass
+on:
+  push:
+    branches: [apple-glass]
+    paths: [scripts/glass/**, .github/workflows/glass.yml]
+permissions:
+  contents: read
+jobs:
+  shot:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc -swift-version 5 -target arm64-apple-macos26.0 scripts/glass/main.swift -o "$RUNNER_TEMP/glass"
+      - name: Picture
+        run: |
+          "$RUNNER_TEMP/glass" & sleep 12
+          screencapture -x -t png "$RUNNER_TEMP/s.png"
+          sips -s format jpeg -s formatOptions 88 "$RUNNER_TEMP/s.png" --out "$RUNNER_TEMP/s.jpg" >/dev/null
+          sips -g pixelWidth -g pixelHeight "$RUNNER_TEMP/s.jpg"
+          echo "@@BEGIN"; base64 -i "$RUNNER_TEMP/s.jpg" -b 2000; echo "@@END"
+          kill %1 || true

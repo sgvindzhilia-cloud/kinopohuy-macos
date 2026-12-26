@@ -28,10 +28,7 @@ enum AppUpdates {
 
     /// Whether Sparkle starts at launch (scheduled checks, «Проверить наличие обновлений…»).
     static var startsUpdater: Bool {
-        #if DEBUG
-            return false
-        #else
-            return isConfigured
-        #endif
+        // Never in this fork: the feed is the original project's, and its update would replace this design.
+        false
     }
 }
