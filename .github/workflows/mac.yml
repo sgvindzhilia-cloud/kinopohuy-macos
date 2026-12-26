@@ -41,6 +41,10 @@ jobs:
           shot() { screencapture -x -t png "$RUNNER_TEMP/$1.png"; sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$1.png" --out "$RUNNER_TEMP/$1.jpg" >/dev/null; echo "@@BEGIN$1"; base64 -i "$RUNNER_TEMP/$1.jpg" -b 2000; echo "@@END$1"; }
           defaults write com.kinopohuy.mac AppleLanguages -array ru
           open "/Applications/Setria.app" --args -mirror '"\"https://example.com/\""'; sleep 15; shot 1
+          osascript -e 'tell application "System Events" to keystroke "f" using {control down, command down}' || true
+          sleep 5; shot 6
+          osascript -e 'tell application "System Events" to keystroke "f" using {control down, command down}' || true
+          sleep 4
           osascript -e 'tell application "System Events" to keystroke "," using command down' || true
           sleep 4; shot 2
           osascript -e 'tell application "Setria" to quit' || true
