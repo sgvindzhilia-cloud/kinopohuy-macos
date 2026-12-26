@@ -25,7 +25,7 @@ struct ContentView: View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
             KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select) {
                 if showLogo {
-                    KPLogo(height: 18, sun: Image(.kinoPohuySun))
+                    KPLogo(height: 18, mark: Image(.appLogo))
                         .padding(.leading, 6)
                         .padding(.bottom, 8)
                 }

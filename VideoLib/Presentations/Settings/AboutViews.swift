@@ -5,7 +5,7 @@ import SwiftUI
 
 // MARK: - Pieces shared by the About window and Settings → «О программе»
 
-/// The icon with a warm glow, «Cinema», the version, what the app is, the copyright.
+/// The icon, «Cinema», the version, what the app is, the copyright.
 struct AboutHero: View {
     var iconSize: CGFloat = 96
 
@@ -15,11 +15,6 @@ struct AboutHero: View {
                 .resizable()
                 .interpolation(.high)
                 .frame(width: iconSize, height: iconSize)
-                .background {
-                    Circle()
-                        .fill(RadialGradient(colors: [KP.sun.opacity(0.26), .clear], center: .center, startRadius: 0, endRadius: iconSize * 0.95))
-                        .frame(width: iconSize * 1.9, height: iconSize * 1.9)
-                }
 
             KPLogo(height: 26)
                 .padding(.top, 2)
