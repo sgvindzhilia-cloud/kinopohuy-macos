@@ -1,0 +1,16 @@
+# The same build as .github/workflows/mac.yml, for Codemagic's Macs (free monthly minutes on a personal account).
+workflows:
+  cinema:
+    name: Cinema
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build
+        script: DEVELOPER_DIR=$(xcode-select -p) DERIVED="$CM_BUILD_DIR/kp" ./build-mac.sh --no-launch
+      - name: Pack
+        script: ditto -c -k --sequesterRsrc --keepParent "/Applications/Cinema.app" Cinema.app.zip
+    artifacts:
+      - Cinema.app.zip
+      - kp.log
