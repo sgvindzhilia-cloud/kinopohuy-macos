@@ -27,10 +27,17 @@ struct ListFeature {
 
         fileprivate var page = 1
 
-        init(source: Source) {
+        /// title: a name of its own (the «Новинки» section); nil: the source's.
+        init(source: Source, title ownTitle: String? = nil) {
             self.source = source
 
-            let title: String? = switch source {
+            let title: String? = if let ownTitle { ownTitle } else { Self.title(of: source) }
+
+            self.title = if let title, !title.isEmpty { title } else { String(localized: "key.list") }
+        }
+
+        private static func title(of source: Source) -> String? {
+            switch source {
             case let .list(list): list.name
             case let .country(country): country.name
             case let .genre(genre): genre.name
@@ -38,8 +45,6 @@ struct ListFeature {
             case let .collection(collection): collection.name
             case let .movies(_, title): title
             }
-
-            self.title = if let title, !title.isEmpty { title } else { String(localized: "key.list") }
         }
 
         var isCustomMovies: Bool {

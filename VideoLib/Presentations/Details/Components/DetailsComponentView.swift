@@ -204,7 +204,7 @@ struct DetailsComponentView: View {
     private func heroFacts(_ details: MovieDetailed) -> [String] {
         var facts: [String] = []
         if let year = details.displayYear { facts.append(year) }
-        if let countries = details.countries, !countries.isEmpty { facts.append(countries.prefix(2).map(\.name).joined(separator: ", ")) }
+        if let countries = details.countries, !countries.isEmpty { facts.append("Производство: " + countries.prefix(2).map(\.name).joined(separator: ", ")) }
         if let duration = details.duration, duration > 0 {
             facts.append(duration >= 60 ? "\(duration / 60) ч \(duration % 60) мин" : "\(duration) мин")
         }
@@ -467,7 +467,7 @@ struct DetailsComponentView: View {
                         FactRow(label: "Дата выхода") { Text(verbatim: releaseDate) }
                     }
                     if let countries = details.countries, !countries.isEmpty {
-                        FactRow(label: "Страна") { ChipLinks(items: countries) }
+                        FactRow(label: "Производство") { ChipLinks(items: countries) }
                     }
                     if let genres = details.genres, !genres.isEmpty {
                         FactRow(label: "Жанр") { ChipLinks(items: genres) }

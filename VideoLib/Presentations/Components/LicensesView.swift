@@ -197,6 +197,18 @@ struct LicenseEntry: Identifiable, Hashable {
                 licenseBody: "aria2 1.37.0 — Copyright (C) 2006, 2019 Tatsuhiro Tsujikawa\n\n" + text("GPL-2.0") + "\n\n" + text("aria2-utf8-decoder-MIT")
             ),
             LicenseEntry(
+                name: "Hugeicons",
+                note: "Иконки интерфейса, бесплатный набор, лицензия MIT.",
+                url: URL(string: "https://hugeicons.com"),
+                licenseBody: text("Hugeicons-MIT")
+            ),
+            LicenseEntry(
+                name: "Montserrat Alternates",
+                note: "Шрифт интерфейса, SIL Open Font License 1.1.",
+                url: URL(string: "https://github.com/JulietaUla/Montserrat"),
+                licenseBody: text("MontserratAlternates-OFL")
+            ),
+            LicenseEntry(
                 name: "Inter",
                 note: "Шрифт интерфейса, SIL Open Font License 1.1.",
                 url: URL(string: "https://github.com/rsms/inter"),

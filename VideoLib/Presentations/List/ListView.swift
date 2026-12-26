@@ -17,6 +17,10 @@ struct ListView: View {
                     }
                 }
 
+                if store.state.isCategory(.newest) {
+                    kinds
+                }
+
                 if let movies = store.movies.data, !movies.isEmpty {
                     KPGrid(items: movies) { movie in
                         CardView(movie: movie)
@@ -62,6 +66,29 @@ struct ListView: View {
         .kpScreenBackground()
     }
 
+    /// «Новинки»: everything, or only the films, the series, …
+    private var kinds: some View {
+        HStack(spacing: 8) {
+            ForEach([Genres.all, .films, .series, .cartoons, .anime]) { genre in
+                KPPill(title: Self.kindTitle(genre), selected: store.filterGenre == genre) {
+                    store.filterGenre = genre
+                }
+            }
+        }
+        .kpGutter()
+    }
+
+    private static func kindTitle(_ genre: Genres) -> String {
+        switch genre {
+        case .all: "Всё"
+        case .films: "Фильмы"
+        case .series: "Сериалы"
+        case .cartoons: "Мультфильмы"
+        case .anime: "Аниме"
+        case .show: "Передачи"
+        }
+    }
+
     private var filters: some View {
         Menu {
             if store.isGenre || store.isCollection || store.isCountry {
@@ -82,7 +109,7 @@ struct ListView: View {
                 .pickerStyle(.inline)
             }
 
-            if store.isCategory || store.isCountry {
+            if (store.isCategory && !store.state.isCategory(.newest)) || store.isCountry {
                 Picker("key.genre.select", selection: $store.filterGenre) {
                     ForEach(Genres.allCases.filter { $0 != .show || !store.state.isCategory(.hot) }) { genre in
                         Text(genre.rawValue).tag(genre)

@@ -280,7 +280,7 @@ extension MovieDetailed {
     var heroFacts: [String] {
         var facts: [String] = []
         if let year = displayYear { facts.append(year) }
-        if let countries, !countries.isEmpty { facts.append(countries.prefix(2).map(\.name).joined(separator: ", ")) }
+        if let countries, !countries.isEmpty { facts.append("Производство: " + countries.prefix(2).map(\.name).joined(separator: ", ")) }
         if let genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
         if let duration, duration > 0 {
             facts.append(duration >= 60 ? "\(duration / 60) ч \(duration % 60) мин" : "\(duration) мин")

@@ -28,6 +28,7 @@ struct AppFeature {
         var path = StackState<Path.State>()
 
         var home = HomeFeature.State()
+        var newReleases = ListFeature.State(source: .category(.newest), title: "Новинки")
         var search = SearchFeature.State()
         var categories = CategoriesFeature.State()
         var collections = CollectionsFeature.State()
@@ -48,6 +49,7 @@ struct AppFeature {
         case binding(BindingAction<State>)
         case path(StackActionOf<Path>)
         case home(HomeFeature.Action)
+        case newReleases(ListFeature.Action)
         case search(SearchFeature.Action)
         case categories(CategoriesFeature.Action)
         case collections(CollectionsFeature.Action)
@@ -89,6 +91,7 @@ struct AppFeature {
             }
 
         Scope(state: \.home, action: \.home) { HomeFeature() }
+        Scope(state: \.newReleases, action: \.newReleases) { ListFeature() }
         Scope(state: \.search, action: \.search) { SearchFeature() }
         Scope(state: \.categories, action: \.categories) { CategoriesFeature() }
         Scope(state: \.collections, action: \.collections) { CollectionsFeature() }
@@ -188,9 +191,12 @@ struct AppFeature {
 
             case .siteAddressChanged:
                 // Home asks the new address afresh (with none it showed «Укажите адрес сайта»), and the site's app
-                // version for the headers is read from it.
+                // version for the headers is read from it. «Новинки» is asked again when it's next opened, or at once if open.
+                state.newReleases = ListFeature.State(source: .category(.newest), title: "Новинки")
+
                 return .merge(
                     .send(.home(.reload)),
+                    state.selectedTab == .newReleases ? .send(.newReleases(.onAppear)) : .none,
                     .run { _ in
                         guard SiteAddress.isConfigured else { return }
 
@@ -274,7 +280,7 @@ struct AppFeature {
 
                 return .none
 
-            case .binding, .path, .home, .search, .categories, .collections, .watchingLater, .bookmarks, .destination, .alert, .pickForMe:
+            case .binding, .path, .home, .newReleases, .search, .categories, .collections, .watchingLater, .bookmarks, .destination, .alert, .pickForMe:
                 return .none
             }
         }

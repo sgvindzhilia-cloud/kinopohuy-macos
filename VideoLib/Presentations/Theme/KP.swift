@@ -1,7 +1,7 @@
 import CoreText
 import SwiftUI
 
-/// КиноПохуй's look, shared with the TV app: #333333, Inter, white text at a few opacity tiers, a white
+/// КиноПохуй's look, shared with the TV app: #333333, Montserrat Alternates, white text at a few opacity tiers, a white
 /// capsule for the main action, Liquid Glass for everything that floats. No accent colour.
 enum KP {
     static let bg = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255) // #333333
@@ -30,23 +30,22 @@ enum KP {
     static let cardWidth: CGFloat = 168
     static func cardPosterPixels() -> CGSize { CGSize(width: cardWidth * 3, height: cardWidth * 4.5) }
 
-    /// Inter at a given weight (its variable file's named instances); the system font if it didn't load.
+    /// Montserrat Alternates at a given weight; the system font if it didn't load. It runs wider than the sizes here were
+    /// chosen for (Inter), so it's drawn a little smaller.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         guard fontsRegistered else { return .system(size: size, weight: weight) }
-        return .custom(interName(weight), size: size)
+        return .custom("MontserratAlternates-" + faceName(weight), fixedSize: size * 0.94)
     }
 
-    private static func interName(_ weight: Font.Weight) -> String {
+    private static func faceName(_ weight: Font.Weight) -> String {
         switch weight {
-        case .ultraLight: "InterVariable-ExtraLight"
-        case .thin: "InterVariable-Thin"
-        case .light: "InterVariable-Light"
-        case .medium: "InterVariable-Medium"
-        case .semibold: "InterVariable-SemiBold"
-        case .bold: "InterVariable-Bold"
-        case .heavy: "InterVariable-ExtraBold"
-        case .black: "InterVariable-Black"
-        default: "InterVariable"
+        case .ultraLight, .thin, .light: "Light"
+        case .medium: "Medium"
+        case .semibold: "SemiBold"
+        case .bold: "Bold"
+        case .heavy: "ExtraBold"
+        case .black: "Black"
+        default: "Regular"
         }
     }
 
@@ -54,8 +53,13 @@ enum KP {
 
     /// Once at launch, before anything is drawn.
     static func registerFonts(in bundle: Bundle = .main) {
-        guard !fontsRegistered, let url = bundle.url(forResource: "InterVariable", withExtension: "ttf") else { return }
-        fontsRegistered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        guard !fontsRegistered else { return }
+        let faces = ["Regular", "Light", "Medium", "SemiBold", "Bold", "ExtraBold", "Black", "Italic", "MediumItalic"]
+        let registered = faces.map { face in
+            guard let url = bundle.url(forResource: "MontserratAlternates-\(face)", withExtension: "ttf") else { return false }
+            return CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        }
+        fontsRegistered = registered.allSatisfy { $0 }
     }
 }
 

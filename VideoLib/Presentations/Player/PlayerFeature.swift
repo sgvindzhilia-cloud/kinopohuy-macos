@@ -229,6 +229,7 @@ struct PlayerFeature {
             } else if let date = details.releaseDate, let range = date.range(of: "(19|20)\\d\\d", options: .regularExpression) {
                 facts.append(String(date[range]))
             }
+            if let countries = details.countries, !countries.isEmpty { facts.append("Производство: " + countries.prefix(2).map(\.name).joined(separator: ", ")) }
             if let genres = details.genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
             if isFilm, let duration = details.duration, duration > 0 {
                 let hours = duration / 60, minutes = duration % 60

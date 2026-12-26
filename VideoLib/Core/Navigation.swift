@@ -2,6 +2,7 @@ import SwiftUI
 
 enum Tabs: Hashable, Identifiable, CaseIterable {
     case home
+    case newReleases
     case categories
     case collections
     case search
@@ -12,6 +13,8 @@ enum Tabs: Hashable, Identifiable, CaseIterable {
         switch self {
         case .home:
             "key.home"
+        case .newReleases:
+            "Новинки"
         case .search:
             "key.search"
         case .categories:
@@ -29,6 +32,7 @@ enum Tabs: Hashable, Identifiable, CaseIterable {
     var title: String {
         switch self {
         case .home: "Главная"
+        case .newReleases: "Новинки"
         case .search: "Поиск"
         case .categories: "Каталог"
         case .collections: "Подборки"
@@ -38,12 +42,14 @@ enum Tabs: Hashable, Identifiable, CaseIterable {
     }
 
     /// The top bar's order.
-    static let barOrder: [Tabs] = [.home, .search, .categories, .collections, .watchingLater, .bookmarks]
+    static let barOrder: [Tabs] = [.home, .search, .newReleases, .categories, .collections, .watchingLater, .bookmarks]
 
     var image: String {
         switch self {
         case .home:
             "house"
+        case .newReleases:
+            "new.releases"
         case .search:
             "magnifyingglass"
         case .categories:

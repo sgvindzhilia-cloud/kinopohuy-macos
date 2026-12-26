@@ -98,7 +98,7 @@ struct ContentView: View {
         }
     }
 
-    /// The logo if it's on, the account with the time, the days of premium left.
+    /// The logo if it's on, the account, the days of premium left.
     @ViewBuilder
     private var sidebarHeader: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -108,30 +108,25 @@ struct ContentView: View {
                     .padding(.bottom, 4)
             }
 
-            HStack(spacing: 6) {
-                if isLoggedIn {
-                    Menu {
-                        Button("Выйти из аккаунта") {
-                            store.isSignOutPresented = true
-                        }
-                    } label: {
-                        Label("Профиль", image: "hi.person.fill")
+            if isLoggedIn {
+                Menu {
+                    Button("Выйти из аккаунта") {
+                        store.isSignOutPresented = true
                     }
-                    .menuStyle(.button)
-                    .menuIndicator(.hidden)
-                    .buttonStyle(KPSidebarRowStyle())
-                    .help("Аккаунт")
-                } else {
-                    Button {
-                        store.send(.signInTapped)
-                    } label: {
-                        Label("Войти", image: "hi.person.fill")
-                    }
-                    .buttonStyle(KPSidebarRowStyle())
+                } label: {
+                    Label("Профиль", image: "hi.person.fill")
                 }
-
-                KPSidebarClock()
-                    .padding(.trailing, 10)
+                .menuStyle(.button)
+                .menuIndicator(.hidden)
+                .buttonStyle(KPSidebarRowStyle())
+                .help("Аккаунт")
+            } else {
+                Button {
+                    store.send(.signInTapped)
+                } label: {
+                    Label("Войти", image: "hi.person.fill")
+                }
+                .buttonStyle(KPSidebarRowStyle())
             }
 
             if let isUserPremium, !KPDemo.isOn {
@@ -259,6 +254,8 @@ struct ContentView: View {
         switch tab {
         case .home:
             HomeView(store: store.scope(state: \.home, action: \.home))
+        case .newReleases:
+            ListView(store: store.scope(state: \.newReleases, action: \.newReleases))
         case .search:
             SearchView(store: store.scope(state: \.search, action: \.search))
         case .categories:

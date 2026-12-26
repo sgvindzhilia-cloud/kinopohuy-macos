@@ -121,17 +121,6 @@ private struct KPSidebarLabelStyle: LabelStyle {
     }
 }
 
-/// «20:48» at the sidebar's top, 24-hour whatever the system's language.
-struct KPSidebarClock: View {
-    var body: some View {
-        TimelineView(.everyMinute) { context in
-            Text(context.date, format: .dateTime.hour().minute().locale(Locale(identifier: "ru_RU")))
-                .font(KP.font(12, .medium).monospacedDigit())
-                .foregroundStyle(KP.fg55)
-        }
-    }
-}
-
 /// The round glass «Назад» over a page opened from a section.
 struct KPBackButton: View {
     let canGoBack: Bool

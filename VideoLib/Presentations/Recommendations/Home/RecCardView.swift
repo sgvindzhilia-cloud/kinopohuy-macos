@@ -100,6 +100,7 @@ struct RecCardView: View {
             KPPosterCard(
                 title: item.title.name,
                 subtitle: item.rec.reason.short.isEmpty ? item.title.cardSubtitle : item.rec.reason.short,
+                producer: item.title.countries.prefix(2).joined(separator: ", "),
                 rating: item.title.cornerRating.map(KP.ratingText),
                 ratingColor: item.title.cornerRating.map(KP.ratingColor) ?? .black.opacity(0.62),
                 width: width

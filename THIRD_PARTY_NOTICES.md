@@ -32,6 +32,13 @@
 
 Код «КиноПохуй» с aria2 не компонуется: он общается с отдельным процессом `aria2c` по локальному JSON-RPC. Поэтому лицензия MIT основного кода не меняется.
 
+### Montserrat Alternates
+
+- Что это: шрифт интерфейса.
+- Файлы: `VideoLib/Resources/Fonts/MontserratAlternates-*.ttf`.
+- Лицензия: SIL Open Font License 1.1, Copyright 2011 The Montserrat Project Authors. Полный текст: [`VideoLib/Resources/Fonts/MontserratAlternates-OFL.txt`](VideoLib/Resources/Fonts/MontserratAlternates-OFL.txt).
+- Источник: <https://github.com/JulietaUla/Montserrat>
+
 ### Inter
 
 - Что это: шрифт интерфейса.

@@ -62,10 +62,22 @@ struct CardView: View {
         }
     }
 
+    /// «2026, США, Драмы» from the site, in two lines: «2026 · Драмы», and the countries that made it.
+    private var caption: (subtitle: String?, producer: String) {
+        let parsed = CardCaptionParser.parse(movie.details)
+        guard !parsed.countries.isEmpty, let details = movie.details else { return (movie.details, "") }
+        let years = details.split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) }
+        let subtitle = [parsed.year == nil ? nil : years, parsed.genre].compactMap { $0 }.joined(separator: " · ")
+        return (subtitle.isEmpty ? nil : subtitle, parsed.countries.joined(separator: ", "))
+    }
+
     private var card: some View {
-        KPPosterCard(
+        let caption = caption
+
+        return KPPosterCard(
             title: movie.name,
-            subtitle: movie.details,
+            subtitle: caption.subtitle,
+            producer: caption.producer,
             rating: movie.cat?.rating.map(KP.ratingText),
             ratingColor: movie.cat?.rating.map(KP.ratingColor) ?? .black.opacity(0.62),
             note: movie.info?.title,

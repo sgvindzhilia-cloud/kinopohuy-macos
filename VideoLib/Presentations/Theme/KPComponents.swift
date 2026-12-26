@@ -7,6 +7,9 @@ import SwiftUI
 struct KPPosterCard<Poster: View>: View {
     var title: String?
     var subtitle: String?
+    /// The countries that made it, on a line of its own. Empty: not known, the line's place is kept (so a row stays
+    /// even); nil: this kind of card has no such line.
+    var producer: String?
     /// Top left: the rating («7.8»), as on the site, a dark badge.
     var rating: String?
     var ratingColor: Color = .black.opacity(0.62)
@@ -69,7 +72,7 @@ struct KPPosterCard<Poster: View>: View {
                 }
                 .scaleEffect(lifted ? 1.05 : 1, anchor: .bottom)
 
-            if title != nil || subtitle != nil {
+            if title != nil || subtitle != nil || producer != nil {
                 VStack(alignment: .leading, spacing: 3) {
                     if let title {
                         Text(verbatim: title)
@@ -83,8 +86,15 @@ struct KPPosterCard<Poster: View>: View {
                             .foregroundStyle(KP.fg38)
                             .lineLimit(1)
                     }
+                    if let producer, !producer.isEmpty {
+                        Text(verbatim: "Пр-во: \(producer)")
+                            .font(KP.font(metrics.cardSubtitle))
+                            .foregroundStyle(KP.fg55)
+                            .lineLimit(1)
+                            .help("Производство: \(producer)")
+                    }
                 }
-                .frame(width: width, height: metrics.captionHeight, alignment: .topLeading) // every row the same height
+                .frame(width: width, height: metrics.captionHeight + (producer == nil ? 0 : 18), alignment: .topLeading) // every row the same height
             }
         }
         .frame(width: width)
