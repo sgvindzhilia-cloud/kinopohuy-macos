@@ -54,8 +54,8 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
 // MARK: - Sidebar
 
-/// The sections down the left: the chosen one on a light chip with its icon in a white square (the app's "chosen is
-/// white"), ⌘1…⌘7 to jump between them.
+/// The sections down the left on a glass panel, as in the main window: the chosen one is white; ⌘1…⌘7 to jump between
+/// them.
 struct SettingsSidebar: View {
     @Binding var selection: SettingsSection
 
@@ -80,11 +80,14 @@ struct SettingsSidebar: View {
             .padding(.bottom, 16)
 
             ForEach(Array(SettingsSection.allCases.enumerated()), id: \.element) { index, section in
-                SettingsSidebarItem(section: section, selected: selection == section) {
+                Button {
                     withAnimation(.snappy(duration: 0.2)) {
                         selection = section
                     }
+                } label: {
+                    Label(section.title, image: "hi." + section.symbol)
                 }
+                .buttonStyle(KPSidebarRowStyle(selected: selection == section))
                 .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
             }
 
@@ -95,47 +98,12 @@ struct SettingsSidebar: View {
                 .foregroundStyle(KP.fg38)
                 .padding(.horizontal, 8)
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 52) // under the traffic lights
-        .padding(.bottom, 16)
+        .padding(.horizontal, 8)
+        .padding(.top, 44) // under the traffic lights
+        .padding(.bottom, 14)
         .frame(maxHeight: .infinity, alignment: .top)
-        .background(KP.ink)
-    }
-}
-
-private struct SettingsSidebarItem: View {
-    let section: SettingsSection
-    let selected: Bool
-    let action: () -> Void
-
-    @State private var hover = false
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                Image(hi: section.symbol)
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(selected ? KP.ink : KP.fg80)
-                    .frame(width: 24, height: 24)
-                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(selected ? KP.fg : KP.chip))
-
-                Text(verbatim: section.title)
-                    .font(KP.font(13.5, selected ? .semibold : .medium))
-                    .foregroundStyle(selected ? KP.fg : KP.fg70)
-
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 6)
-            .frame(height: 34)
-            .background(
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(selected ? KP.chip : hover ? KP.chip.opacity(0.5) : .clear)
-            )
-            .contentShape(.rect(cornerRadius: 9))
-        }
-        .buttonStyle(.plain)
-        .onHover { hover = $0 }
-        .animation(.snappy(duration: 0.15), value: hover)
+        .kpGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .padding(KP.sidebarMargin)
     }
 }
 

@@ -11,11 +11,7 @@ struct SettingsView: View {
     var body: some View {
         HStack(spacing: 0) {
             SettingsSidebar(selection: $ui.settingsSection)
-                .frame(width: 216)
-
-            Rectangle()
-                .fill(KP.line)
-                .frame(width: 1)
+                .frame(width: KP.sidebarWidth + KP.sidebarMargin * 2)
 
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 22) {

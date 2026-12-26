@@ -54,6 +54,7 @@ struct RestoreSheetView: View {
                         }
                         .padding(.horizontal, 15)
                         .padding(.vertical, 5)
+                        .font(KP.font(13.5, .medium))
                         .kpField()
                     }
 

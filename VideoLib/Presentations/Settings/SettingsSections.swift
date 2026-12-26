@@ -55,7 +55,7 @@ struct GeneralSettings: View {
         }
 
         SettingsGroup(title: "Вид") {
-            SettingsToggle(title: "Логотип и название в верхней панели", subtitle: "Выключите, чтобы разделы начинались сразу после кнопок окна", isOn: $showLogo)
+            SettingsToggle(title: "Логотип и название в боковом меню", subtitle: "Выключено: меню начинается сразу с профиля", isOn: $showLogo)
             SettingsToggle(title: "Снег на Новый год", subtitle: "Последние две недели декабря и первые две января", isOn: $snow)
         }
 

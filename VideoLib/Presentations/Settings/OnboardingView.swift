@@ -230,7 +230,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, 8)
 
-            Text(verbatim: "Войдите в аккаунт сайта, чтобы видеть закладки, «Продолжить просмотр» и новые серии. Или сделайте это позже: кнопка «Войти» в верхней панели.")
+            Text(verbatim: "Войдите в аккаунт сайта, чтобы видеть закладки, «Продолжить просмотр» и новые серии. Или сделайте это позже: кнопка «Войти» в боковом меню.")
                 .font(KP.font(13.5))
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
