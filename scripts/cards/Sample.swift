@@ -10,6 +10,7 @@ struct Sample: App {
         WindowGroup {
             VStack(alignment: .leading, spacing: 24) {
                 HStack(spacing: 8) {
+                    KPTrafficLights()
                     Text("Поиск").foregroundStyle(KP.fg55)
                     Spacer()
                 }
@@ -55,3 +56,5 @@ extension View {
 
 enum AppInfo { static let name = "Setria" }
 extension NSApplication { func terminateClosingSheets() { terminate(nil) } }
+
+enum Windows { case videolib; @MainActor var window: NSWindow? { NSApp.windows.first } }

@@ -48,7 +48,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Accoun
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             KPTrafficLights()
-                .frame(width: 62, height: 16)
+                .frame(height: 16)
                 .padding(.leading, 11)
                 .opacity(isFullScreen ? 0 : 1)
                 .allowsHitTesting(!isFullScreen)
@@ -233,35 +233,104 @@ struct KPSidebarWidth: NSViewRepresentable {
     }
 }
 
-/// The system's own close, minimise and full-screen buttons, placed in the sidebar and staying there; the window's, which
-/// the system moves about, are hidden while it isn't in full screen.
-struct KPTrafficLights: NSViewRepresentable {
-    func makeNSView(context _: Context) -> NSView { Group() }
+/// Close, minimise and full screen in the sidebar, drawn on the system's measures and colours, so they stay put and always
+/// show: the system moves its own about as pages open, and hides copies of them together with its own.
+struct KPTrafficLights: View {
+    private enum Light: CaseIterable {
+        case close, minimize, fullScreen
+
+        var color: Color {
+            switch self {
+            case .close: Color(.sRGB, red: 1, green: 0.341, blue: 0.4)
+            case .minimize: Color(.sRGB, red: 0.98, green: 0.776, blue: 0)
+            case .fullScreen: Color(.sRGB, red: 0.212, green: 0.784, blue: 0.365)
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .close: L("Закрыть")
+            case .minimize: L("Свернуть")
+            case .fullScreen: L("Во весь экран")
+            }
+        }
+
+        /// Its sign, in a unit square.
+        func sign(in rect: CGRect) -> Path {
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + rect.width * x, y: rect.minY + rect.height * y) }
+            return Path { path in
+                switch self {
+                case .close:
+                    path.move(to: point(0.29, 0.29)); path.addLine(to: point(0.71, 0.71))
+                    path.move(to: point(0.71, 0.29)); path.addLine(to: point(0.29, 0.71))
+                case .minimize:
+                    path.move(to: point(0.22, 0.5)); path.addLine(to: point(0.78, 0.5))
+                case .fullScreen:
+                    path.move(to: point(0.29, 0.29)); path.addLine(to: point(0.62, 0.29)); path.addLine(to: point(0.29, 0.62)); path.closeSubpath()
+                    path.move(to: point(0.71, 0.71)); path.addLine(to: point(0.38, 0.71)); path.addLine(to: point(0.71, 0.38)); path.closeSubpath()
+                }
+            }
+        }
+    }
+
+    @State private var hover = false
+    @Environment(\.appearsActive) private var appearsActive
+
+    var body: some View {
+        HStack(spacing: 9) {
+            ForEach(Light.allCases, id: \.self) { light in
+                Button {
+                    press(light)
+                } label: {
+                    ZStack {
+                        Circle().fill(appearsActive || hover ? light.color : Color.white.opacity(0.16))
+                        if hover {
+                            let sign = light.sign(in: CGRect(x: 0, y: 0, width: 14, height: 14))
+                            if light == .fullScreen {
+                                sign.fill(.black.opacity(0.55))
+                            } else {
+                                sign.stroke(.black.opacity(0.55), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                            }
+                        }
+                    }
+                    .frame(width: 14, height: 14)
+                    .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .focusable(false)
+                .accessibilityLabel(Text(verbatim: light.title))
+            }
+        }
+        .onHover { hover = $0 }
+        .background(KPSystemLightsHider())
+    }
+
+    private func press(_ light: Light) {
+        guard let window = Windows.videolib.window else { return }
+        switch light {
+        case .close: window.performClose(nil)
+        case .minimize: window.miniaturize(nil)
+        case .fullScreen:
+            // As on the system's: with Option it only zooms.
+            if NSEvent.modifierFlags.contains(.option) { window.performZoom(nil) } else { window.toggleFullScreen(nil) }
+        }
+    }
+}
+
+/// Keeps the window's own three buttons hidden, except in full screen: there they are on the strip that comes down with the
+/// menu bar.
+private struct KPSystemLightsHider: NSViewRepresentable {
+    func makeNSView(context _: Context) -> NSView { Probe() }
     func updateNSView(_: NSView, context _: Context) {}
 
-    private final class Group: NSView {
-        private static let pitch: CGFloat = 23
-        private var buttons: [NSButton] = []
+    private final class Probe: NSView {
         private var observers: [any NSObjectProtocol] = []
-        private var inside = false
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
             observers.forEach(NotificationCenter.default.removeObserver)
             observers = []
             guard let window else { return }
-
-            if buttons.isEmpty {
-                let mask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable]
-                for (index, type) in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].enumerated() {
-                    guard let button = NSWindow.standardWindowButton(type, for: mask) else { continue }
-                    button.setFrameOrigin(NSPoint(x: CGFloat(index) * Self.pitch, y: 0))
-                    addSubview(button)
-                    buttons.append(button)
-                }
-            }
-            for button in buttons { button.target = window }
-            if buttons.count == 3 { buttons[2].action = #selector(NSWindow.toggleFullScreen(_:)) }
 
             let names: [Notification.Name] = [
                 NSWindow.didBecomeKeyNotification, NSWindow.didResignKeyNotification, NSWindow.didResizeNotification,
@@ -275,31 +344,12 @@ struct KPTrafficLights: NSViewRepresentable {
             DispatchQueue.main.async { @MainActor [weak self] in self?.sync(entering: false) }
         }
 
-        /// The window's own buttons show only in full screen, on the strip that comes down with the menu bar.
         private func sync(entering: Bool) {
             guard let window else { return }
             let fullScreen = entering || window.styleMask.contains(.fullScreen)
             for type in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
                 window.standardWindowButton(type)?.isHidden = !fullScreen
             }
-            for button in buttons { button.needsDisplay = true }
         }
-
-        override func updateTrackingAreas() {
-            super.updateTrackingAreas()
-            trackingAreas.forEach(removeTrackingArea)
-            addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
-        }
-
-        override func mouseEntered(with _: NSEvent) { hover(true) }
-        override func mouseExited(with _: NSEvent) { hover(false) }
-
-        private func hover(_ value: Bool) {
-            inside = value
-            for button in buttons { button.needsDisplay = true }
-        }
-
-        /// The buttons ask the view they're in whether the pointer is over any of them, to show their signs together.
-        @objc(_mouseInGroup:) private func mouseInGroup(_: NSButton) -> Bool { inside }
     }
 }
