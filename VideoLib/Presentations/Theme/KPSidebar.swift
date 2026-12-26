@@ -308,7 +308,9 @@ struct KPTrafficLights: View {
     private func press(_ light: Light) {
         guard let window = Windows.videolib.window else { return }
         switch light {
-        case .close: window.performClose(nil)
+        case .close:
+            // Not performClose: that goes through the system's own button, which is hidden.
+            if window.delegate?.windowShouldClose?(window) ?? true { window.close() }
         case .minimize: window.miniaturize(nil)
         case .fullScreen:
             // As on the system's: with Option it only zooms.
