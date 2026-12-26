@@ -203,10 +203,10 @@ struct LicenseEntry: Identifiable, Hashable {
                 licenseBody: text("Hugeicons-MIT")
             ),
             LicenseEntry(
-                name: "Montserrat Alternates",
+                name: "Nunito Sans",
                 note: "Шрифт интерфейса, SIL Open Font License 1.1.",
-                url: URL(string: "https://github.com/JulietaUla/Montserrat"),
-                licenseBody: text("MontserratAlternates-OFL")
+                url: URL(string: "https://github.com/Fonthausen/NunitoSans"),
+                licenseBody: text("NunitoSans-OFL")
             ),
             LicenseEntry(
                 name: "Inter",

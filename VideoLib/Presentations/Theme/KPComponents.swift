@@ -94,7 +94,7 @@ struct KPPosterCard<Poster: View>: View {
                             .help("Производство: \(producer)")
                     }
                 }
-                .frame(width: width, height: metrics.captionHeight + (producer == nil ? 0 : 18), alignment: .topLeading) // every row the same height
+                .frame(width: width, height: metrics.captionHeight + (producer == nil ? 0 : 20), alignment: .topLeading) // every row the same height
             }
         }
         .frame(width: width)
@@ -432,9 +432,9 @@ struct KPHero<Art: View, Actions: View>: View {
                 if isPlaceholder || description?.isEmpty == false {
                     ZStack(alignment: .topLeading) {
                         if isPlaceholder {
-                            // As many bars as the description's lines, on its line pitch (Inter's line is ~1.21 of its size,
+                            // As many bars as the description's lines, on its line pitch (Nunito Sans's line is ~1.4 of its size,
                             // plus the line spacing): a long description, the usual case, then takes exactly their place.
-                            let line = metrics.body * 1.21
+                            let line = metrics.body * 1.4
                             VStack(alignment: .leading, spacing: line + 3 - 11) {
                                 ForEach(0 ..< descriptionLines, id: \.self) { index in
                                     KPSkeleton(width: index == descriptionLines - 1 ? 300 : [560, 540, 550, 520][index % 4] * (metrics.compact ? 0.9 : 1), height: 11)

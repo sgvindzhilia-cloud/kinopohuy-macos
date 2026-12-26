@@ -32,12 +32,12 @@
 
 Код «КиноПохуй» с aria2 не компонуется: он общается с отдельным процессом `aria2c` по локальному JSON-RPC. Поэтому лицензия MIT основного кода не меняется.
 
-### Montserrat Alternates
+### Nunito Sans
 
-- Что это: шрифт интерфейса.
-- Файлы: `VideoLib/Resources/Fonts/MontserratAlternates-*.ttf`.
-- Лицензия: SIL Open Font License 1.1, Copyright 2011 The Montserrat Project Authors. Полный текст: [`VideoLib/Resources/Fonts/MontserratAlternates-OFL.txt`](VideoLib/Resources/Fonts/MontserratAlternates-OFL.txt).
-- Источник: <https://github.com/JulietaUla/Montserrat>
+- Что это: шрифт интерфейса. Из вариативного файла сделаны отдельные начертания.
+- Файлы: `VideoLib/Resources/Fonts/NunitoSans-*.ttf`.
+- Лицензия: SIL Open Font License 1.1, Copyright 2016 The Nunito Sans Project Authors. Полный текст: [`VideoLib/Resources/Fonts/NunitoSans-OFL.txt`](VideoLib/Resources/Fonts/NunitoSans-OFL.txt).
+- Источник: <https://github.com/Fonthausen/NunitoSans>
 
 ### Inter
 

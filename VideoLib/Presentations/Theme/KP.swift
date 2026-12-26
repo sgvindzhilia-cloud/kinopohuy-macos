@@ -1,7 +1,7 @@
 import CoreText
 import SwiftUI
 
-/// КиноПохуй's look, shared with the TV app: #333333, Montserrat Alternates, white text at a few opacity tiers, a white
+/// КиноПохуй's look, shared with the TV app: #333333, Nunito Sans, white text at a few opacity tiers, a white
 /// capsule for the main action, Liquid Glass for everything that floats. No accent colour.
 enum KP {
     static let bg = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255) // #333333
@@ -30,11 +30,11 @@ enum KP {
     static let cardWidth: CGFloat = 168
     static func cardPosterPixels() -> CGSize { CGSize(width: cardWidth * 3, height: cardWidth * 4.5) }
 
-    /// Montserrat Alternates at a given weight; the system font if it didn't load. It runs wider than the sizes here were
-    /// chosen for (Inter), so it's drawn a little smaller.
+    /// Nunito Sans at a given weight; the system font if it didn't load. It runs a little narrower and smaller than the
+    /// sizes here were chosen for (Inter), so it's drawn a touch larger.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         guard fontsRegistered else { return .system(size: size, weight: weight) }
-        return .custom("MontserratAlternates-" + faceName(weight), fixedSize: size * 0.94)
+        return .custom("NunitoSans-" + faceName(weight), fixedSize: size * 1.03)
     }
 
     private static func faceName(_ weight: Font.Weight) -> String {
@@ -56,7 +56,7 @@ enum KP {
         guard !fontsRegistered else { return }
         let faces = ["Regular", "Light", "Medium", "SemiBold", "Bold", "ExtraBold", "Black", "Italic", "MediumItalic"]
         let registered = faces.map { face in
-            guard let url = bundle.url(forResource: "MontserratAlternates-\(face)", withExtension: "ttf") else { return false }
+            guard let url = bundle.url(forResource: "NunitoSans-\(face)", withExtension: "ttf") else { return false }
             return CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
         fontsRegistered = registered.allSatisfy { $0 }
