@@ -1,4 +1,5 @@
 name: Build
+# Macs are scarce: a try that got none within 15 minutes is followed by the next one.
 on:
   push:
     branches: [apple-glass]
@@ -6,46 +7,59 @@ on:
 permissions:
   contents: read
 jobs:
-  mac:
-    strategy:
-      fail-fast: false
-      matrix:
-        # Whichever kind of Mac is free first.
-        os: [macos-26, macos-15]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - name: Pick Xcode 26 or later
-        run: |
-          app=$(ls -d /Applications/Xcode_2[67]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
-          app=${app:-/Applications/Xcode.app}
-          echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
-          DEVELOPER_DIR=$app/Contents/Developer xcodebuild -version
-      - name: Build
-        run: DERIVED="$RUNNER_TEMP/kp" ./build-mac.sh --no-launch
-      - name: Pack
-        run: ditto -c -k --sequesterRsrc --keepParent "/Applications/Cinema.app" Cinema.app.zip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Cinema-${{ matrix.os }}
-          path: Cinema.app.zip
-      - name: Compiler errors
-        if: failure()
-        run: grep -E "error:" "$RUNNER_TEMP/kp.log" | sort -u | head -50 || true
-      - name: Pictures of the app
-        continue-on-error: true
-        run: |
-          shot() { screencapture -x -t png "$RUNNER_TEMP/$1.png"; sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$1.png" --out "$RUNNER_TEMP/$1.jpg" >/dev/null; echo "@@BEGIN$1"; base64 -i "$RUNNER_TEMP/$1.jpg" -b 2000; echo "@@END$1"; }
-          defaults write com.kinopohuy.mac AppleLanguages -array ru
-          open "/Applications/Cinema.app" --args -mirror '"\"https://example.com/\""'; sleep 15; shot 1
-          osascript -e 'tell application "System Events" to keystroke "," using command down' || true
-          sleep 4; shot 2
-          osascript -e 'tell application "Cinema" to quit' || true
-          sleep 3; open "/Applications/Cinema.app" --args -mirror '"\"https://example.com/\""' -app_language en -AppleLanguages '(en)'; sleep 12; shot 4
-          osascript -e 'tell application "System Events" to keystroke "," using command down' || true
-          sleep 4; shot 5
-          osascript -e 'tell application "Cinema" to quit' || true
-          cd VideoLib/Presentations/Theme
-          xcrun swiftc -swift-version 5 -parse-as-library -target arm64-apple-macos26.0 KP.swift KPMetrics.swift KPGlass.swift KPSidebar.swift KPScrollState.swift KPDemo.swift KPPosterCard.swift ../../Core/L10n.swift ../../../scripts/cards/Sample.swift -o "$RUNNER_TEMP/cards" 2>&1 | grep error: | head -20 || true
-          "$RUNNER_TEMP/cards" & sleep 6; shot 3; kill $! || true
+  a1:
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-26 }
+  a2:
+    needs: a1
+    if: always() && !cancelled() && needs.a1.result == 'failure' && needs.a1.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-26 }
+  a3:
+    needs: a2
+    if: always() && !cancelled() && needs.a2.result == 'failure' && needs.a2.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-26 }
+  a4:
+    needs: a3
+    if: always() && !cancelled() && needs.a3.result == 'failure' && needs.a3.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-26 }
+  a5:
+    needs: a4
+    if: always() && !cancelled() && needs.a4.result == 'failure' && needs.a4.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-26 }
+  a6:
+    needs: a5
+    if: always() && !cancelled() && needs.a5.result == 'failure' && needs.a5.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-26 }
+  b1:
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-15 }
+  b2:
+    needs: b1
+    if: always() && !cancelled() && needs.b1.result == 'failure' && needs.b1.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-15 }
+  b3:
+    needs: b2
+    if: always() && !cancelled() && needs.b2.result == 'failure' && needs.b2.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-15 }
+  b4:
+    needs: b3
+    if: always() && !cancelled() && needs.b3.result == 'failure' && needs.b3.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-15 }
+  b5:
+    needs: b4
+    if: always() && !cancelled() && needs.b4.result == 'failure' && needs.b4.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-15 }
+  b6:
+    needs: b5
+    if: always() && !cancelled() && needs.b5.result == 'failure' && needs.b5.outputs.ran != 'true'
+    uses: ./.github/workflows/mac.yml
+    with: { os: macos-15 }
