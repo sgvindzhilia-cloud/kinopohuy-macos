@@ -97,7 +97,7 @@ struct CommentsView: View {
         .alert($store.scope(state: \.moderationAlert, action: \.moderationAlert))
         .dialogSeverity(.automatic)
         .sheet(isPresented: $store.isCommentPresented) {
-            KPSheet(title: L("Комментарий"), symbol: "text.bubble.fill", width: 680) {
+            KPSheet(title: L("Комментарий"), symbol: "bubble.left.and.bubble.right", width: 680) {
                 if let comment = store.comment {
                     ScrollView(.vertical) {
                         CommentView(comment: comment)

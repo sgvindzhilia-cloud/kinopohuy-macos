@@ -39,7 +39,7 @@ struct BookmarksSheetView: View {
                 Button {
                     store.send(.createTapped)
                 } label: {
-                    Label(L("Новая папка"), image: "hi.plus")
+                    Label(L("Новая папка"), image: "hi.folder.badge.plus")
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 14))
                 Spacer()

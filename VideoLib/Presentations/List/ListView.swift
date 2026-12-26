@@ -121,6 +121,7 @@ struct ListView: View {
             Label(L("Фильтры"), image: "hi.line.3.horizontal.decrease")
         }
         .kpGlassMenu()
+        .help(L("Фильтры"))
         .disabled(store.movies.isLoading)
     }
 }

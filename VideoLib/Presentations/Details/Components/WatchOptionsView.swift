@@ -1,63 +1,22 @@
 import ComposableArchitecture
-import Defaults
 import SwiftUI
 
-/// Under a title's banner: the voice-overs, and for a series its seasons and episodes, chosen right on the page.
+/// Under a series' banner: its seasons and episodes, chosen right on the page (the voice-over is up in the buttons).
 /// An episode's tile starts it at once (its stream is fetched as soon as it's chosen).
 struct WatchOptionsView: View {
     @Bindable var store: StoreOf<MovieSelectionFeature>
-    /// The page's own list, shown (not yet choosable) until the selection has loaded where you left off, so the row
-    /// is there from the start instead of pushing the page down a moment later.
-    var pageActings: [MovieVoiceActing] = []
-    /// Likewise: the episodes' place is kept from the start for a series.
+    /// The episodes' place is kept from the start for a series, so the page isn't pushed down a moment later.
     var pageIsSeries = false
-    /// The site's «рейтинг озвучек»: each voice-over's share of the viewers, shown on its pill.
-    var popularity: [MovieVoiceActingRating] = []
     /// Starts the episode (nil: whatever is chosen) as soon as its stream is in.
     let play: (MovieEpisode?) -> Void
 
-    @Default(.isUserPremium) private var isUserPremium
     @Environment(\.kpMetrics) private var metrics
 
-    private var ready: Bool { store.details != nil }
     /// Still loading (not failed): only then do the page's stand-ins show.
     private var loading: Bool { store.details == nil && store.error == nil }
-    private var actings: [MovieVoiceActing] {
-        (store.details?.voiceActing ?? (loading ? pageActings : [])).filter { !KPDemo.hides($0.name) }
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: metrics.compact ? 12 : 14) {
-            if actings.count > 1 {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(verbatim: L("Озвучка"))
-                        .font(KP.font(12, .semibold))
-                        .foregroundStyle(KP.fg55)
-                        .kpGutter()
-                    ScrollView(.horizontal) {
-                        HStack(spacing: 8) {
-                            ForEach(actings) { acting in
-                                KPPill(
-                                    title: acting.name,
-                                    detail: detail(for: acting),
-                                    selected: acting == store.selectedActing,
-                                    dimmed: acting.isPremium && isUserPremium == nil
-                                ) {
-                                    if acting != store.selectedActing {
-                                        store.selectedActing = acting
-                                    }
-                                }
-                            }
-                        }
-                        .kpGutter()
-                        .padding(.vertical, 2)
-                    }
-                    .scrollIndicators(.never)
-                    .allowsHitTesting(ready)
-                    .animation(.smooth(duration: 0.3), value: store.selectedActing)
-                }
-            }
-
             if store.details.map({ $0.series != nil }) ?? (loading && pageIsSeries) {
                 let schedule = EpisodeSchedule(store.details?.schedule)
 
@@ -139,21 +98,6 @@ private enum EpisodeSlot: Identifiable {
         case let .released(episode): "e-\(episode.id)"
         case let .announced(entry): "a-\(entry.season)-\(entry.episode)"
         }
-    }
-}
-
-extension WatchOptionsView {
-    /// «42%», and what the site marks on it: «с рекламой», «CAMRip», «реж. версия», «премиум» (without premium).
-    func detail(for acting: MovieVoiceActing) -> String? {
-        var parts: [String] = []
-        if let percent = popularity.first(where: { $0.name == acting.name })?.percent {
-            parts.append(percent < 1 ? "<1%" : "\(Int(percent.rounded()))%")
-        }
-        if acting.isAds == "1" { parts.append(L("с рекламой")) }
-        if acting.isCamrip == "1" { parts.append("CAMRip") }
-        if acting.isDirector == "1" { parts.append(L("реж. версия")) }
-        if acting.isPremium, isUserPremium == nil { parts.append(L("премиум")) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
 

@@ -137,25 +137,59 @@ struct KPSecondaryButtonStyle: PrimitiveButtonStyle {
     }
 }
 
-/// A round icon button (the row arrows, a title's actions). Not filled: a bare icon that lights up under the pointer.
-struct KPIconButtonStyle: PrimitiveButtonStyle {
-    /// nil: beside the large capsules; otherwise the nearest of the system's sizes.
+/// A round icon button, and a menu's: always the same glass circle, as tall as the capsules beside it. Not filled: a bare
+/// icon that lights up under the pointer.
+struct KPIconButtonStyle: ButtonStyle {
+    /// nil: as tall as the large capsules.
     var diameter: CGFloat? = nil
     var filled = true
+    /// Something is on behind it (a filter): a white circle.
+    var active = false
+
+    @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
-        if filled {
-            KPSystemButton(configuration: configuration, size: controlSize, shape: .circle)
-                .fixedSize()
-        } else {
-            Button(configuration)
-                .buttonStyle(.accessoryBar)
+        let diameter = diameter ?? 36
+        return KPHoverable { hover in
+            configuration.label
+                .labelStyle(.iconOnly)
+                .font(.system(size: (diameter * 0.44).rounded()))
+                .foregroundStyle(active ? KP.ink : KP.fg)
+                .frame(width: diameter, height: diameter)
+                .contentShape(Circle())
+                .background {
+                    if active {
+                        Circle().fill(.white)
+                    } else if !filled, hover {
+                        Circle().fill(KP.chip)
+                    }
+                }
+                .viewModifier { view in
+                    if filled, !active {
+                        view.kpButtonGlass(in: Circle())
+                    } else {
+                        view
+                    }
+                }
+                .opacity(isEnabled ? 1 : 0.4)
         }
     }
+}
 
-    private var controlSize: ControlSize {
-        guard let diameter else { return .extraLarge }
-        return diameter >= 34 ? .extraLarge : diameter >= 28 ? .large : .regular
+/// A menu's glass capsule with a name in it, as tall as the round ones.
+struct KPMenuCapsuleStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(KP.font(13, .medium))
+            .foregroundStyle(KP.fg)
+            .lineLimit(1)
+            .padding(.horizontal, 16)
+            .frame(height: 36)
+            .contentShape(Capsule())
+            .kpButtonGlass(in: Capsule())
+            .opacity(isEnabled ? 1 : 0.4)
     }
 }
 

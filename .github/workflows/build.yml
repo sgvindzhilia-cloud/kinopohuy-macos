@@ -12,27 +12,27 @@ jobs:
     with: { os: macos-26 }
   a2:
     needs: a1
-    if: always() && !cancelled() && needs.a1.result == 'failure' && needs.a1.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.a1.result != 'success' && needs.a1.result != 'skipped' && needs.a1.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-26 }
   a3:
     needs: a2
-    if: always() && !cancelled() && needs.a2.result == 'failure' && needs.a2.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.a2.result != 'success' && needs.a2.result != 'skipped' && needs.a2.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-26 }
   a4:
     needs: a3
-    if: always() && !cancelled() && needs.a3.result == 'failure' && needs.a3.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.a3.result != 'success' && needs.a3.result != 'skipped' && needs.a3.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-26 }
   a5:
     needs: a4
-    if: always() && !cancelled() && needs.a4.result == 'failure' && needs.a4.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.a4.result != 'success' && needs.a4.result != 'skipped' && needs.a4.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-26 }
   a6:
     needs: a5
-    if: always() && !cancelled() && needs.a5.result == 'failure' && needs.a5.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.a5.result != 'success' && needs.a5.result != 'skipped' && needs.a5.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-26 }
   b1:
@@ -40,26 +40,26 @@ jobs:
     with: { os: macos-15 }
   b2:
     needs: b1
-    if: always() && !cancelled() && needs.b1.result == 'failure' && needs.b1.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.b1.result != 'success' && needs.b1.result != 'skipped' && needs.b1.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-15 }
   b3:
     needs: b2
-    if: always() && !cancelled() && needs.b2.result == 'failure' && needs.b2.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.b2.result != 'success' && needs.b2.result != 'skipped' && needs.b2.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-15 }
   b4:
     needs: b3
-    if: always() && !cancelled() && needs.b3.result == 'failure' && needs.b3.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.b3.result != 'success' && needs.b3.result != 'skipped' && needs.b3.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-15 }
   b5:
     needs: b4
-    if: always() && !cancelled() && needs.b4.result == 'failure' && needs.b4.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.b4.result != 'success' && needs.b4.result != 'skipped' && needs.b4.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-15 }
   b6:
     needs: b5
-    if: always() && !cancelled() && needs.b5.result == 'failure' && needs.b5.outputs.ran != 'true'
+    if: always() && !cancelled() && needs.b5.result != 'success' && needs.b5.result != 'skipped' && needs.b5.outputs.ran != 'true'
     uses: ./.github/workflows/mac.yml
     with: { os: macos-15 }

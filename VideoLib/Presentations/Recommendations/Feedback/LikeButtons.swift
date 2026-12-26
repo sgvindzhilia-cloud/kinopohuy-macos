@@ -7,8 +7,6 @@ import SwiftUI
 struct LikeButtons: View {
     let store: StoreOf<FeedbackBarFeature>
 
-    @Environment(\.kpMetrics) private var metrics
-
     private var liked: Bool { store.level == .like || store.level == .love }
     private var disliked: Bool { store.level == .notForMe }
 
@@ -23,7 +21,7 @@ struct LikeButtons: View {
             }
         }
         .padding(.horizontal, 4)
-        .kpClearGlass(in: Capsule())
+        .kpButtonGlass(in: Capsule())
         .opacity(store.isLoaded ? 1 : 0.6)
         .onAppear {
             store.send(.onAppear)
@@ -34,10 +32,10 @@ struct LikeButtons: View {
         Button(action: action) {
             KPHoverable { hover in
                 Image(hi: on ? symbol + ".fill" : symbol)
-                    .font(.system(size: metrics.control * 0.4, weight: .semibold))
+                    .font(.system(size: 16))
                     .contentTransition(.symbolEffect(.replace))
                     .foregroundStyle(on || hover ? KP.fg : KP.fg80)
-                    .frame(width: metrics.control, height: metrics.control)
+                    .frame(width: 36, height: 36)
                     .contentShape(Rectangle())
             }
         }

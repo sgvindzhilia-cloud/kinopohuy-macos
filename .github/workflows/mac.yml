@@ -27,11 +27,11 @@ jobs:
       - name: Build
         run: DERIVED="$RUNNER_TEMP/kp" ./build-mac.sh --no-launch
       - name: Pack
-        run: ditto -c -k --sequesterRsrc --keepParent "/Applications/Cinema.app" Cinema.app.zip
+        run: ditto -c -k --sequesterRsrc --keepParent "/Applications/Setria.app" Setria.app.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Cinema-${{ inputs.os }}
-          path: Cinema.app.zip
+          name: Setria-${{ inputs.os }}
+          path: Setria.app.zip
       - name: Compiler errors
         if: failure()
         run: grep -E "error:" "$RUNNER_TEMP/kp.log" | sort -u | head -50 || true
@@ -40,14 +40,14 @@ jobs:
         run: |
           shot() { screencapture -x -t png "$RUNNER_TEMP/$1.png"; sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$1.png" --out "$RUNNER_TEMP/$1.jpg" >/dev/null; echo "@@BEGIN$1"; base64 -i "$RUNNER_TEMP/$1.jpg" -b 2000; echo "@@END$1"; }
           defaults write com.kinopohuy.mac AppleLanguages -array ru
-          open "/Applications/Cinema.app" --args -mirror '"\"https://example.com/\""'; sleep 15; shot 1
+          open "/Applications/Setria.app" --args -mirror '"\"https://example.com/\""'; sleep 15; shot 1
           osascript -e 'tell application "System Events" to keystroke "," using command down' || true
           sleep 4; shot 2
-          osascript -e 'tell application "Cinema" to quit' || true
-          sleep 3; open "/Applications/Cinema.app" --args -mirror '"\"https://example.com/\""' -app_language en -AppleLanguages '(en)'; sleep 12; shot 4
+          osascript -e 'tell application "Setria" to quit' || true
+          sleep 3; open "/Applications/Setria.app" --args -mirror '"\"https://example.com/\""' -app_language en -AppleLanguages '(en)'; sleep 12; shot 4
           osascript -e 'tell application "System Events" to keystroke "," using command down' || true
           sleep 4; shot 5
-          osascript -e 'tell application "Cinema" to quit' || true
+          osascript -e 'tell application "Setria" to quit' || true
           cd VideoLib/Presentations/Theme
           xcrun swiftc -swift-version 5 -parse-as-library -target arm64-apple-macos26.0 KP.swift KPMetrics.swift KPGlass.swift KPSidebar.swift KPScrollState.swift KPDemo.swift KPPosterCard.swift ../../Core/L10n.swift ../../../scripts/cards/Sample.swift -o "$RUNNER_TEMP/cards" 2>&1 | grep error: | head -20 || true
           "$RUNNER_TEMP/cards" & sleep 6; shot 3; kill $! || true

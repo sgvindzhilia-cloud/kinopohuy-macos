@@ -72,7 +72,7 @@ struct PickForMeView: View {
 
     private var field: some View {
         HStack(spacing: 10) {
-            Image(hi: "text.bubble")
+            Image(hi: "bubble.left.and.bubble.right")
                 .foregroundStyle(KP.fg55)
             TextField(
                 "",
@@ -341,7 +341,7 @@ struct PickForMeView: View {
                     } label: {
                         Image(hi: "ellipsis")
                     }
-                    .kpGlassMenu(circle: true)
+                    .kpGlassMenu(diameter: 30)
                     .help(L("Не сегодня, не моё, уже смотрел"))
                 }
             }

@@ -305,7 +305,8 @@ struct KPHero<Art: View, Actions: View>: View {
                                         Text(verbatim: facts.joined(separator: "  ·  "))
                                             .font(KP.font(metrics.facts, .medium))
                                             .foregroundStyle(KP.fg70)
-                                            .lineLimit(1)
+                                            .lineLimit(2)
+                                        .fixedSize(horizontal: false, vertical: true)
                                     }
                                 }
                                 .transition(.opacity)

@@ -257,7 +257,7 @@ struct HomeView: View {
         } label: {
             Image(hi: "ellipsis")
         }
-        .kpGlassMenu(circle: true, size: .extraLarge)
+        .kpGlassMenu()
         .help(L("Почему это, не сегодня, не моё"))
         .popover(isPresented: $whyPresented, arrowEdge: .bottom) {
             WhyThisView(titleId: id, name: name) {

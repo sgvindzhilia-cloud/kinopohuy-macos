@@ -5,7 +5,7 @@ import SwiftUI
 
 // MARK: - Pieces shared by the About window and Settings → «О программе»
 
-/// The icon, «Cinema», the version, what the app is, the copyright.
+/// The icon, «Setria», the version, what the app is, the copyright.
 struct AboutHero: View {
     var iconSize: CGFloat = 96
 
@@ -167,7 +167,7 @@ struct SupportProjectCard: View {
                         .font(KP.font(16, .bold))
                         .foregroundStyle(KP.fg)
 
-                    Text(verbatim: L("Cinema сделан на основе открытого проекта КиноПохуй, и все функции доступны всем. Донат — просто спасибо его автору: он пойдёт на сертификат Apple и на новые функции."))
+                    Text(verbatim: L("Setria сделан на основе открытого проекта КиноПохуй, и все функции доступны всем. Донат — просто спасибо его автору: он пойдёт на сертификат Apple и на новые функции."))
                         .font(KP.font(12.5))
                         .foregroundStyle(KP.fg55)
                         .lineSpacing(2)
@@ -376,7 +376,7 @@ struct AboutSettings: View {
 
 // MARK: - The About window
 
-/// «О программе «Cinema»»: a small window of its own in place of the standard panel.
+/// «О программе «Setria»»: a small window of its own in place of the standard panel.
 struct AboutView: View {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings

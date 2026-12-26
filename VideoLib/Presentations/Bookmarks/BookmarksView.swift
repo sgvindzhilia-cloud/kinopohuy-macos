@@ -15,9 +15,10 @@ struct BookmarksView: View {
                     Button {
                         store.send(.createTapped)
                     } label: {
-                        Label(L("Новая папка"), image: "hi.plus")
+                        Label(L("Новая папка"), image: "hi.folder.badge.plus")
                     }
-                    .buttonStyle(KPSecondaryButtonStyle(size: 13))
+                    .buttonStyle(KPIconButtonStyle())
+                    .help(L("Новая папка"))
                     .keyboardShortcut("n", modifiers: .command)
                     .disabled(store.bookmarks.data == nil)
 
@@ -134,6 +135,7 @@ struct BookmarksView: View {
             Label(L("Фильтры"), image: "hi.line.3.horizontal.decrease")
         }
         .kpGlassMenu()
+        .help(L("Фильтры"))
         .disabled(store.movies.isLoading || store.selectedBookmark == nil)
     }
 }

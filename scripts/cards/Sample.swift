@@ -23,7 +23,7 @@ struct Sample: App {
                 HStack(spacing: 12) {
                     Button("Смотреть") {}.buttonStyle(KPPrimaryButtonStyle())
                     Button("Подробнее") {}.buttonStyle(KPSecondaryButtonStyle())
-                    Menu { Button("А") {} } label: { Image(systemName: "ellipsis") }.kpGlassMenu(circle: true, size: .extraLarge)
+                    Menu { Button("А") {} } label: { Image(systemName: "ellipsis") }.kpGlassMenu()
                     KPPill(title: "Выбрано", selected: true) {}
                     KPPill(title: "Дубляж", detail: "42%") {}
                 }
@@ -53,5 +53,5 @@ extension View {
     func viewModifier(@ViewBuilder body: (_ content: Self) -> some View) -> some View { body(self) }
 }
 
-enum AppInfo { static let name = "Cinema" }
+enum AppInfo { static let name = "Setria" }
 extension NSApplication { func terminateClosingSheets() { terminate(nil) } }

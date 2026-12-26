@@ -9,24 +9,42 @@ struct SearchView: View {
 
     @FocusState private var fieldFocused: Bool
     @Environment(\.kpMetrics) private var metrics
+    @State private var kind = SearchKind.all
 
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: metrics.sectionGap - 6) {
-                field
+                HStack(spacing: 10) {
+                    field
+                    filter
+                }
+                .kpGutter()
 
                 if let movies = store.movies.data, !movies.isEmpty {
-                    KPGrid(items: movies) { movie in
+                    let shown = movies.filter(kind.matches)
+                    KPGrid(items: shown) { movie in
                         CardView(movie: movie) {
                             store.send(.resultOpened)
                         }
                         .equatable()
                         .onAppear {
-                            if store.paginationState == .idle, movies.suffix(12).contains(where: { $0.id == movie.id }) {
+                            if store.paginationState == .idle, shown.suffix(12).contains(where: { $0.id == movie.id }) {
                                 store.send(.loadMore)
                             }
                         }
                     }
+                    if shown.isEmpty, store.paginationState != .loading {
+                        KPEmptyView(message: L("Ничего не нашлось — попробуйте другой фильтр"), symbol: "line.3.horizontal.decrease")
+                            .frame(height: 300)
+                    }
+                    // Few of this kind among what's loaded: more pages, up to a limit, until there's a screenful.
+                    Color.clear
+                        .frame(height: 0)
+                        .task(id: "\(movies.count) \(kind) \(store.paginationState == .idle)") {
+                            if kind != .all, shown.count < 12, movies.count < 250, store.paginationState == .idle {
+                                store.send(.loadMore)
+                            }
+                        }
                 } else if let error = store.movies.error {
                     KPErrorView(message: error.kpMessage) { store.send(.reload) }
                         .frame(height: 300)
@@ -88,7 +106,22 @@ struct SearchView: View {
         .contentShape(Capsule())
         .onTapGesture { fieldFocused = true }
         .kpGlass(in: Capsule())
-        .kpGutter()
+    }
+
+    /// What kind of titles to show, as a round glass button beside the field; white while one is chosen.
+    private var filter: some View {
+        Menu {
+            Picker(L("Фильтры"), selection: $kind) {
+                ForEach(SearchKind.allCases, id: \.self) { kind in
+                    Text(verbatim: kind.title).tag(kind)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Label(L("Фильтры"), image: "hi.line.3.horizontal.decrease")
+        }
+        .kpGlassMenu(diameter: 40, active: kind != .all)
+        .help(L("Фильтры"))
     }
 
     /// Nothing typed yet: where you searched lately, then what's watched now.
@@ -128,7 +161,7 @@ struct SearchView: View {
                 VStack(alignment: .leading, spacing: metrics.stackGap) {
                     KPSectionTitle(title: L("Популярно сейчас"))
                         .kpGutter()
-                    KPGrid(items: popular) { movie in
+                    KPGrid(items: popular.filter(kind.matches)) { movie in
                         CardView(movie: movie)
                             .equatable()
                     }
@@ -171,5 +204,28 @@ private struct QuietTextButton: View {
         .buttonStyle(.plain)
         .onHover { hover = $0 }
         .animation(.snappy(duration: 0.15), value: hover)
+    }
+}
+
+/// The search's filter: by the kind the site marks on each poster.
+private enum SearchKind: CaseIterable {
+    case all, films, series, cartoons, anime, shows
+
+    var title: String {
+        switch self {
+        case .all: L("Всё")
+        case .films: L("Фильмы")
+        case .series: L("Сериалы")
+        case .cartoons: L("Мультфильмы")
+        case .anime: L("Аниме")
+        case .shows: L("Передачи")
+        }
+    }
+
+    func matches(_ movie: MovieSimple) -> Bool {
+        switch (self, movie.cat) {
+        case (.all, _), (.films, .film?), (.series, .series?), (.cartoons, .cartoon?), (.anime, .anime?), (.shows, .show?): true
+        default: false
+        }
     }
 }

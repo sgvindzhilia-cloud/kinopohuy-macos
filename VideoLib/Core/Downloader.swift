@@ -10,9 +10,9 @@ class Downloader {
     @ObservationIgnored static let shared = Downloader()
 
     /// The folder in ~/Downloads that downloads go into.
-    @ObservationIgnored static let folderName = "Cinema"
+    @ObservationIgnored static let folderName = "Setria"
 
-    /// ~/Downloads/Cinema (Settings → «Загрузки» shows it in Finder).
+    /// ~/Downloads/Setria (Settings → «Загрузки» shows it in Finder).
     static var folderURL: URL? {
         FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first?
             .appending(path: folderName, directoryHint: .isDirectory)

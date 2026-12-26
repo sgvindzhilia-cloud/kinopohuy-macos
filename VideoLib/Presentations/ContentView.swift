@@ -16,6 +16,7 @@ struct ContentView: View {
 
     @Bindable private var ui = AppUI.shared
     @State private var isOnboardingPresented = false
+    @State private var isFullScreen = false
 
     private var visibleTabs: [Tabs] { Tabs.barOrder.filter { isLoggedIn || !$0.needAccount } }
 
@@ -23,7 +24,7 @@ struct ContentView: View {
     /// one is pushed on the shared stack.
     private var shell: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
-            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select) {
+            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select, isFullScreen: isFullScreen) {
                 if showLogo {
                     KPLogo(height: 18, mark: Image(.appLogo))
                         .padding(.leading, 6)
@@ -34,12 +35,22 @@ struct ContentView: View {
             } account: {
                 sidebarAccount
             }
-            .navigationSplitViewColumnWidth(min: 210, ideal: 230, max: 280)
+            .frame(minWidth: 240)
+            .background(KPSidebarWidth(width: 250))
+            .navigationSplitViewColumnWidth(min: 250, ideal: 250, max: 320)
             .toolbar(removing: .sidebarToggle)
         } detail: {
             pages
         }
         .background(KPToolbarWindow())
+        // In full screen the empty toolbar strip would cut the sidebar's top off: it hides, and «Назад» moves onto the page.
+        .windowToolbarFullScreenVisibility(.onHover)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willEnterFullScreenNotification)) { note in
+            if let window = note.object as? NSWindow, window == Windows.videolib.window { isFullScreen = true }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { note in
+            if let window = note.object as? NSWindow, window == Windows.videolib.window { isFullScreen = false }
+        }
         .frame(minWidth: 1100, minHeight: 680)
         .kpMetricsFromWindow()
         .environment(\.kpScrollState, scrollState)
@@ -72,6 +83,12 @@ struct ContentView: View {
                 .opacity(pageFade.cover)
                 .ignoresSafeArea()
                 .allowsHitTesting(pageFade.blocking)
+
+            if isFullScreen {
+                backButton
+                    .padding(.leading, KP.gutter)
+                    .padding(.top, 14)
+            }
         }
         .ignoresSafeArea(edges: .top)
         .background(KP.bg.ignoresSafeArea())
@@ -84,10 +101,10 @@ struct ContentView: View {
     @ToolbarContentBuilder
     private var backItem: some ToolbarContent {
         if #available(macOS 26.0, *) {
-            ToolbarItem(placement: .navigation) { backButton }
+            ToolbarItem(placement: .navigation) { if !isFullScreen { backButton } }
                 .sharedBackgroundVisibility(.hidden)
         } else {
-            ToolbarItem(placement: .navigation) { backButton }
+            ToolbarItem(placement: .navigation) { if !isFullScreen { backButton } }
         }
     }
 

@@ -31,6 +31,8 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Accoun
     let title: (Tab) -> String
     let symbol: (Tab) -> String
     let select: (Tab) -> Void
+    /// No toolbar strip above it then.
+    var isFullScreen = false
     @ViewBuilder var header: () -> Header
     @ViewBuilder var tools: () -> Tools
     @ViewBuilder var account: () -> Account
@@ -58,6 +60,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Accoun
                 tools()
             }
             .padding(.horizontal, 10)
+            .padding(.top, isFullScreen ? 10 : 0)
         }
         .scrollIndicators(.never)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -155,6 +158,47 @@ struct KPToolbarWindow: NSViewRepresentable {
                 window.titlebarSeparatorStyle = .none
                 if window.toolbar == nil { window.toolbar = NSToolbar() }
                 window.toolbarStyle = .unified
+            }
+        }
+    }
+}
+
+/// Keeps a split view's sidebar at least this wide: the system restores whatever width it had, down to one that cuts the
+/// names. Put in the sidebar's background.
+struct KPSidebarWidth: NSViewRepresentable {
+    let width: CGFloat
+
+    func makeNSView(context _: Context) -> NSView { Probe(width: width) }
+    func updateNSView(_: NSView, context _: Context) {}
+
+    private final class Probe: NSView {
+        let width: CGFloat
+
+        init(width: CGFloat) {
+            self.width = width
+            super.init(frame: .zero)
+        }
+
+        @available(*, unavailable)
+        required init?(coder _: NSCoder) { fatalError() }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard window != nil else { return }
+            DispatchQueue.main.async { @MainActor [weak self] in self?.apply() }
+        }
+
+        private func apply() {
+            var view = superview
+            while let current = view, !(current is NSSplitView) { view = current.superview }
+            guard let split = view as? NSSplitView else { return }
+            split.autosaveName = nil
+            if let item = (split.delegate as? NSSplitViewController)?.splitViewItems.first {
+                item.minimumThickness = width
+                item.canCollapse = false
+            }
+            if let first = split.arrangedSubviews.first, first.frame.width < width {
+                split.setPosition(width, ofDividerAt: 0)
             }
         }
     }

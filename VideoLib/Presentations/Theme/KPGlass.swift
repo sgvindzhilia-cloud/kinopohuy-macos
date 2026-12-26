@@ -145,20 +145,22 @@ struct KPGlassButtonStyle: ButtonStyle {
 }
 
 extension View {
-    /// A menu's button as the system's glass one: a circle for a bare icon («…»), a capsule for a name. The app's own
-    /// button styles don't reach a menu's button.
-    func kpGlassMenu(circle: Bool = false, size: ControlSize = .regular) -> some View {
+    /// The same glass as the system's buttons, for the shapes drawn here.
+    @ViewBuilder
+    func kpButtonGlass(in shape: some Shape) -> some View {
+        if #available(macOS 26.0, *) {
+            glassEffect(.regular.interactive(), in: shape)
+        } else {
+            background(.ultraThinMaterial, in: shape)
+                .overlay(shape.stroke(.white.opacity(0.18), lineWidth: 1))
+        }
+    }
+
+    /// A menu behind a bare icon: the round glass button.
+    func kpGlassMenu(diameter: CGFloat? = nil, active: Bool = false) -> some View {
         menuStyle(.button)
             .menuIndicator(.hidden)
-            .viewModifier { view in
-                if #available(macOS 26.0, *) {
-                    view.buttonStyle(.glass)
-                } else {
-                    view.buttonStyle(.bordered)
-                }
-            }
-            .buttonBorderShape(circle ? .circle : .capsule)
-            .controlSize(size)
+            .buttonStyle(KPIconButtonStyle(diameter: diameter, active: active))
             .fixedSize()
     }
 }

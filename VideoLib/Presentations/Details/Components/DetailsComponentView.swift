@@ -147,9 +147,9 @@ struct DetailsComponentView: View {
         VStack(alignment: .leading, spacing: metrics.sectionGap) {
             // Only with something to choose: an empty slot would still take the sections' spacing.
             if let selection = store.scope(state: \.selection, action: \.selection),
-               details.series != nil || (details.voiceActing?.count ?? 0) > 1
+               details.series != nil
             {
-                WatchOptionsView(store: selection, pageActings: details.voiceActing ?? [], pageIsSeries: details.series != nil, popularity: details.voiceActingRating ?? []) { episode in
+                WatchOptionsView(store: selection, pageIsSeries: true) { episode in
                     playEpisode(episode)
                 }
                 .padding(.top, -(metrics.sectionGap * 0.4).rounded())
@@ -384,20 +384,27 @@ struct DetailsComponentView: View {
             .transition(.scale(scale: 0.6, anchor: .leading).combined(with: .opacity))
         }
 
+        if (details.voiceActing?.count ?? 0) > 1 {
+            VoiceMenu(
+                actings: store.selection?.details?.voiceActing ?? details.voiceActing ?? [],
+                selected: store.selection?.selectedActing,
+                popularity: details.voiceActingRating ?? []
+            ) { acting in
+                store.send(.selection(.binding(.set(\.selectedActing, acting))))
+            }
+            .disabled(store.selection?.details == nil)
+        }
+
         if isLoggedIn {
-            // «В закладках» with a filled mark once it's in any folder.
+            // A filled mark once it's in any folder.
             let bookmarked = store.isBookmarked == true
             Button {
                 store.send(.bookmarksTapped)
             } label: {
-                Label {
-                    Text(verbatim: bookmarked ? L("В закладках") : L("В закладки"))
-                } icon: {
-                    Image(hi: bookmarked ? "bookmark.fill" : "bookmark")
-                }
-                .contentTransition(.opacity)
+                Image(hi: bookmarked ? "bookmark.fill" : "bookmark")
+                    .contentTransition(.opacity)
             }
-            .buttonStyle(KPSecondaryButtonStyle())
+            .buttonStyle(KPIconButtonStyle())
             .help(bookmarked ? L("Уже в закладках: изменить папки") : L("Добавить в закладки"))
         }
 
@@ -461,7 +468,7 @@ struct DetailsComponentView: View {
             KPSectionTitle(title: details.series != nil ? L("О сериале") : L("О фильме"))
 
             HStack(alignment: .top, spacing: metrics.compact ? 32 : 40) {
-                VStack(alignment: .leading, spacing: metrics.compact ? 10 : 12) {
+                VStack(alignment: .leading, spacing: 12) {
                     if let slogan = details.slogan, !slogan.isEmpty, slogan != "-" {
                         FactRow(label: L("Слоган")) {
                             Text(verbatim: slogan).italic()
@@ -470,22 +477,9 @@ struct DetailsComponentView: View {
                     if let releaseDate = details.releaseDate, !releaseDate.isEmpty {
                         FactRow(label: L("Дата выхода")) { Text(verbatim: releaseDate) }
                     }
-                    if let countries = details.countries, !countries.isEmpty {
-                        FactRow(label: L("Производство")) { ChipLinks(items: countries) }
-                    }
-                    if let genres = details.genres, !genres.isEmpty {
-                        FactRow(label: L("Жанр")) { ChipLinks(items: genres) }
-                    }
-                    if let producer = details.producer, !producer.isEmpty {
-                        FactRow(label: L("Режиссёр")) { ChipLinks(items: producer) }
-                    }
-                }
-                .frame(maxWidth: 640, alignment: .leading)
-
-                VStack(alignment: .leading, spacing: metrics.compact ? 10 : 12) {
                     if details.imdbRating != nil || details.kpRating != nil || details.waRating != nil {
                         FactRow(label: L("Оценки")) {
-                            HStack(spacing: 8) {
+                            FlowLayout(spacing: 6) {
                                 if let r = details.imdbRating { RatingLink(source: "IMDb", rating: r) }
                                 if let r = details.kpRating { RatingLink(source: L("КиноПоиск"), rating: r) }
                                 if let r = details.waRating { RatingLink(source: "World Art", rating: r) }
@@ -496,20 +490,21 @@ struct DetailsComponentView: View {
                             }
                         }
                     }
-                    if let lists = details.lists, !lists.isEmpty {
-                        FactRow(label: L("В списках")) { ChipLinks(items: lists) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                VStack(alignment: .leading, spacing: 12) {
+                    if let countries = details.countries, !countries.isEmpty {
+                        FactRow(label: L("Производство")) { ChipLinks(items: countries) }
                     }
-                    if let collections = details.collections, !collections.isEmpty {
-                        FactRow(label: L("Подборки")) { ChipLinks(items: collections) }
+                    if let genres = details.genres, !genres.isEmpty {
+                        FactRow(label: L("Жанр")) { ChipLinks(items: genres) }
                     }
-                    // «Вам подойдёт?»: only once the recommender knows enough to say (nothing is drawn otherwise).
-                    if let titleId = store.feedback.titleId {
-                        Color.clear
-                            .frame(height: 0)
-                            .kpFitVerdictRow(titleId: titleId, label: L("Вам подойдёт?"), spacing: 0)
+                    if let producer = details.producer, !producer.isEmpty {
+                        FactRow(label: L("Режиссёр")) { ChipLinks(items: producer) }
                     }
                 }
-                .frame(maxWidth: 560, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .kpGutter()
@@ -534,7 +529,6 @@ struct DetailsComponentView: View {
                     FranchiseRow(part: part)
                 }
             }
-            .frame(maxWidth: 900, alignment: .leading)
         }
         .kpGutter()
     }
@@ -583,7 +577,6 @@ struct DetailsComponentView: View {
                     .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(KP.surface.opacity(0.7)))
                 }
             }
-            .frame(maxWidth: 900, alignment: .leading)
         }
         .kpGutter()
     }
@@ -682,14 +675,82 @@ private struct FactRow<Value: View>: View {
     }
 }
 
-/// Countries, genres, people, lists, collections: small capsules that open their lists.
+/// The voice-over beside the title's other buttons: its name, and the whole list in the system's menu, each with its share
+/// of the viewers and the site's marks («42% · с рекламой»).
+private struct VoiceMenu: View {
+    let actings: [MovieVoiceActing]
+    let selected: MovieVoiceActing?
+    let popularity: [MovieVoiceActingRating]
+    let choose: (MovieVoiceActing) -> Void
+
+    @Default(.isUserPremium) private var isUserPremium
+
+    var body: some View {
+        let shown = actings.filter { !KPDemo.hides($0.name) }
+        Menu {
+            Picker(L("Озвучка"), selection: Binding {
+                selected?.id
+            } set: { id in
+                if let acting = shown.first(where: { $0.id == id }), acting != selected { choose(acting) }
+            }) {
+                ForEach(shown) { acting in
+                    Text(verbatim: label(acting)).tag(acting.id as UUID?)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 7) {
+                Image(hi: "waveform")
+                Text(verbatim: short(selected?.name) ?? L("Озвучка"))
+                Image(hi: "chevron.down").font(.system(size: 11))
+            }
+        }
+        .menuStyle(.button)
+        .menuIndicator(.hidden)
+        .buttonStyle(KPMenuCapsuleStyle())
+        .fixedSize()
+        .help(L("Озвучка"))
+    }
+
+    private func short(_ name: String?) -> String? {
+        guard let name, !name.isEmpty else { return nil }
+        return name.count > 24 ? name.prefix(22).trimmingCharacters(in: .whitespaces) + "…" : name
+    }
+
+    private func label(_ acting: MovieVoiceActing) -> String {
+        var parts: [String] = []
+        if let percent = popularity.first(where: { $0.name == acting.name })?.percent {
+            parts.append(percent < 1 ? "<1%" : "\(Int(percent.rounded()))%")
+        }
+        if acting.isAds == "1" { parts.append(L("с рекламой")) }
+        if acting.isCamrip == "1" { parts.append("CAMRip") }
+        if acting.isDirector == "1", !acting.name.contains("реж") { parts.append(L("реж. версия")) }
+        if acting.isPremium, isUserPremium == nil { parts.append(L("премиум")) }
+        return ([acting.name] + parts).joined(separator: " · ")
+    }
+}
+
+/// Countries, genres, people: small capsules that open their lists; past two, an arrow shows the rest.
 private struct ChipLinks<T: Named>: View {
     let items: [T]
 
+    /// How many show until the arrow is pressed.
+    private static var limit: Int { 2 }
+    @State private var expanded = false
+
     var body: some View {
         FlowLayout(spacing: 6) {
-            ForEach(items) { item in
+            ForEach(expanded ? items : Array(items.prefix(Self.limit))) { item in
                 ChipLink(item: item)
+            }
+            if items.count > Self.limit {
+                Button {
+                    withAnimation(.snappy) { expanded.toggle() }
+                } label: {
+                    Image(hi: expanded ? "chevron.up" : "chevron.down")
+                }
+                .buttonStyle(KPIconButtonStyle(diameter: 28))
+                .help(expanded ? L("Свернуть") : L("Подробнее"))
             }
         }
     }
@@ -709,11 +770,11 @@ private struct ChipLink<T: Named>: View {
     var body: some View {
         KPRouteLink(route: .fromNamed(item)) {
             Text(verbatim: title)
-                .font(KP.font(12.5, .medium))
+                .font(KP.font(13, .medium))
                 .foregroundStyle(hover ? KP.fg : KP.fg80)
                 .lineLimit(1)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
+                .padding(.horizontal, 12)
+                .frame(height: 28)
                 .kpPillGround()
                 .contentShape(Capsule())
         }
@@ -733,11 +794,11 @@ private struct RatingLink: View {
         Link(destination: URL(string: rating.link) ?? URL(string: "about:blank")!) {
             HStack(spacing: 6) {
                 Text(verbatim: source).foregroundStyle(KP.fg55)
-                Text(verbatim: KP.ratingText(rating.value)).foregroundStyle(KP.ratingColor(rating.value).mix(with: .white, by: 0.25))
+                Text(verbatim: KP.ratingText(rating.value)).foregroundStyle(KP.fg)
             }
-            .font(KP.font(metrics.compact ? 12.5 : 13, .semibold))
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
+            .font(KP.font(13, .medium))
+            .padding(.horizontal, 12)
+            .frame(height: 28)
             .kpPillGround()
         }
         .buttonStyle(.plain)
@@ -777,9 +838,9 @@ private struct CriticChips: View {
             Text(verbatim: source).foregroundStyle(KP.fg55)
             Text(verbatim: value).foregroundStyle(color)
         }
-        .font(KP.font(metrics.compact ? 12.5 : 13, .semibold))
-        .padding(.horizontal, 10)
-        .padding(.vertical, 4)
+        .font(KP.font(13, .medium))
+        .padding(.horizontal, 12)
+        .frame(height: 28)
         .kpPillGround()
     }
 }

@@ -16,7 +16,8 @@ struct SettingsView: View {
                 }
             }
             .listStyle(.sidebar)
-            .frame(minWidth: 200)
+            .frame(minWidth: 205)
+            .background(KPSidebarWidth(width: 215))
             .navigationSplitViewColumnWidth(min: 200, ideal: 215, max: 260)
             .toolbar(removing: .sidebarToggle)
         } detail: {
