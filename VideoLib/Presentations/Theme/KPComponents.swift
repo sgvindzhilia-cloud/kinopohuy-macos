@@ -255,99 +255,102 @@ struct KPHero<Art: View, Actions: View>: View {
             }
 
             VStack(alignment: .leading, spacing: metrics.heroSpacing) {
-                if let kicker {
-                    Text(verbatim: kicker.uppercased())
-                        .font(KP.font(metrics.kicker, .bold))
-                        .tracking(1.6)
-                        .foregroundStyle(KP.fg70)
-                }
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: title)
-                        .font(KP.font((titleSizeBasis ?? title).count > 28 ? metrics.displayLong : metrics.display, .heavy))
-                        .tracking(metrics.compact ? -0.6 : -0.8)
-                        .foregroundStyle(KP.fg)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.7)
-                    if isPlaceholder || original?.isEmpty == false {
+                VStack(alignment: .leading, spacing: metrics.heroSpacing) {
+                    if let kicker {
+                        Text(verbatim: kicker.uppercased())
+                            .font(KP.font(metrics.kicker, .bold))
+                            .tracking(1.6)
+                            .foregroundStyle(KP.fg70)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(verbatim: title)
+                            .font(KP.font((titleSizeBasis ?? title).count > 28 ? metrics.displayLong : metrics.display, .heavy))
+                            .tracking(metrics.compact ? -0.6 : -0.8)
+                            .foregroundStyle(KP.fg)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.7)
+                        if isPlaceholder || original?.isEmpty == false {
+                            ZStack(alignment: .leading) {
+                                if isPlaceholder {
+                                    KPSkeleton(width: 170, height: 14)
+                                        .padding(.vertical, 3.5)
+                                        .transition(.opacity)
+                                } else if let original {
+                                    Text(verbatim: original)
+                                        .font(KP.font(metrics.original, .medium))
+                                        .foregroundStyle(KP.fg55)
+                                        .lineLimit(1)
+                                        .transition(.opacity)
+                                }
+                            }
+                        }
+                    }
+                    // Each late slot is a ZStack: the stand-in and the real line overlap while they cross-fade, instead
+                    // of stacking up for a moment and pushing the title.
+                    if isPlaceholder || !facts.isEmpty || !ratings.isEmpty {
                         ZStack(alignment: .leading) {
                             if isPlaceholder {
-                                KPSkeleton(width: 170, height: 14)
-                                    .padding(.vertical, 3.5)
-                                    .transition(.opacity)
-                            } else if let original {
-                                Text(verbatim: original)
-                                    .font(KP.font(metrics.original, .medium))
-                                    .foregroundStyle(KP.fg55)
-                                    .lineLimit(1)
-                                    .transition(.opacity)
-                            }
-                        }
-                    }
-                }
-                // Each late slot is a ZStack: the stand-in and the real line overlap while they cross-fade, instead
-                // of stacking up for a moment and pushing the title.
-                if isPlaceholder || !facts.isEmpty || !ratings.isEmpty {
-                    ZStack(alignment: .leading) {
-                        if isPlaceholder {
-                            HStack(spacing: 10) {
-                                KPSkeleton(width: 72, height: 24, radius: 6)
-                                KPSkeleton(width: 62, height: 24, radius: 6)
-                                KPSkeleton(width: 280, height: 13)
-                            }
-                            .transition(.opacity)
-                        } else {
-                            HStack(spacing: 10) {
-                                ForEach(Array(ratings.enumerated()), id: \.offset) { _, rating in
-                                    KPRatingChip(source: rating.source, value: rating.value)
+                                HStack(spacing: 10) {
+                                    KPSkeleton(width: 72, height: 24, radius: 6)
+                                    KPSkeleton(width: 62, height: 24, radius: 6)
+                                    KPSkeleton(width: 280, height: 13)
                                 }
-                                if !facts.isEmpty {
-                                    Text(verbatim: facts.joined(separator: "  ·  "))
-                                        .font(KP.font(metrics.facts, .medium))
-                                        .foregroundStyle(KP.fg70)
-                                        .lineLimit(1)
-                                }
-                            }
-                            .transition(.opacity)
-                        }
-                    }
-                }
-                if let reason, !reason.isEmpty, !isPlaceholder {
-                    KPReasonLine(text: reason, truncates: false)
-                        .transition(.opacity)
-                }
-                if isPlaceholder || description?.isEmpty == false {
-                    ZStack(alignment: .topLeading) {
-                        if isPlaceholder {
-                            // As many bars as the description's lines, on its line pitch (Inter's line is ~1.21 of its size,
-                            // plus the line spacing): a long description, the usual case, then takes exactly their place.
-                            let line = metrics.body * 1.21
-                            VStack(alignment: .leading, spacing: line + 3 - 11) {
-                                ForEach(0 ..< descriptionLines, id: \.self) { index in
-                                    KPSkeleton(width: index == descriptionLines - 1 ? 300 : [560, 540, 550, 520][index % 4] * (metrics.compact ? 0.9 : 1), height: 11)
-                                }
-                            }
-                            .padding(.vertical, (line - 11) / 2)
-                            .transition(.opacity)
-                        } else if let description {
-                            Text(verbatim: description)
-                                .font(KP.font(metrics.body))
-                                .lineSpacing(3)
-                                .foregroundStyle(KP.fg70)
-                                .lineLimit(descriptionLines)
-                                .frame(maxWidth: metrics.compact ? 540 : 600, alignment: .leading)
                                 .transition(.opacity)
+                            } else {
+                                HStack(spacing: 10) {
+                                    ForEach(Array(ratings.enumerated()), id: \.offset) { _, rating in
+                                        KPRatingChip(source: rating.source, value: rating.value)
+                                    }
+                                    if !facts.isEmpty {
+                                        Text(verbatim: facts.joined(separator: "  ·  "))
+                                            .font(KP.font(metrics.facts, .medium))
+                                            .foregroundStyle(KP.fg70)
+                                            .lineLimit(1)
+                                    }
+                                }
+                                .transition(.opacity)
+                            }
+                        }
+                    }
+                    if let reason, !reason.isEmpty, !isPlaceholder {
+                        KPReasonLine(text: reason, truncates: false)
+                            .transition(.opacity)
+                    }
+                    if isPlaceholder || description?.isEmpty == false {
+                        ZStack(alignment: .topLeading) {
+                            if isPlaceholder {
+                                // As many bars as the description's lines, on its line pitch (Inter's line is ~1.21 of its size,
+                                // plus the line spacing): a long description, the usual case, then takes exactly their place.
+                                let line = metrics.body * 1.21
+                                VStack(alignment: .leading, spacing: line + 3 - 11) {
+                                    ForEach(0 ..< descriptionLines, id: \.self) { index in
+                                        KPSkeleton(width: index == descriptionLines - 1 ? 300 : [560, 540, 550, 520][index % 4] * (metrics.compact ? 0.9 : 1), height: 11)
+                                    }
+                                }
+                                .padding(.vertical, (line - 11) / 2)
+                                .transition(.opacity)
+                            } else if let description {
+                                Text(verbatim: description)
+                                    .font(KP.font(metrics.body))
+                                    .lineSpacing(3)
+                                    .foregroundStyle(KP.fg70)
+                                    .lineLimit(descriptionLines)
+                                    .frame(maxWidth: metrics.compact ? 540 : 600, alignment: .leading)
+                                    .transition(.opacity)
+                            }
                         }
                     }
                 }
-                // At its own width: the text column's 700 pt mustn't wrap a long «Смотреть · 1 сезон, 1 серия».
-                HStack(spacing: 12) {
+                .frame(maxWidth: metrics.heroColumn, alignment: .leading)
+
+                // The page's whole width; in a narrow window the last buttons go to a second line rather than off the edge.
+                FlowLayout(spacing: 10) {
                     actions()
                 }
                 .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
                 .padding(.top, 6)
             }
-            .frame(maxWidth: metrics.heroColumn, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .kpGutter()
             .padding(.bottom, metrics.heroBottom)
             .offset(y: shown || reduceMotion ? 0 : 12)
