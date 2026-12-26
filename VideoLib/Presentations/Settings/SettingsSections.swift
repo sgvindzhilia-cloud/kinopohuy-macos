@@ -13,6 +13,7 @@ struct GeneralSettings: View {
     @Default(.isLoggedIn) private var isLoggedIn
     @Default(.isUserPremium) private var isUserPremium
     @Default(.showLogo) private var showLogo
+    @Default(.snowfall) private var snowfall
     @Default(.recentSearches) private var recentSearches
 
     @State private var language = AppLanguage.chosen
@@ -73,6 +74,7 @@ struct GeneralSettings: View {
                 }
             }
             SettingsToggle(title: L("Логотип и название в боковом меню"), subtitle: L("Над разделами в боковом меню"), isOn: $showLogo)
+            SettingsToggle(title: L("Снегопад"), subtitle: L("Мягкий снег поверх страниц; в плеере его нет"), isOn: $snowfall)
         }
 
         SettingsGroup(title: L("Поиск")) {

@@ -13,6 +13,8 @@ struct ContentView: View {
     @Default(.isLoggedIn) private var isLoggedIn
     @Default(.mirror) private var mirror
     @Default(.showLogo) private var showLogo
+    @Default(.snowfall) private var snowfall
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Bindable private var ui = AppUI.shared
     @State private var isOnboardingPresented = false
@@ -49,6 +51,14 @@ struct ContentView: View {
                 .opacity(pageFade.cover)
                 .ignoresSafeArea()
                 .allowsHitTesting(pageFade.blocking)
+
+            // Over the pages and behind the sidebar's glass.
+            if snowfall, !reduceMotion {
+                SnowfallView()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .transition(.opacity.animation(.easeInOut(duration: 0.8)))
+            }
 
             // The window has no title bar: it's moved by this strip along the top.
             Color.clear

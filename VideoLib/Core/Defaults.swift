@@ -22,6 +22,8 @@ extension Defaults.Keys {
     static let useHeaders = Key<Bool>("use_headers", default: true)
     /// The site's Android app version for its headers, refreshed from the site at launch once its address is set.
     static let siteAppVersion = Key<String>("site_app_version", default: Const.siteAppVersion)
+    /// Soft snow over the main window's pages (Settings → «Основное»).
+    static let snowfall = Key<Bool>("snowfall", default: true)
     static let isUserPremium = Key<Int?>("is_user_premium", default: nil)
     static let isLoggedIn = Key<Bool>("is_logged_in", default: false)
     static let allowedComments = Key<Bool>("allowed_comments", default: false)
