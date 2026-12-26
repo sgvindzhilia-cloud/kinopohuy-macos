@@ -112,7 +112,7 @@ struct FitVerdictView: View {
     private func color(_ level: FitVerdict.Level) -> Color {
         switch level {
         case .likely: KP.good
-        case .maybe: KP.sun
+        case .maybe: KP.fg80
         case .unlikely: KP.fg55
         }
     }

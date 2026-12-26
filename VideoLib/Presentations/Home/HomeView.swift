@@ -19,7 +19,7 @@ struct HomeView: View {
     @Default(.recHeroMode) private var heroMode
 
     /// The banner's picture decoded at about its drawn size (see `hero`).
-    static let heroPixels = CGSize(width: 1400, height: 2100)
+    static let heroPixels = CGSize(width: 2000, height: 3000)
 
     var body: some View {
         ScrollView(.vertical) {
@@ -110,12 +110,12 @@ struct HomeView: View {
                         Button("Повторить") { store.send(.loadMore(reset: true)) }
                             .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     }
-                    .padding(.horizontal, KP.gutter)
+                    .kpGutter()
                 } else if store.paginationState == .loading {
                     HStack(spacing: metrics.cardGap) {
                         ForEach(0 ..< 7, id: \.self) { _ in KPPosterPlaceholder() }
                     }
-                    .padding(.horizontal, KP.gutter)
+                    .kpGutter()
                 }
             }
             .padding(.bottom, metrics.screenBottom)
@@ -259,8 +259,8 @@ struct HomeView: View {
                 .font(.system(size: metrics.control * 0.36, weight: .bold))
                 .foregroundStyle(KP.fg80)
                 .frame(width: metrics.control, height: metrics.control)
-                .background(Circle().fill(KP.chip))
                 .contentShape(Circle())
+                .kpGlass(in: Circle(), interactive: true)
         }
         .menuStyle(.button)
         .buttonStyle(.plain)

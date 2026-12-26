@@ -21,10 +21,10 @@ struct ContentView: View {
 
     private var visibleTabs: [Tabs] { Tabs.barOrder.filter { isLoggedIn || !$0.needAccount } }
 
-    /// The sections switch in place under the top bar; a title, list or person opened from one is pushed on the
-    /// shared stack (the system toolbar is hidden: back, sections and the account are all in the top bar).
+    /// The sections switch in place beside the glass sidebar; a title, list or person opened from one is pushed on the
+    /// shared stack (the system toolbar is hidden: back, sections and the account float over the page).
     private var shell: some View {
-        ZStack(alignment: .top) {
+        ZStack(alignment: .topLeading) {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
                 root(for: store.selectedTab)
                     .id(store.selectedTab)
@@ -34,6 +34,7 @@ struct ContentView: View {
                 PathView(store: store)
                     .kpScreenChrome()
             }
+            .environment(\.kpLeadingInset, KP.sidebarInset)
             .environment(\.kpNavigate, KPNavigateAction(id: ObjectIdentifier(pageFade)) { [store, pageFade] route in
                 pageFade.run(key: route) { store.send(.pushRoute(route)) }
             })
@@ -44,27 +45,31 @@ struct ContentView: View {
                 pageFade.run(key: pending.route) { store.send(.pushRoute(pending.route)) }
             }
 
-            // Pages change under this cover (see KPPageFade); the top bar stays above it.
+            // Pages change under this cover (see KPPageFade); the sidebar stays above it.
             KP.bg
                 .opacity(pageFade.cover)
                 .ignoresSafeArea()
                 .allowsHitTesting(pageFade.blocking)
 
-            KPTopBar(
-                tabs: visibleTabs,
-                selected: store.selectedTab,
-                title: \.title,
-                select: select,
-                canGoBack: !store.path.isEmpty,
-                back: {
-                    pageFade.run {
-                        if let last = store.path.ids.last { store.send(.path(.popFrom(id: last))) }
-                    }
-                },
-                logo: Image(.kinoPohuySun),
-                showsLogo: showLogo
-            ) {
-                topBarTrailing
+            // The window has no title bar: it's moved by this strip along the top.
+            Color.clear
+                .frame(height: 28)
+                .contentShape(Rectangle())
+                .gesture(WindowDragGesture())
+                .allowsWindowActivationEvents(true)
+
+            KPBackButton(canGoBack: !store.path.isEmpty) {
+                pageFade.run {
+                    if let last = store.path.ids.last { store.send(.path(.popFrom(id: last))) }
+                }
+            }
+            .padding(.leading, KP.sidebarInset + KP.gutter)
+            .padding(.top, 14)
+
+            KPSidebar(tabs: visibleTabs, selected: store.selectedTab, title: \.title, symbol: \.image, select: select) {
+                sidebarHeader
+            } tools: {
+                sidebarTools
             }
         }
         .ignoresSafeArea()
@@ -93,70 +98,80 @@ struct ContentView: View {
         }
     }
 
+    /// The logo if it's on, the account with the time, the days of premium left.
     @ViewBuilder
-    private var topBarTrailing: some View {
-        if let isUserPremium, !KPDemo.isOn {
-            Link(destination: mirror.appending(path: "payments", directoryHint: .notDirectory)) {
-                HStack(spacing: 5) {
-                    Image(systemName: "crown.fill")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 13, height: 13)
-                    Text(verbatim: "Премиум · \(isUserPremium) дн.")
-                        .font(KP.font(12.5, .semibold))
-                }
-                .foregroundStyle(Const.premiumGradient)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(Capsule().fill(KP.chip))
+    private var sidebarHeader: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if showLogo {
+                KPLogo(height: 18, sun: Image(.kinoPohuySun))
+                    .padding(.leading, 8)
+                    .padding(.bottom, 4)
             }
-            .buttonStyle(.plain)
-            .help("Дней премиума осталось")
-        }
 
+            HStack(spacing: 6) {
+                if isLoggedIn {
+                    Menu {
+                        Button("Выйти из аккаунта") {
+                            store.isSignOutPresented = true
+                        }
+                    } label: {
+                        Label("Профиль", systemImage: "person.fill")
+                    }
+                    .menuStyle(.button)
+                    .menuIndicator(.hidden)
+                    .buttonStyle(KPSidebarRowStyle())
+                    .help("Аккаунт")
+                } else {
+                    Button {
+                        store.send(.signInTapped)
+                    } label: {
+                        Label("Войти", systemImage: "person.fill")
+                    }
+                    .buttonStyle(KPSidebarRowStyle())
+                }
+
+                KPSidebarClock()
+                    .padding(.trailing, 10)
+            }
+
+            if let isUserPremium, !KPDemo.isOn {
+                Link(destination: mirror.appending(path: "payments", directoryHint: .notDirectory)) {
+                    Label {
+                        Text(verbatim: "Премиум · \(isUserPremium) дн.")
+                    } icon: {
+                        Image(systemName: "crown.fill")
+                    }
+                    .font(KP.font(12, .semibold))
+                    .foregroundStyle(Const.premiumGradient)
+                    .padding(.leading, 12)
+                }
+                .buttonStyle(.plain)
+                .help("Дней премиума осталось")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var sidebarTools: some View {
         Button {
             store.send(.pickForMeTapped(focusText: false))
         } label: {
-            Image(systemName: "die.face.5")
+            Label("Выбери за меня", systemImage: "die.face.5")
         }
-        .buttonStyle(KPIconButtonStyle(diameter: 28, filled: false))
+        .buttonStyle(KPSidebarRowStyle())
         .help("Выбери за меня (⌘J)")
 
         Button {
             store.send(.home(.seriesUpdatesTapped))
         } label: {
-            Image(systemName: "bell")
+            Label("Новые серии", systemImage: "bell")
         }
-        .buttonStyle(KPIconButtonStyle(diameter: 28, filled: false))
-        .help("Новые серии")
+        .buttonStyle(KPSidebarRowStyle())
 
         SettingsLink {
-            Image(systemName: "gearshape")
+            Label("Настройки", systemImage: "gearshape")
         }
-        .buttonStyle(KPIconButtonStyle(diameter: 28, filled: false))
-        .help("Настройки")
-
-        if isLoggedIn {
-            Menu {
-                Button("Выйти из аккаунта") {
-                    store.isSignOutPresented = true
-                }
-            } label: {
-                Image(systemName: "person.crop.circle.fill")
-                    .font(.system(size: 17))
-                    .foregroundStyle(KP.fg80)
-            }
-            .menuStyle(.button)
-            .buttonStyle(.plain)
-            .menuIndicator(.hidden)
-            .fixedSize()
-            .help("Аккаунт")
-        } else {
-            Button("Войти") {
-                store.send(.signInTapped)
-            }
-            .buttonStyle(KPSecondaryButtonStyle(size: 13))
-        }
+        .buttonStyle(KPSidebarRowStyle())
     }
 
     var body: some View {

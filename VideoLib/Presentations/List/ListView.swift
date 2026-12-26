@@ -33,7 +33,7 @@ struct ListView: View {
                     HStack(spacing: metrics.cardGap) {
                         ForEach(0 ..< 6, id: \.self) { _ in KPPosterPlaceholder() }
                     }
-                    .padding(.horizontal, KP.gutter)
+                    .kpGutter()
                 }
             }
             .kpBelowTopBar()

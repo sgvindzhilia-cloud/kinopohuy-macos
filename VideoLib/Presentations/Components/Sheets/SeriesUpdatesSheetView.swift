@@ -118,7 +118,7 @@ private struct UpdateRow: View {
                             .padding(.vertical, item.isChosenVoiceActingPremium ? 2 : 0)
                             .background {
                                 if item.isChosenVoiceActingPremium {
-                                    Capsule().fill(Const.premiumGradient)
+                                    Capsule().fill(KP.chipStrong)
                                 }
                             }
                     }

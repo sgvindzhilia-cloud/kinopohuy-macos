@@ -1,39 +1,34 @@
 import CoreText
 import SwiftUI
 
-/// КиноПохуй's look, shared with the TV app: near-black, Inter, white text at a few opacity tiers, a white
-/// capsule for the main action, a white ring on the poster under the pointer. The logo's orange is for the logo
-/// and the playback progress only.
+/// КиноПохуй's look, shared with the TV app: #333333, Inter, white text at a few opacity tiers, a white
+/// capsule for the main action, Liquid Glass for everything that floats. No accent colour.
 enum KP {
-    static let bg = Color(red: 11 / 255, green: 11 / 255, blue: 13 / 255)
-    static let fg = Color(red: 245 / 255, green: 245 / 255, blue: 247 / 255)
+    static let bg = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255) // #333333
+    static let fg = Color.white
     static let fg80 = fg.opacity(0.8)
     static let fg70 = fg.opacity(0.7)
-    static let fg55 = fg.opacity(0.55)
-    static let fg38 = fg.opacity(0.38)
-    static let ink = Color(red: 17 / 255, green: 17 / 255, blue: 19 / 255)
-    static let surface = Color(red: 28 / 255, green: 28 / 255, blue: 31 / 255)
-    static let surfaceHigh = Color(red: 38 / 255, green: 38 / 255, blue: 42 / 255)
-    static let line = Color.white.opacity(0.08)
+    static let fg55 = fg.opacity(0.65)
+    static let fg38 = fg.opacity(0.5)
+    static let ink = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255)
+    static let surface = Color(red: 64 / 255, green: 64 / 255, blue: 64 / 255)
+    static let surfaceHigh = Color(red: 77 / 255, green: 77 / 255, blue: 77 / 255)
+    static let line = Color.white.opacity(0.12)
     static let chip = Color.white.opacity(0.1)
     static let chipStrong = Color.white.opacity(0.2)
-    static let good = Color(red: 48 / 255, green: 209 / 255, blue: 88 / 255)
+    static let good = fg
     static let bad = Color(red: 1, green: 69 / 255, blue: 58 / 255)
-    static let sun = Color(red: 1, green: 0.55, blue: 0.05)
-    static let sunGradient = LinearGradient(
-        colors: [Color(red: 1, green: 0.42, blue: 0), Color(red: 1, green: 0.8, blue: 0.12)],
-        startPoint: .leading,
-        endPoint: .trailing
-    )
+    static let sun = fg // no accent colour: what was orange is white
+    static let sunGradient = LinearGradient(colors: [fg, fg], startPoint: .leading, endPoint: .trailing)
 
     /// Space between the window's edges and the content.
     static let gutter: CGFloat = 48
     static let topBarHeight: CGFloat = 52
-    static let posterRadius: CGFloat = 8
-    /// The pixel size a card's picture is decoded at (a 168-pt card at 2×, 2:3), whatever the card's width in the
+    static let posterRadius: CGFloat = 12
+    /// The pixel size a card's picture is decoded at (a 168-pt card at 3×, 2:3, so nothing is lost on Retina), whatever the card's width in the
     /// current size tier: a title's page asks for the same size to show the card's picture at once, from memory.
     static let cardWidth: CGFloat = 168
-    static func cardPosterPixels() -> CGSize { CGSize(width: cardWidth * 2, height: cardWidth * 3) }
+    static func cardPosterPixels() -> CGSize { CGSize(width: cardWidth * 3, height: cardWidth * 4.5) }
 
     /// Inter at a given weight (its variable file's named instances); the system font if it didn't load.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
@@ -127,7 +122,7 @@ extension View {
     }
 }
 
-/// Everything else next to it: a translucent capsule («Подробнее», «В закладки»); `size` 13 or less is the small one.
+/// Everything else next to it: a glass capsule («Подробнее», «В закладки»); `size` 13 or less is the small one.
 struct KPSecondaryButtonStyle: ButtonStyle {
     var size: CGFloat = 15
 
@@ -143,8 +138,8 @@ struct KPSecondaryButtonStyle: ButtonStyle {
                 .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
-                .background(Capsule().fill(hover ? KP.chipStrong : KP.chip))
                 .contentShape(Capsule())
+                .kpGlass(in: Capsule(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -167,8 +162,8 @@ struct KPIconButtonStyle: ButtonStyle {
                 .font(.system(size: diameter * 0.4, weight: .semibold))
                 .foregroundStyle(hover ? KP.fg : KP.fg80)
                 .frame(width: diameter, height: diameter)
-                .background(Circle().fill(filled ? (hover ? KP.chipStrong : KP.chip) : (hover ? KP.chip : .clear)))
                 .contentShape(Circle())
+                .kpIconSurface(filled: filled, hover: hover)
                 .scaleEffect(configuration.isPressed ? 0.9 : hover && filled ? 1.06 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)

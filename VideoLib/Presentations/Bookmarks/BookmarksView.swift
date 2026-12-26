@@ -31,7 +31,7 @@ struct BookmarksView: View {
                                 .environment(store)
                         }
                     }
-                    .padding(.horizontal, KP.gutter)
+                    .kpGutter()
                 }
 
                 if let movies = store.movies.data, !movies.isEmpty {

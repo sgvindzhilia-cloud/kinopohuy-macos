@@ -24,6 +24,18 @@ extension View {
     }
 }
 
+extension View {
+    /// A round icon button's ground: glass, or nothing until the pointer is over it.
+    @ViewBuilder
+    func kpIconSurface(filled: Bool, hover: Bool) -> some View {
+        if filled {
+            kpGlass(in: Circle(), interactive: true)
+        } else {
+            background(Circle().fill(hover ? KP.chip : Color.clear))
+        }
+    }
+}
+
 /// Glass shapes inside blend into each other and morph when they appear or move (macOS 26 and later).
 struct KPGlassGroup<Content: View>: View {
     var spacing: CGFloat = 12

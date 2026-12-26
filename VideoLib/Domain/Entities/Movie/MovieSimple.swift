@@ -80,18 +80,7 @@ extension MovieSimple {
         }
 
         var color: Color {
-            switch self {
-            case .anime:
-                .gray
-            case .film:
-                .blue
-            case .series:
-                .red
-            case .cartoon:
-                .purple
-            case .show:
-                .orange
-            }
+            .gray
         }
     }
 

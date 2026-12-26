@@ -33,7 +33,7 @@ struct WatchOptionsView: View {
                     Text(verbatim: "Озвучка")
                         .font(KP.font(12, .semibold))
                         .foregroundStyle(KP.fg38)
-                        .padding(.horizontal, KP.gutter)
+                        .kpGutter()
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
                             ForEach(actings) { acting in
@@ -49,7 +49,7 @@ struct WatchOptionsView: View {
                                 }
                             }
                         }
-                        .padding(.horizontal, KP.gutter)
+                        .kpGutter()
                         .padding(.vertical, 2)
                     }
                     .scrollIndicators(.never)
@@ -72,7 +72,7 @@ struct WatchOptionsView: View {
                                 }
                             }
                         }
-                        .padding(.horizontal, KP.gutter)
+                        .kpGutter()
                         .padding(.vertical, 2)
                     }
                     .scrollIndicators(.never)
@@ -88,7 +88,7 @@ struct WatchOptionsView: View {
                     }
                     .font(KP.font(12.5, .semibold))
                     .foregroundStyle(KP.fg70)
-                    .padding(.horizontal, KP.gutter)
+                    .kpGutter()
                 }
 
                 if let season = store.selectedSeason, !season.episodes.isEmpty {
@@ -122,7 +122,7 @@ struct WatchOptionsView: View {
                                 .frame(width: metrics.episodeTile.width, height: metrics.episodeTile.height)
                         }
                     }
-                    .padding(.horizontal, KP.gutter)
+                    .kpGutter()
                 }
             }
         }

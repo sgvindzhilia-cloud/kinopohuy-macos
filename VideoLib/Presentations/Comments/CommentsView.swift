@@ -29,7 +29,7 @@ struct CommentsView: View {
                 .scrollTargetLayout()
                 .padding(.vertical, 18)
             }
-            .padding(.horizontal, KP.gutter)
+            .kpGutter()
             .frame(maxWidth: 980 + KP.gutter * 2, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -66,7 +66,7 @@ struct CommentsView: View {
                         .kpBelowTopBar()
                     CommentTextAreaView()
                         .padding(.vertical, 18)
-                        .padding(.horizontal, KP.gutter)
+                        .kpGutter()
                         .frame(maxWidth: 980 + KP.gutter * 2, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .environment(store)

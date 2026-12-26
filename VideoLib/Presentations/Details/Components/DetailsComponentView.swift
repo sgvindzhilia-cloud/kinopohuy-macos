@@ -517,7 +517,7 @@ struct DetailsComponentView: View {
                 .frame(maxWidth: 560, alignment: .leading)
             }
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 
     // MARK: - Franchise
@@ -541,7 +541,7 @@ struct DetailsComponentView: View {
             }
             .frame(maxWidth: 900, alignment: .leading)
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 
     // MARK: - Schedule
@@ -590,7 +590,7 @@ struct DetailsComponentView: View {
             }
             .frame(maxWidth: 900, alignment: .leading)
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 }
 
@@ -628,7 +628,7 @@ private struct PersonCircle: View {
                 ZStack {
                     KP.surface
                     if hasPhoto {
-                        KPRemoteImage(url: person.photo, downsample: CGSize(width: 192, height: 192))
+                        KPRemoteImage(url: person.photo, downsample: CGSize(width: 384, height: 384))
                     } else if !initials.isEmpty {
                         Text(verbatim: initials)
                             .font(KP.font(metrics.personPhoto * 0.3, .bold))
@@ -763,11 +763,11 @@ private struct CriticChips: View {
     var body: some View {
         HStack(spacing: 8) {
             if let rt = scores?.rottenTomatoes {
-                chip("RT", "\(rt) %", color: rt >= 60 ? Color(red: 0.98, green: 0.32, blue: 0.24) : Color(red: 0.56, green: 0.74, blue: 0.36))
+                chip("RT", "\(rt) %", color: KP.fg)
                     .help("Rotten Tomatoes: доля положительных рецензий критиков (Викиданные)")
             }
             if let mc = scores?.metacritic {
-                chip("Metacritic", "\(mc)", color: mc >= 61 ? Color(red: 0.4, green: 0.8, blue: 0.2) : mc >= 40 ? Color(red: 1, green: 0.8, blue: 0.2) : Color(red: 1, green: 0.35, blue: 0.35))
+                chip("Metacritic", "\(mc)", color: KP.fg)
                     .help("Metacritic: средняя оценка критиков (Викиданные)")
             }
         }
@@ -965,7 +965,7 @@ private struct DetailsSectionsPlaceholder: View {
                 }
             }
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
         .frame(maxWidth: .infinity, alignment: .leading)
         .clipped()
     }

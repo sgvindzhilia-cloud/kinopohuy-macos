@@ -140,7 +140,7 @@ struct WatchingLaterView: View {
                 .help(Self.segmentHelp(segment))
             }
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 
     private static func segmentHelp(_ segment: WatchingSegment) -> String {
@@ -164,7 +164,7 @@ struct WatchingLaterView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: 760, alignment: .leading)
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 
     private var emptyMessage: String {

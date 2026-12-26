@@ -3,9 +3,9 @@ import ComposableArchitecture
 import Defaults
 import SwiftUI
 
-/// The player's controls over the picture, in Liquid Glass: the clock and the sound at the top; −10 s, play/pause and
-/// +10 s in the middle; the title, the episode buttons, subtitles, settings and full screen over the scrubber at the
-/// bottom; «Серии» opens a panel with the seasons and episodes. All of it fades away a few seconds into playback.
+/// The player's controls over the picture, in Liquid Glass: close, picture in picture, AirPlay and full screen at the
+/// top left, the sound at the top right; −10 s, play/pause and +10 s in the middle; the title and the subtitles, voice
+/// and settings over the scrubber, «О фильме» and «Серии» under it, each opening a panel. All of it fades away a few seconds into playback.
 /// Sizes follow the player window's tier (`kpMetrics`): a MacBook's full screen gets the compact set.
 struct PlayerOverlayView: View {
     let player: AVPlayer
@@ -19,9 +19,12 @@ struct PlayerOverlayView: View {
     @Default(.rate) private var rate
     @Default(.isUserPremium) private var isUserPremium
 
-    @State private var episodesShown = false
+    private enum Panel { case info, episodes }
+
+    @State private var panel: Panel?
+    @State private var isFullScreen = false
     @State private var panelSeason: MovieSeason?
-    /// The bottom bar's height, so the «Серии» panel sits just above it whatever the tier.
+    /// The bottom bar's height, so a panel sits just above it whatever the tier.
     @State private var bottomBarHeight: CGFloat = 150
 
     var body: some View {
@@ -35,20 +38,35 @@ struct PlayerOverlayView: View {
             }
 
             centerControls
-                .opacity(episodesShown ? 0 : 1)
-                .scaleEffect(episodesShown ? 0.9 : 1)
+                .opacity(panel == nil ? 1 : 0)
+                .scaleEffect(panel == nil ? 1 : 0.9)
+                .allowsHitTesting(panel == nil)
 
-            if episodesShown, let seasons = store.seasons {
+            if panel == .episodes, let seasons = store.seasons {
                 episodesPanel(seasons)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
+            if panel == .info {
+                infoPanel
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .opacity(store.isMaskShow ? 1 : 0)
         .allowsHitTesting(store.isMaskShow)
         .animation(.easeInOut(duration: 0.28), value: store.isMaskShow)
-        .animation(.spring(response: 0.42, dampingFraction: 0.86), value: episodesShown)
+        .animation(.spring(response: 0.42, dampingFraction: 0.86), value: panel)
         .onChange(of: store.isMaskShow) {
-            if !store.isMaskShow { closeEpisodes() }
+            if !store.isMaskShow { closePanel() }
+        }
+        .onAppear {
+            isFullScreen = Windows.player.window?.styleMask.contains(.fullScreen) == true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in
+            isFullScreen = Windows.player.window?.styleMask.contains(.fullScreen) == true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willExitFullScreenNotification)) { _ in
+            isFullScreen = false
         }
         #if DEBUG
         .task {
@@ -56,7 +74,7 @@ struct PlayerOverlayView: View {
             let env = ProcessInfo.processInfo.environment
             try? await Task.sleep(for: .seconds(4))
             if env["KP_CONTROLS"] != nil { store.send(.lockMask(true)) }
-            if env["KP_EPISODES"] != nil, store.isSeries { toggleEpisodes() }
+            if env["KP_EPISODES"] != nil, store.isSeries { toggle(.episodes) }
             // KP_PAUSE: pauses, for the pause screen (with KP_PAUSE_DELAY=1 it comes a second later).
             if env["KP_PAUSE"] != nil, store.isPlaying { store.send(.playPauseTapped) }
             // KP_HUD: three jumps forward, as from the arrow key.
@@ -76,12 +94,13 @@ struct PlayerOverlayView: View {
     /// less of it.
     private var scrims: some View {
         VStack(spacing: 0) {
-            LinearGradient(colors: [.black.opacity(0.65), .clear], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [.black.opacity(0.4), .clear], startPoint: .top, endPoint: .bottom)
                 .frame(height: metrics.compact ? 130 : 150)
             Spacer()
-            LinearGradient(colors: [.clear, .black.opacity(0.55), .black.opacity(0.9)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [.clear, .black.opacity(0.35), .black.opacity(0.65)], startPoint: .top, endPoint: .bottom)
                 .frame(height: metrics.compact ? 240 : 280)
         }
+        .background(Color.black.opacity(0.3))
         .ignoresSafeArea()
         .allowsHitTesting(false)
     }
@@ -90,11 +109,15 @@ struct PlayerOverlayView: View {
 
     private var topBar: some View {
         HStack(alignment: .center, spacing: 12) {
-            PlayerClock(left: max(0, store.duration - store.currentTime), rate: rate, height: metrics.playerTransport, size: metrics.compact ? 13 : 13.5)
+            Button {
+                Windows.player.window?.performClose(nil)
+            } label: {
+                Image(systemName: "xmark")
+            }
+            .buttonStyle(KPGlassIconButtonStyle())
+            .help("Закрыть плеер")
 
-            Spacer()
-
-            HStack(spacing: 2) {
+            HStack(spacing: 6) {
                 if engine.pipController != nil, AVPictureInPictureController.isPictureInPictureSupported() {
                     Button {
                         store.send(.pictureInPictureTapped)
@@ -110,8 +133,32 @@ struct PlayerOverlayView: View {
                     AirPlayButtonView(player: player) { isPressed in
                         store.send(isPressed ? .lockMask(true) : .unlockMask(true), animation: .easeInOut)
                     }
-                    .frame(width: 28, height: 28)
+                    .frame(width: 32, height: 28)
                 }
+
+                Button {
+                    store.send(.userActivity)
+                    Windows.player.window?.toggleFullScreen(nil)
+                } label: {
+                    Image(systemName: isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                }
+                .buttonStyle(PlainIconStyle())
+                .keyboardShortcut("f", modifiers: [])
+                .help("Во весь экран (F)")
+            }
+            .padding(.horizontal, 8)
+            .frame(height: metrics.playerTransport)
+            .kpGlass()
+
+            Spacer()
+
+            HStack(spacing: 8) {
+                SliderWithoutTextView(value: Binding {
+                    store.volume
+                } set: { volume in
+                    store.send(.volumeChanged(volume))
+                }, inRange: 0 ... 1, activeFillColor: KP.fg, fillColor: KP.fg, emptyColor: KP.fg.opacity(0.3), height: 6)
+                    .frame(width: metrics.compact ? 104 : 124, height: 12)
 
                 Button {
                     store.send(.toggleMuteTapped)
@@ -122,28 +169,21 @@ struct PlayerOverlayView: View {
                 .buttonStyle(PlainIconStyle())
                 .keyboardShortcut(.init("m"), modifiers: [])
                 .help("Звук (M)")
-
-                SliderWithoutTextView(value: Binding {
-                    store.volume
-                } set: { volume in
-                    store.send(.volumeChanged(volume))
-                }, inRange: 0 ... 1, activeFillColor: KP.fg, fillColor: KP.fg.opacity(0.85), emptyColor: KP.fg.opacity(0.22), height: 5)
-                    .frame(width: metrics.compact ? 84 : 96, height: 12)
-                    .padding(.trailing, 10)
             }
-            .padding(.horizontal, 5)
+            .padding(.leading, 16)
+            .padding(.trailing, 8)
             .frame(height: metrics.playerTransport)
             .kpGlass()
         }
         .padding(.top, 20)
-        .padding(.leading, 92) // the traffic lights (in a window)
+        .padding(.leading, isFullScreen ? KP.gutter : 92) // the traffic lights (in a window)
         .padding(.trailing, KP.gutter)
     }
 
     // MARK: - Middle
 
     private var centerControls: some View {
-        HStack(spacing: metrics.compact ? 28 : 36) {
+        HStack(spacing: metrics.compact ? 64 : 88) {
             Button {
                 store.send(.skip(-10), animation: .easeInOut(duration: 0.15))
             } label: {
@@ -207,9 +247,40 @@ struct PlayerOverlayView: View {
 
                 Spacer(minLength: 20)
 
+                HStack(spacing: 6) {
+                    if !store.subtitlesOptions.isEmpty {
+                        subtitlesMenu
+                    }
+
+                    if store.actings.count > 1 {
+                        voiceMenu
+                    }
+
+                    settingsMenu
+                }
+                .padding(.horizontal, 8)
+                .frame(height: metrics.playerTransport)
+                .kpGlass()
+            }
+
+            SeekBarView()
+
+            HStack(spacing: 10) {
                 KPGlassGroup(spacing: 10) {
                     HStack(spacing: 10) {
+                        if store.synopsis != nil || !store.facts.isEmpty {
+                            Button(store.isSeries ? "О сериале" : "О фильме") {
+                                toggle(.info)
+                            }
+                            .buttonStyle(KPGlassButtonStyle())
+                        }
+
                         if store.isSeries {
+                            Button("Серии") {
+                                toggle(.episodes)
+                            }
+                            .buttonStyle(KPGlassButtonStyle())
+
                             Button {
                                 store.send(.previousTrackTapped, animation: .easeInOut(duration: 0.15))
                             } label: {
@@ -221,13 +292,6 @@ struct PlayerOverlayView: View {
                             .help("Предыдущая серия")
 
                             Button {
-                                toggleEpisodes()
-                            } label: {
-                                Label("Серии", systemImage: "rectangle.stack.fill")
-                            }
-                            .buttonStyle(KPGlassButtonStyle())
-
-                            Button {
                                 store.send(.nextTrackTapped, animation: .easeInOut(duration: 0.15))
                             } label: {
                                 Image(systemName: "forward.end.fill")
@@ -237,27 +301,13 @@ struct PlayerOverlayView: View {
                             .opacity(store.hasNextEpisode ? 1 : 0.4)
                             .help("Следующая серия")
                         }
-
-                        if !store.subtitlesOptions.isEmpty {
-                            subtitlesMenu
-                        }
-
-                        settingsMenu
-
-                        Button {
-                            store.send(.userActivity)
-                            Windows.player.window?.toggleFullScreen(nil)
-                        } label: {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                        }
-                        .buttonStyle(KPGlassIconButtonStyle())
-                        .keyboardShortcut("f", modifiers: [])
-                        .help("Во весь экран (F)")
                     }
                 }
-            }
 
-            SeekBarView()
+                Spacer(minLength: 12)
+
+                PlayerClock(left: max(0, store.duration - store.currentTime), rate: rate, size: metrics.compact ? 12.5 : 13)
+            }
         }
         .padding(.horizontal, KP.gutter)
         .padding(.bottom, metrics.compact ? 22 : 28)
@@ -299,27 +349,36 @@ struct PlayerOverlayView: View {
         }
         .menuStyle(.button)
         .menuIndicator(.hidden)
-        .buttonStyle(KPGlassIconButtonStyle(onPress: lockWhilePressed))
+        .buttonStyle(PlainIconStyle(onPress: lockWhilePressed))
         .fixedSize()
         .help("Субтитры")
     }
 
+    private var voiceMenu: some View {
+        Menu {
+            Picker("Озвучка", selection: Binding {
+                store.voiceActing.translatorId
+            } set: { id in
+                guard let acting = store.actings.first(where: { $0.translatorId == id }) else { return }
+                store.send(.voiceSelected(acting))
+            }) {
+                ForEach(store.actings) { acting in
+                    Text(verbatim: voiceLabel(acting)).tag(acting.translatorId)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Image(systemName: "waveform")
+        }
+        .menuStyle(.button)
+        .menuIndicator(.hidden)
+        .buttonStyle(PlainIconStyle(onPress: lockWhilePressed))
+        .fixedSize()
+        .help("Озвучка")
+    }
+
     private var settingsMenu: some View {
         Menu {
-            if store.actings.count > 1 {
-                Picker("Озвучка", systemImage: "waveform", selection: Binding {
-                    store.voiceActing.translatorId
-                } set: { id in
-                    guard let acting = store.actings.first(where: { $0.translatorId == id }) else { return }
-                    store.send(.voiceSelected(acting))
-                }) {
-                    ForEach(store.actings) { acting in
-                        Text(verbatim: voiceLabel(acting)).tag(acting.translatorId)
-                    }
-                }
-                .pickerStyle(.menu)
-            }
-
             if !store.movie.getAvailableQualities().isEmpty {
                 Picker("Качество", systemImage: "4k.tv", selection: Binding {
                     store.quality
@@ -364,13 +423,13 @@ struct PlayerOverlayView: View {
                 Label("Подсветка вокруг видео", systemImage: "light.panel")
             }
         } label: {
-            Image(systemName: "slider.horizontal.3")
+            Image(systemName: "gauge.with.needle")
         }
         .menuStyle(.button)
         .menuIndicator(.hidden)
-        .buttonStyle(KPGlassIconButtonStyle(onPress: lockWhilePressed))
+        .buttonStyle(PlainIconStyle(onPress: lockWhilePressed))
         .fixedSize()
-        .help("Озвучка, качество, скорость, таймер сна")
+        .help("Качество, скорость, таймер сна")
     }
 
     /// «Дубляж  ·  42% · с рекламой»: the share of the viewers and the site's marks, as on the title's page.
@@ -388,20 +447,57 @@ struct PlayerOverlayView: View {
 
     // MARK: - Episodes
 
-    private func toggleEpisodes() {
-        if episodesShown {
-            closeEpisodes()
-        } else {
-            panelSeason = store.season
-            episodesShown = true
-            store.send(.lockMask(true))
-        }
+    private func toggle(_ next: Panel) {
+        guard panel != next else { return closePanel() }
+        if next == .episodes { panelSeason = store.season }
+        if panel == nil { store.send(.lockMask(true)) }
+        panel = next
     }
 
-    private func closeEpisodes() {
-        guard episodesShown else { return }
-        episodesShown = false
+    private func closePanel() {
+        guard panel != nil else { return }
+        panel = nil
         store.send(.unlockMask(true))
+    }
+
+    /// «О фильме»: the facts and the description.
+    private var infoPanel: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center) {
+                Text(verbatim: store.name)
+                    .font(KP.font(17, .bold))
+                    .foregroundStyle(KP.fg)
+                    .lineLimit(1)
+                Spacer()
+                Button {
+                    closePanel()
+                } label: {
+                    Image(systemName: "xmark")
+                }
+                .buttonStyle(KPGlassIconButtonStyle(diameter: 28))
+                .keyboardShortcut(.cancelAction)
+            }
+
+            if !store.facts.isEmpty {
+                Text(verbatim: store.facts.joined(separator: "  ·  "))
+                    .font(KP.font(13, .medium))
+                    .foregroundStyle(KP.fg70)
+            }
+
+            if let synopsis = store.synopsis {
+                Text(verbatim: synopsis)
+                    .font(KP.font(14))
+                    .lineSpacing(4)
+                    .foregroundStyle(KP.fg80)
+                    .lineLimit(8)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: 620)
+        .kpGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .padding(.horizontal, KP.gutter)
+        .padding(.bottom, bottomBarHeight + 12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
     }
 
     private func episodesPanel(_ seasons: [MovieSeason]) -> some View {
@@ -415,7 +511,7 @@ struct PlayerOverlayView: View {
                     .foregroundStyle(KP.fg)
                 Spacer()
                 Button {
-                    closeEpisodes()
+                    closePanel()
                 } label: {
                     Image(systemName: "xmark")
                 }
@@ -451,7 +547,7 @@ struct PlayerOverlayView: View {
                                     dimmed: watched
                                 ) {
                                     store.send(.episodeSelected(season, episode))
-                                    closeEpisodes()
+                                    closePanel()
                                 }
                                 .id(episode.id)
                             }
@@ -473,16 +569,20 @@ struct PlayerOverlayView: View {
     }
 }
 
-/// A bare icon in the top capsule.
+/// A bare icon inside a glass capsule.
 private struct PlainIconStyle: ButtonStyle {
+    /// Told when it's held, to keep the controls up while its menu is open.
+    var onPress: ((Bool) -> Void)? = nil
+
     func makeBody(configuration: Configuration) -> some View {
         KPHoverable { hover in
             configuration.label
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(hover ? KP.fg : KP.fg80)
-                .frame(width: 28, height: 28)
+                .frame(width: 32, height: 28)
                 .contentShape(Rectangle())
                 .scaleEffect(configuration.isPressed ? 0.9 : 1)
+                .onChange(of: configuration.isPressed) { onPress?(configuration.isPressed) }
         }
     }
 }
@@ -492,8 +592,6 @@ private struct PlayerClock: View {
     /// Seconds still to go.
     let left: Double
     let rate: Float
-    /// As tall as the sound capsule beside it; a status line's type.
-    let height: CGFloat
     let size: CGFloat
 
     private static let formatter: DateFormatter = {
@@ -515,9 +613,6 @@ private struct PlayerClock: View {
                 }
             }
             .font(KP.font(size, .semibold).monospacedDigit())
-            .padding(.horizontal, 14)
-            .frame(height: height)
-            .kpGlass()
         }
     }
 }

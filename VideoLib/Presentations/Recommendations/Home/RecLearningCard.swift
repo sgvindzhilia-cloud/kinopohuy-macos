@@ -48,7 +48,7 @@ struct RecLearningCard: View {
         .padding(.vertical, 14)
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(KP.surface))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(KP.line))
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 
     private var detail: String {

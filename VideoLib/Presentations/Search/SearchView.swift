@@ -84,7 +84,7 @@ struct SearchView: View {
         .background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(KP.surface))
         .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(fieldFocused ? KP.fg38 : KP.line, lineWidth: 1))
         .frame(maxWidth: compact ? 680 : 760)
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 
     /// Nothing typed yet: where you searched lately, then what's watched now.
@@ -116,14 +116,14 @@ struct SearchView: View {
                         }
                     }
                 }
-                .padding(.horizontal, KP.gutter)
+                .kpGutter()
                 .transition(.opacity)
             }
 
             if let popular = store.popular.data, !popular.isEmpty {
                 VStack(alignment: .leading, spacing: metrics.stackGap) {
                     KPSectionTitle(title: "Популярно сейчас")
-                        .padding(.horizontal, KP.gutter)
+                        .kpGutter()
                     KPGrid(items: popular) { movie in
                         CardView(movie: movie)
                             .equatable()
@@ -133,7 +133,7 @@ struct SearchView: View {
             } else if store.popular.isLoading {
                 VStack(alignment: .leading, spacing: metrics.stackGap) {
                     KPSectionTitle(title: "Популярно сейчас")
-                        .padding(.horizontal, KP.gutter)
+                        .kpGutter()
                     placeholders(6)
                 }
             } else if store.recent.isEmpty {
@@ -147,7 +147,7 @@ struct SearchView: View {
         HStack(alignment: .top, spacing: metrics.cardGap) {
             ForEach(0 ..< count, id: \.self) { _ in KPPosterPlaceholder() }
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 }
 

@@ -17,10 +17,7 @@ class Const {
     /// The site's Android app version sent in its headers until the site reports a newer one.
     static let siteAppVersion = "2.2.2"
 
-    static let premiumGradient = LinearGradient(colors: [
-        .init(red: 222.0 / 255.0, green: 21.0 / 255.0, blue: 226.0 / 255.0),
-        .init(red: 138.0 / 255.0, green: 0.0, blue: 173.0 / 255.0),
-    ], startPoint: .leading, endPoint: .trailing)
+    static let premiumGradient = LinearGradient(colors: [.white, .white], startPoint: .leading, endPoint: .trailing)
 
     static var userAgent: String {
         // Always "VideoLib": the shown name is Cyrillic, and a non-ASCII User-Agent makes the site drop the connection

@@ -78,7 +78,7 @@ struct CategoriesTypeView: View {
             .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(KP.surface))
             .fixedSize()
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 }
 

@@ -247,7 +247,7 @@ struct SettingsStatusLine: View {
         switch tone {
         case .quiet: KP.fg55
         case .good: KP.good
-        case .warning: KP.sun
+        case .warning: KP.fg80
         case .bad: KP.bad
         }
     }

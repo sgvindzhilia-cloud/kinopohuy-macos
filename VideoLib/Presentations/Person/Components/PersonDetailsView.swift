@@ -96,7 +96,7 @@ struct PersonDetailsView: View {
                 }
                 .frame(maxWidth: 680, alignment: .leading)
             }
-            .padding(.horizontal, KP.gutter)
+            .kpGutter()
 
             ForEach(rows, id: \.0) { title, movies in
                 PersonMoviesRowView(title, movies)

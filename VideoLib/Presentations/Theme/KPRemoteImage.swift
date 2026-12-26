@@ -29,6 +29,7 @@ struct KPRemoteImage: View {
                         .setProcessor(fallbackDownsample.map { DownsamplingImageProcessor(size: $0) } ?? DefaultImageProcessor.default)
                         .placeholder { KP.surface }
                         .resizable()
+                        .interpolation(.high)
                         .cancelOnDisappear(true)
                         .scaledToFill()
                 } else {
@@ -36,6 +37,7 @@ struct KPRemoteImage: View {
                 }
             }
             .resizable()
+            .interpolation(.high)
             .fade(duration: 0.25)
             .cancelOnDisappear(true)
             .retry(NetworkRetryStrategy())

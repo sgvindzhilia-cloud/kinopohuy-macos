@@ -2,12 +2,12 @@ import SwiftUI
 
 // MARK: - Poster card
 
-/// A title's poster (2:3) with its name and facts under it. Under the pointer it grows a little and gets the
-/// white ring the TV draws around the focused poster. The caller wraps it in a link or a button.
+/// A title's poster (2:3) with its name and facts under it. Under the pointer it lifts off the page with
+/// a shadow and a thin lit edge. The caller wraps it in a link or a button.
 struct KPPosterCard<Poster: View>: View {
     var title: String?
     var subtitle: String?
-    /// Top left: the rating («7.8»), as on the site, coloured as on Kinopoisk.
+    /// Top left: the rating («7.8»), as on the site, a dark badge.
     var rating: String?
     var ratingColor: Color = .black.opacity(0.62)
     /// Top right: what it is («Сериал»), when the row mixes kinds.
@@ -54,7 +54,7 @@ struct KPPosterCard<Poster: View>: View {
                         if let progress {
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.white.opacity(0.25))
-                                Capsule().fill(KP.sunGradient)
+                                Capsule().fill(KP.fg)
                                     .frame(width: max(6, (width - 16) * min(1, max(0, progress))))
                             }
                             .frame(height: 4)
@@ -63,9 +63,8 @@ struct KPPosterCard<Poster: View>: View {
                     .padding(8)
                 }
                 .overlay {
-                    RoundedRectangle(cornerRadius: KP.posterRadius + 4, style: .continuous)
-                        .strokeBorder(KP.fg, lineWidth: 3)
-                        .padding(-5)
+                    RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous)
+                        .strokeBorder(.white.opacity(0.35), lineWidth: 1)
                         .opacity(lifted ? 1 : 0)
                 }
                 // A shadow only under the pointer: a hundred soft shadows make scrolling slow.
@@ -154,9 +153,11 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
     @State private var visibleWidth: CGFloat = 0
     @Environment(\.kpMetrics) private var metrics
 
+    @Environment(\.kpLeadingInset) private var inset
+
     private var width: CGFloat { itemWidth ?? metrics.card }
     private var gap: CGFloat { spacing ?? metrics.cardGap }
-    private var perPage: Int { max(1, Int((visibleWidth - KP.gutter * 2 + gap) / (width + gap))) }
+    private var perPage: Int { max(1, Int((visibleWidth - inset - KP.gutter * 2 + gap) / (width + gap))) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: metrics.stackGap) {
@@ -168,7 +169,7 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
                         KPLinkButton(title: "Все", action: seeAll)
                     }
                 }
-                .padding(.horizontal, KP.gutter)
+                .kpGutter()
             }
 
             ScrollView(.horizontal) {
@@ -178,13 +179,15 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
                     }
                 }
                 .scrollTargetLayout()
-                .padding(.horizontal, KP.gutter)
-                .padding(.vertical, 12) // room for the hover ring and the shadow
+                .padding(.vertical, 12) // room for the lifted card and its shadow
             }
             .scrollIndicators(.never)
             .kpReportsScrolling()
             .scrollPosition(id: $position, anchor: .leading)
             .scrollTargetBehavior(.viewAligned)
+            // Margins, not padding: a page of cards then stops clear of the sidebar, and the ones before go under it.
+            .contentMargins(.leading, KP.gutter + inset, for: .scrollContent)
+            .contentMargins(.trailing, KP.gutter, for: .scrollContent)
             .scrollClipDisabled()
             .padding(.vertical, -12)
             .overlay {
@@ -195,7 +198,8 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
                     arrow(left: false)
                         .opacity(currentIndex + perPage < items.count ? 1 : 0)
                 }
-                .padding(.horizontal, 10)
+                .padding(.leading, 10 + inset)
+                .padding(.trailing, 10)
                 .padding(.bottom, captioned ? metrics.captionHeight + 8 : 0) // centred on the posters, not the names under them
                 .opacity(hover && items.count > perPage ? 1 : 0)
                 .animation(.easeOut(duration: 0.15), value: hover)
@@ -222,8 +226,6 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
             Image(systemName: left ? "chevron.left" : "chevron.right")
         }
         .buttonStyle(KPIconButtonStyle(diameter: metrics.rowArrow))
-        .background(Circle().fill(.black.opacity(0.55)))
-        .shadow(color: .black.opacity(0.5), radius: 10)
     }
 }
 
@@ -266,7 +268,7 @@ struct KPGrid<Item: Identifiable, Card: View>: View {
                 card(item)
             }
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 }
 
@@ -324,11 +326,10 @@ struct KPHero<Art: View, Actions: View>: View {
                         .drawingGroup()
                         .scaleEffect(8)
                         .frame(width: w, height: h)
-                        .opacity(0.6)
-                        // The glow lives near the picture; under the text it fades to the background's black, so a dark
-                        // poster doesn't leave a muddy tint there.
+                        .opacity(0.8)
+                        // It reaches the window's left edge, so the glass sidebar has the picture's colours to bend.
                         .mask {
-                            LinearGradient(stops: KP.easedStops(.black, from: 0.15, to: 1, start: 0.1, end: 0.75), startPoint: .leading, endPoint: .trailing)
+                            LinearGradient(stops: KP.easedStops(.black, from: 0.75, to: 1, start: 0, end: 0.6), startPoint: .leading, endPoint: .trailing)
                         }
 
                     art()
@@ -345,7 +346,7 @@ struct KPHero<Art: View, Actions: View>: View {
                 .overlay {
                     // The left side darkens into the background behind the text, holding dark under the text column
                     // and easing out over the picture.
-                    LinearGradient(stops: [.init(color: KP.bg.opacity(0.94), location: 0)] + KP.easedStops(KP.bg, from: 0.9, to: 0, start: 0.2, end: 0.72), startPoint: .leading, endPoint: .trailing)
+                    LinearGradient(stops: KP.easedStops(KP.bg, from: 0.35, to: 0.6, start: 0, end: 0.2) + KP.easedStops(KP.bg, from: 0.6, to: 0, start: 0.45, end: 0.78), startPoint: .leading, endPoint: .trailing)
                 }
                 .overlay {
                     LinearGradient(
@@ -364,7 +365,7 @@ struct KPHero<Art: View, Actions: View>: View {
                     Text(verbatim: kicker.uppercased())
                         .font(KP.font(metrics.kicker, .bold))
                         .tracking(1.6)
-                        .foregroundStyle(KP.sun)
+                        .foregroundStyle(KP.fg70)
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: title)
@@ -454,7 +455,7 @@ struct KPHero<Art: View, Actions: View>: View {
                 .padding(.top, 6)
             }
             .frame(maxWidth: metrics.heroColumn, alignment: .leading)
-            .padding(.horizontal, KP.gutter)
+            .kpGutter()
             .padding(.bottom, metrics.heroBottom)
             .offset(y: shown || reduceMotion ? 0 : 12)
         }
@@ -537,128 +538,14 @@ extension KP {
     }()
 }
 
-// MARK: - Top bar
-
-/// Logo, the sections, and what's on the right (search, settings, the account), over the top of the window on a
-/// frosted dark band, so posters and buttons scrolling under it never show through; the window's traffic lights are
-/// to its left. The chosen section's underline slides to the next one.
-struct KPTopBar<Tab: Hashable & Identifiable, Trailing: View>: View {
-    let tabs: [Tab]
-    let selected: Tab
-    let title: (Tab) -> String
-    let select: (Tab) -> Void
-    var canGoBack = false
-    var back: () -> Void = {}
-    var logo: Image?
-    /// The logo and name after the back button (off by default; Settings turns it on).
-    var showsLogo = false
-    @ViewBuilder var trailing: () -> Trailing
-
-    @Namespace private var underline
-    @State private var backShown = false
-    @Environment(\.kpMetrics) private var metrics
-
-    var body: some View {
-        HStack(spacing: 20) {
-            // Its place is kept when there's nowhere to go back to, so the logo and sections never shift.
-            ZStack {
-                if backShown {
-                    Button(action: back) {
-                        Image(systemName: "chevron.left")
-                    }
-                    .buttonStyle(KPIconButtonStyle(diameter: metrics.topBarControl))
-                    .keyboardShortcut("[", modifiers: .command)
-                    .help("Назад")
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
-                }
-            }
-            .frame(width: metrics.topBarControl, height: metrics.topBarControl)
-            .padding(.trailing, -6)
-            // Its own transaction: the page fade swaps the stack with animations off, which would make it pop.
-            .onChange(of: canGoBack, initial: true) {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { backShown = canGoBack }
-            }
-
-            if showsLogo {
-                KPLogo(height: 20, sun: logo)
-                    .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .leading)))
-            }
-
-            HStack(spacing: metrics.compact ? 18 : 20) {
-                ForEach(tabs) { tab in
-                    KPTabButton(title: title(tab), selected: tab == selected, underline: underline) { select(tab) }
-                }
-            }
-
-            Spacer(minLength: 12)
-
-            HStack(spacing: 10) {
-                trailing()
-            }
-        }
-        .animation(.smooth(duration: 0.3), value: showsLogo)
-        .padding(.leading, 86) // the traffic lights
-        .padding(.trailing, KP.gutter - 12)
-        .frame(height: KP.topBarHeight)
-        .background {
-            // The window has no title bar: it's moved by the empty parts of this one.
-            Color.clear
-                .contentShape(Rectangle())
-                .gesture(WindowDragGesture())
-                .allowsWindowActivationEvents(true)
-        }
-        .background {
-            // A plain gradient, not a material: a backdrop blur across the window's width would be sampled again on
-            // every frame of scrolling under it.
-            // Solid under the bar, then a long eased fade: no line where the band ends.
-            LinearGradient(
-                stops: [.init(color: KP.bg.opacity(0.95), location: 0)]
-                    + KP.easedStops(KP.bg, from: 0.9, to: 0, start: KP.topBarHeight * 0.75 / (KP.topBarHeight + 36), end: 1),
-                startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: KP.topBarHeight + 36)
-            .frame(maxHeight: .infinity, alignment: .top)
-            .allowsHitTesting(false)
-        }
-    }
-}
-
-struct KPTabButton: View {
-    let title: String
-    let selected: Bool
-    let underline: Namespace.ID
-    let action: () -> Void
-    @State private var hover = false
-    @Environment(\.kpMetrics) private var metrics
-
-    var body: some View {
-        Button(action: action) {
-            Text(verbatim: title)
-                .font(KP.font(metrics.tabFont, selected ? .bold : .medium))
-                .foregroundStyle(selected ? KP.fg : hover ? KP.fg80 : KP.fg55)
-                .overlay(alignment: .bottom) {
-                    if selected {
-                        Capsule()
-                            .fill(KP.fg)
-                            .frame(height: 2)
-                            .offset(y: 7)
-                            .matchedGeometryEffect(id: "underline", in: underline)
-                    }
-                }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .onHover { hover = $0 }
-        .animation(.snappy(duration: 0.15), value: hover)
-    }
-}
-
 // MARK: - States
 
 /// A screen that couldn't load: what went wrong and «Повторить».
 struct KPErrorView: View {
     let message: String
     let retry: () -> Void
+
+    @Environment(\.kpLeadingInset) private var inset
 
     var body: some View {
         VStack(spacing: 16) {
@@ -673,6 +560,7 @@ struct KPErrorView: View {
             Button("Повторить", action: retry)
                 .buttonStyle(KPSecondaryButtonStyle())
         }
+        .padding(.leading, inset)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -681,6 +569,8 @@ struct KPErrorView: View {
 struct KPEmptyView: View {
     let message: String
     var symbol = "film.stack"
+
+    @Environment(\.kpLeadingInset) private var inset
 
     var body: some View {
         VStack(spacing: 14) {
@@ -692,11 +582,12 @@ struct KPEmptyView: View {
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
         }
+        .padding(.leading, inset)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
-/// The app's own spinner: three dots in the sun's colour.
+/// The app's own spinner: three white dots.
 struct KPLoadingView: View {
     var body: some View {
         TimelineView(.animation) { context in
@@ -715,9 +606,9 @@ struct KPLoadingView: View {
 }
 
 extension KP {
-    /// Kinopoisk's colours for a rating: green from 7, grey in the middle, red under 5.
+    /// A rating's badge: darker from 7, no colours.
     static func ratingColor(_ value: Float) -> Color {
-        value >= 7 ? Color(red: 0.2, green: 0.62, blue: 0.27) : value >= 5 ? Color(white: 0.36) : Color(red: 0.78, green: 0.2, blue: 0.18)
+        Color.black.opacity(value >= 7 ? 0.75 : 0.55)
     }
 
     static func ratingText(_ value: Float) -> String {
@@ -754,7 +645,7 @@ struct KPScreenHeader<Trailing: View>: View {
                 trailing()
             }
         }
-        .padding(.horizontal, KP.gutter)
+        .kpGutter()
     }
 }
 
@@ -849,12 +740,9 @@ struct KPAvatar: View {
     }
 
     private static let palette: [(Color, Color)] = [
-        (Color(red: 1, green: 0.62, blue: 0.2), Color(red: 0.93, green: 0.33, blue: 0.1)),
-        (Color(red: 0.36, green: 0.62, blue: 1), Color(red: 0.2, green: 0.36, blue: 0.9)),
-        (Color(red: 0.3, green: 0.82, blue: 0.6), Color(red: 0.1, green: 0.55, blue: 0.45)),
-        (Color(red: 0.78, green: 0.5, blue: 1), Color(red: 0.5, green: 0.28, blue: 0.85)),
-        (Color(red: 1, green: 0.45, blue: 0.55), Color(red: 0.82, green: 0.2, blue: 0.38)),
-        (Color(red: 0.95, green: 0.8, blue: 0.3), Color(red: 0.8, green: 0.55, blue: 0.1)),
+        (Color(white: 0.42), Color(white: 0.3)),
+        (Color(white: 0.5), Color(white: 0.36)),
+        (Color(white: 0.36), Color(white: 0.26)),
     ]
 
     private var colors: (Color, Color) {
