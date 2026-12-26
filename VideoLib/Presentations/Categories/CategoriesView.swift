@@ -10,7 +10,7 @@ struct CategoriesView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: metrics.sectionGap) {
-                KPScreenHeader(title: "Каталог")
+                KPScreenHeader(title: L("Каталог"))
 
                 if let types = store.types.data, !types.isEmpty {
                     ForEach(types) { type in
@@ -28,7 +28,7 @@ struct CategoriesView: View {
                     store.send(.reload)
                 }
             } else if let types = store.types.data, types.isEmpty {
-                KPEmptyView(message: "Каталог пуст")
+                KPEmptyView(message: L("Каталог пуст"))
             } else if store.types.isLoading {
                 KPLoadingView()
             }

@@ -49,42 +49,42 @@ enum SiteAddressCheck {
             bytes.task.cancel()
 
             guard let http = response as? HTTPURLResponse else {
-                return .failed("По этому адресу отвечает не сайт. Проверьте адрес.")
+                return .failed(L("По этому адресу отвечает не сайт. Проверьте адрес."))
             }
 
             if let host = url.host()?.lowercased(),
                let finalHost = http.url?.host()?.lowercased(),
                finalHost != host, !finalHost.hasSuffix("." + host), !host.hasSuffix("." + finalHost)
             {
-                return .failed("Адрес ведёт на другой сайт (\(finalHost)). Проверьте адрес.")
+                return .failed(L("Адрес ведёт на другой сайт (\(finalHost)). Проверьте адрес."))
             }
 
             if http.statusCode >= 500 {
-                return .failed("Сайт ответил ошибкой \(http.statusCode). Попробуйте позже.")
+                return .failed(L("Сайт ответил ошибкой \(http.statusCode). Попробуйте позже."))
             }
 
             return .reachable
         } catch let error as URLError {
             return .failed(message(for: error))
         } catch {
-            return .failed("Не удалось открыть сайт. Проверьте адрес.")
+            return .failed(L("Не удалось открыть сайт. Проверьте адрес."))
         }
     }
 
     private static func message(for error: URLError) -> String {
         switch error.code {
         case .cannotFindHost, .dnsLookupFailed:
-            "Такой адрес не найден. Проверьте, нет ли опечатки."
+            L("Такой адрес не найден. Проверьте, нет ли опечатки.")
         case .cannotConnectToHost, .networkConnectionLost, .secureConnectionFailed:
-            "Не удалось подключиться к сайту по этому адресу. Проверьте адрес и подключение к интернету."
+            L("Не удалось подключиться к сайту по этому адресу. Проверьте адрес и подключение к интернету.")
         case .serverCertificateUntrusted, .serverCertificateHasBadDate, .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot:
-            "У сайта недействительный сертификат. Проверьте адрес."
+            L("У сайта недействительный сертификат. Проверьте адрес.")
         case .timedOut:
-            "Сайт слишком долго не отвечает. Попробуйте ещё раз позже."
+            L("Сайт слишком долго не отвечает. Попробуйте ещё раз позже.")
         case .notConnectedToInternet, .dataNotAllowed:
-            "Нет подключения к интернету."
+            L("Нет подключения к интернету.")
         default:
-            "Не удалось открыть сайт. Проверьте адрес."
+            L("Не удалось открыть сайт. Проверьте адрес.")
         }
     }
 }

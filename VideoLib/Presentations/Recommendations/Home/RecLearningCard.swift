@@ -20,7 +20,7 @@ struct RecLearningCard: View {
                 .symbolEffect(.pulse, options: .repeating, isActive: status?.isEnriching == true)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: "Изучаем ваш вкус")
+                Text(verbatim: L("Изучаем ваш вкус"))
                     .font(KP.font(metrics.body + 1, .bold))
                     .foregroundStyle(KP.fg)
                 Text(verbatim: detail)
@@ -32,7 +32,7 @@ struct RecLearningCard: View {
             Spacer(minLength: 12)
 
             Button(action: tune) {
-                Label("Уточнить вкус", image: "hi.hand.thumbsup")
+                Label(L("Уточнить вкус"), image: "hi.hand.thumbsup")
             }
             .buttonStyle(KPPrimaryButtonStyle(size: 13))
 
@@ -41,7 +41,7 @@ struct RecLearningCard: View {
                     Image(hi: "xmark")
                 }
                 .buttonStyle(KPIconButtonStyle(diameter: 26, filled: false))
-                .help("Скрыть до завтра")
+                .help(L("Скрыть до завтра"))
             }
         }
         .padding(.horizontal, 18)
@@ -53,9 +53,9 @@ struct RecLearningCard: View {
 
     private var detail: String {
         guard let status, status.known > 0 else {
-            return "Смотрите и отмечайте «Нравится» — первые советы появятся здесь"
+            return L("Смотрите и отмечайте «Нравится» — первые советы появятся здесь")
         }
-        let pages = "знаем \(RecText.count(status.known, "тайтл", "тайтла", "тайтлов")), подробно — \(status.pages)"
-        return status.isEnriching ? "\(pages) · читаем каталог сайта в фоне" : "\(pages) · оцените несколько просмотренных, и советы станут точнее"
+        let pages = L("знаем \(RecText.count(status.known, L("тайтл"), L("тайтла"), L("тайтлов"))), подробно — \(status.pages)")
+        return status.isEnriching ? L("\(pages) · читаем каталог сайта в фоне") : L("\(pages) · оцените несколько просмотренных, и советы станут точнее")
     }
 }

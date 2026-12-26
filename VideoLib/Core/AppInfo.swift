@@ -21,7 +21,7 @@ enum AppInfo {
 
     /// «Версия 2.0.0 (64)».
     static var versionLine: String {
-        "Версия \(version) (\(build))"
+        L("Версия \(version) (\(build))")
     }
 
     /// «© 2026 Cinema» (Info.plist's copyright line, the same text when it's missing).
@@ -31,7 +31,7 @@ enum AppInfo {
     }
 
     /// What the app is, in one line under its name.
-    static let summary = "Неофициальный клиент для macOS. Ничего не размещает и не распространяет: показывает страницы сайта, адрес которого указали вы."
+    static let summary = L("Неофициальный клиент для macOS. Ничего не размещает и не распространяет: показывает страницы сайта, адрес которого указали вы.")
 
     /// The credit to the author of the open-source code this project grew from: the MIT notice stays with every copy.
     static let upstreamCredit = "© 2025 voidboost, MIT"

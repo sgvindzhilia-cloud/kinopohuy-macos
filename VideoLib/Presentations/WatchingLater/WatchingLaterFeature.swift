@@ -49,10 +49,10 @@ struct WatchingLaterFeature {
 
         var title: String {
             switch self {
-            case .all: "Все"
-            case .unfinished: "Не досмотрено"
-            case .series: "Сериалы"
-            case .films: "Фильмы"
+            case .all: L("Все")
+            case .unfinished: L("Не досмотрено")
+            case .series: L("Сериалы")
+            case .films: L("Фильмы")
             }
         }
 
@@ -207,16 +207,16 @@ struct WatchingLaterFeature {
                     return record
                 case nil:
                     state.dropDialog = ConfirmationDialogState {
-                        TextState(verbatim: "Убрать «\(movie.name)» и из списка на сайте?")
+                        TextState(verbatim: L("Убрать «\(movie.name)» и из списка на сайте?"))
                     } actions: {
                         ButtonState(role: .destructive, action: .removeFromSite(movie)) {
-                            TextState(verbatim: "Убрать и с сайта")
+                            TextState(verbatim: L("Убрать и с сайта"))
                         }
                         ButtonState(action: .keepOnSite) {
-                            TextState(verbatim: "Оставить на сайте")
+                            TextState(verbatim: L("Оставить на сайте"))
                         }
                     } message: {
-                        TextState(verbatim: "Здесь он уже не будет мозолить глаза. Ответ запомним, и дальше «Бросил» будет поступать так же.")
+                        TextState(verbatim: L("Здесь он уже не будет мозолить глаза. Ответ запомним, и дальше «Бросил» будет поступать так же."))
                     }
 
                     return record

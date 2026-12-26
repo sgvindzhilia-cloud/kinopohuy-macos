@@ -50,7 +50,7 @@ struct ListView: View {
                     store.send(.reload)
                 }
             } else if let movies = store.movies.data, movies.isEmpty {
-                KPEmptyView(message: "Ничего не нашлось — попробуйте другой фильтр", symbol: "line.3.horizontal.decrease.circle")
+                KPEmptyView(message: L("Ничего не нашлось — попробуйте другой фильтр"), symbol: "line.3.horizontal.decrease.circle")
             } else if store.movies.isLoading {
                 KPLoadingView()
             }
@@ -80,12 +80,12 @@ struct ListView: View {
 
     private static func kindTitle(_ genre: Genres) -> String {
         switch genre {
-        case .all: "Всё"
-        case .films: "Фильмы"
-        case .series: "Сериалы"
-        case .cartoons: "Мультфильмы"
-        case .anime: "Аниме"
-        case .show: "Передачи"
+        case .all: L("Всё")
+        case .films: L("Фильмы")
+        case .series: L("Сериалы")
+        case .cartoons: L("Мультфильмы")
+        case .anime: L("Аниме")
+        case .show: L("Передачи")
         }
     }
 
@@ -118,7 +118,7 @@ struct ListView: View {
                 .pickerStyle(.inline)
             }
         } label: {
-            Label("Фильтры", image: "hi.line.3.horizontal.decrease")
+            Label(L("Фильтры"), image: "hi.line.3.horizontal.decrease")
         }
         .kpGlassMenu()
         .disabled(store.movies.isLoading)

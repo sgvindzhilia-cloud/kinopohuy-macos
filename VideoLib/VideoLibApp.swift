@@ -152,10 +152,10 @@ extension AppDelegate: SPUUpdaterDelegate, SPUStandardUserDriverDelegate {
         // Asked on the next turn of the run loop, after Sparkle has taken the answer.
         Task { @MainActor in
             let alert = NSAlert()
-            alert.messageText = "Обновление установится после загрузок"
-            alert.informativeText = "Перезапуск прервёт то, что сейчас скачивается. \(AppInfo.name) перезапустится и обновится сам, когда загрузки закончатся."
-            alert.addButton(withTitle: "Подождать")
-            alert.addButton(withTitle: "Перезапустить сейчас")
+            alert.messageText = L("Обновление установится после загрузок")
+            alert.informativeText = L("Перезапуск прервёт то, что сейчас скачивается. \(AppInfo.name) перезапустится и обновится сам, когда загрузки закончатся.")
+            alert.addButton(withTitle: L("Подождать"))
+            alert.addButton(withTitle: L("Перезапустить сейчас"))
 
             if alert.runModal() == .alertSecondButtonReturn {
                 relaunchIntoUpdate()
@@ -223,6 +223,8 @@ struct VideoLibApp: App {
     @Default(.mirror) private var mirror
 
     init() {
+        // The system's own texts in the app's language, whatever the Mac's is.
+        AppLanguage.choose(.chosen)
 
         prepareDependencies {
             $0.defaultDatabase = try! Self.appDatabase()
@@ -375,14 +377,14 @@ struct VideoLibApp: App {
             Button {
                 showPickForMe(focusText: false)
             } label: {
-                Text(verbatim: "Выбери за меня")
+                Text(verbatim: L("Выбери за меня"))
             }
             .keyboardShortcut("j", modifiers: .command)
 
             Button {
                 showPickForMe(focusText: true)
             } label: {
-                Text(verbatim: "Что хочется посмотреть…")
+                Text(verbatim: L("Что хочется посмотреть…"))
             }
             .keyboardShortcut("k", modifiers: .command)
 
@@ -419,19 +421,19 @@ struct VideoLibApp: App {
 
             if AppLinks.isSet(AppLinks.repository) {
                 Link(destination: AppLinks.repository) {
-                    Text(verbatim: "\(AppInfo.name) на GitHub")
+                    Text(verbatim: L("\(AppInfo.name) на GitHub"))
                 }
             }
 
             if AppLinks.isSet(AppLinks.issues) {
                 Link(destination: AppLinks.issues) {
-                    Text(verbatim: "Сообщить о проблеме…")
+                    Text(verbatim: L("Сообщить о проблеме…"))
                 }
             }
 
             if AppLinks.isSet(AppLinks.telegram) {
                 Link(destination: AppLinks.telegram) {
-                    Text(verbatim: "Канал в Telegram")
+                    Text(verbatim: L("Канал в Telegram"))
                 }
             }
 
@@ -440,7 +442,7 @@ struct VideoLibApp: App {
                     AppUI.shared.settingsSection = .about
                     openSettings()
                 } label: {
-                    Text(verbatim: "Поддержать проект…")
+                    Text(verbatim: L("Поддержать проект…"))
                 }
             }
         }

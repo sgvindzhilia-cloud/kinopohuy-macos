@@ -61,6 +61,10 @@ struct PlayerOverlayView: View {
         }
         .onAppear {
             isFullScreen = Windows.player.window?.styleMask.contains(.fullScreen) == true
+            hideTrafficLights()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in
+            hideTrafficLights()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in
             isFullScreen = Windows.player.window?.styleMask.contains(.fullScreen) == true
@@ -86,6 +90,13 @@ struct PlayerOverlayView: View {
             }
         }
         #endif
+    }
+
+    /// The system's three buttons give way to the player's own, as in the TV app (⌘W and ⌘M keep working).
+    private func hideTrafficLights() {
+        for button in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
+            Windows.player.window?.standardWindowButton(button)?.isHidden = true
+        }
     }
 
     // MARK: - Scrims
@@ -115,7 +126,7 @@ struct PlayerOverlayView: View {
                 Image(hi: "xmark")
             }
             .buttonStyle(KPGlassIconButtonStyle())
-            .help("Закрыть плеер")
+            .help(L("Закрыть плеер"))
 
             HStack(spacing: 6) {
                 if engine.pipController != nil, AVPictureInPictureController.isPictureInPictureSupported() {
@@ -126,7 +137,7 @@ struct PlayerOverlayView: View {
                     }
                     .buttonStyle(PlainIconStyle())
                     .disabled(store.isPictureInPictureActive || !store.isPictureInPicturePossible)
-                    .help("Картинка в картинке")
+                    .help(L("Картинка в картинке"))
                 }
 
                 if store.routesDetected {
@@ -144,7 +155,7 @@ struct PlayerOverlayView: View {
                 }
                 .buttonStyle(PlainIconStyle())
                 .keyboardShortcut("f", modifiers: [])
-                .help("Во весь экран (F)")
+                .help(L("Во весь экран (F)"))
             }
             .padding(.horizontal, 8)
             .frame(height: metrics.playerTransport)
@@ -168,7 +179,7 @@ struct PlayerOverlayView: View {
                 }
                 .buttonStyle(PlainIconStyle())
                 .keyboardShortcut(.init("m"), modifiers: [])
-                .help("Звук (M)")
+                .help(L("Звук (M)"))
             }
             .padding(.leading, 16)
             .padding(.trailing, 8)
@@ -176,8 +187,7 @@ struct PlayerOverlayView: View {
             .kpClearGlass(in: Capsule())
         }
         .padding(.top, 20)
-        .padding(.leading, isFullScreen ? KP.gutter : 92) // the traffic lights (in a window)
-        .padding(.trailing, KP.gutter)
+        .padding(.horizontal, KP.gutter / 2) // no traffic lights here: the player has its own buttons
     }
 
     // MARK: - Middle
@@ -190,7 +200,7 @@ struct PlayerOverlayView: View {
                 Image(hi: "gobackward.10")
             }
             .buttonStyle(KPGlassIconButtonStyle(diameter: metrics.playerSkip, symbolScale: 0.42))
-            .help("Назад на 10 секунд (←)")
+            .help(L("Назад на 10 секунд (←)"))
 
             ZStack {
                 if store.isLoading {
@@ -209,7 +219,7 @@ struct PlayerOverlayView: View {
                     }
                     .buttonStyle(KPGlassIconButtonStyle(diameter: metrics.playerMain, symbolScale: 0.38))
                     .keyboardShortcut(.space, modifiers: [])
-                    .help("Пауза (пробел)")
+                    .help(L("Пауза (пробел)"))
                 }
             }
             .frame(width: metrics.playerMain, height: metrics.playerMain)
@@ -220,7 +230,7 @@ struct PlayerOverlayView: View {
                 Image(hi: "goforward.10")
             }
             .buttonStyle(KPGlassIconButtonStyle(diameter: metrics.playerSkip, symbolScale: 0.42))
-            .help("Вперёд на 10 секунд (→)")
+            .help(L("Вперёд на 10 секунд (→)"))
         }
     }
 
@@ -268,14 +278,14 @@ struct PlayerOverlayView: View {
                 KPGlassGroup(spacing: 10) {
                     HStack(spacing: 10) {
                         if store.synopsis != nil || !store.facts.isEmpty {
-                            Button(store.isSeries ? "О сериале" : "О фильме") {
+                            Button(store.isSeries ? L("О сериале") : L("О фильме")) {
                                 toggle(.info)
                             }
                             .buttonStyle(KPGlassButtonStyle())
                         }
 
                         if store.isSeries {
-                            Button("Серии") {
+                            Button(L("Серии")) {
                                 toggle(.episodes)
                             }
                             .buttonStyle(KPGlassButtonStyle())
@@ -288,7 +298,7 @@ struct PlayerOverlayView: View {
                             .buttonStyle(KPGlassIconButtonStyle(onPress: lockWhilePressed))
                             .disabled(!store.hasPreviousEpisode)
                             .opacity(store.hasPreviousEpisode ? 1 : 0.4)
-                            .help("Предыдущая серия")
+                            .help(L("Предыдущая серия"))
 
                             Button {
                                 store.send(.nextTrackTapped, animation: .easeInOut(duration: 0.15))
@@ -298,18 +308,18 @@ struct PlayerOverlayView: View {
                             .buttonStyle(KPGlassIconButtonStyle(onPress: lockWhilePressed))
                             .disabled(!store.hasNextEpisode)
                             .opacity(store.hasNextEpisode ? 1 : 0.4)
-                            .help("Следующая серия")
+                            .help(L("Следующая серия"))
                         }
                     }
                 }
 
                 Spacer(minLength: 12)
 
-                PlayerClock(left: max(0, store.duration - store.currentTime), rate: rate, size: metrics.compact ? 12.5 : 13)
+                PlayerClock(left: max(0, store.duration - store.currentTime), rate: rate)
             }
         }
-        .padding(.horizontal, KP.gutter)
-        .padding(.bottom, metrics.compact ? 22 : 28)
+        .padding(.horizontal, KP.gutter / 2)
+        .padding(.bottom, metrics.compact ? 20 : 24)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottomBarHeight = $0 }
     }
 
@@ -317,8 +327,8 @@ struct PlayerOverlayView: View {
     private var subtitleLine: String? {
         var parts: [String] = []
         if let season = store.season, let episode = store.episode {
-            parts.append(season.name.first?.isNumber == true ? "\(season.name) сезон" : season.name)
-            parts.append(episode.name.first?.isNumber == true ? "\(episode.name) серия" : episode.name)
+            parts.append(season.name.first?.isNumber == true ? L("\(season.name) сезон") : season.name)
+            parts.append(episode.name.first?.isNumber == true ? L("\(episode.name) серия") : episode.name)
             if let title = store.episodeTitle { parts.append("«\(title)»") }
         }
         if !store.voiceActing.name.isEmpty { parts.append(store.voiceActing.name) }
@@ -331,12 +341,12 @@ struct PlayerOverlayView: View {
 
     private var subtitlesMenu: some View {
         Menu {
-            Picker("Субтитры", selection: Binding {
+            Picker(L("Субтитры"), selection: Binding {
                 store.subtitles
             } set: { subtitles in
                 store.send(.subtitlesSelected(subtitles))
             }) {
-                Text(verbatim: "Без субтитров").tag(nil as String?)
+                Text(verbatim: L("Без субтитров")).tag(nil as String?)
 
                 ForEach(store.subtitlesOptions) { subtitles in
                     Text(subtitles.displayName).tag(subtitles.tag as String?)
@@ -350,12 +360,12 @@ struct PlayerOverlayView: View {
         .menuIndicator(.hidden)
         .buttonStyle(PlainIconStyle(onPress: lockWhilePressed))
         .fixedSize()
-        .help("Субтитры")
+        .help(L("Субтитры"))
     }
 
     private var voiceMenu: some View {
         Menu {
-            Picker("Озвучка", selection: Binding {
+            Picker(L("Озвучка"), selection: Binding {
                 store.voiceActing.translatorId
             } set: { id in
                 guard let acting = store.actings.first(where: { $0.translatorId == id }) else { return }
@@ -373,7 +383,7 @@ struct PlayerOverlayView: View {
         .menuIndicator(.hidden)
         .buttonStyle(PlainIconStyle(onPress: lockWhilePressed))
         .fixedSize()
-        .help("Озвучка")
+        .help(L("Озвучка"))
     }
 
     private var settingsMenu: some View {
@@ -388,17 +398,17 @@ struct PlayerOverlayView: View {
                         Text(value).tag(value)
                     }
                 } label: {
-                    Label("Качество", image: "hi.4k.tv")
+                    Label(L("Качество"), image: "hi.4k.tv")
                 }
                 .pickerStyle(.menu)
             }
 
             Picker(selection: $rate) {
                 ForEach(PlayerEngine.rates, id: \.self) { value in
-                    Text(verbatim: value == 1 ? "Обычная" : "\(value)×").tag(value)
+                    Text(verbatim: value == 1 ? L("Обычная") : "\(value)×").tag(value)
                 }
             } label: {
-                Label("Скорость", image: "hi.gauge.with.needle")
+                Label(L("Скорость"), image: "hi.gauge.with.needle")
             }
             .pickerStyle(.menu)
 
@@ -407,13 +417,13 @@ struct PlayerOverlayView: View {
             } set: {
                 store.send(.timerSelected($0))
             }) {
-                Text(verbatim: "Выключен").tag(nil as Int?)
+                Text(verbatim: L("Выключен")).tag(nil as Int?)
 
                 ForEach(store.times, id: \.self) { time in
-                    Text(verbatim: time == -1 ? "До конца серии" : time >= 3600 ? "1 час" : "\(time / 60) минут").tag(time as Int?)
+                    Text(verbatim: time == -1 ? L("До конца серии") : time >= 3600 ? L("1 час") : L("\(time / 60) минут")).tag(time as Int?)
                 }
             } label: {
-                Label("Таймер сна", image: "hi.moon.zzz")
+                Label(L("Таймер сна"), image: "hi.moon.zzz")
             }
             .pickerStyle(.menu)
 
@@ -422,12 +432,12 @@ struct PlayerOverlayView: View {
                     Text(videoGravity.localizedKey).tag(videoGravity)
                 }
             } label: {
-                Label("Картинка", image: "hi.arrow.up.left.and.arrow.down.right.rectangle")
+                Label(L("Картинка"), image: "hi.arrow.up.left.and.arrow.down.right.rectangle")
             }
             .pickerStyle(.menu)
 
             Toggle(isOn: $ambientLight) {
-                Label("Подсветка вокруг видео", image: "hi.light.panel")
+                Label(L("Подсветка вокруг видео"), image: "hi.light.panel")
             }
         } label: {
             Image(hi: "gauge.with.needle")
@@ -436,7 +446,7 @@ struct PlayerOverlayView: View {
         .menuIndicator(.hidden)
         .buttonStyle(PlainIconStyle(onPress: lockWhilePressed))
         .fixedSize()
-        .help("Качество, скорость, таймер сна")
+        .help(L("Качество, скорость, таймер сна"))
     }
 
     /// «Дубляж  ·  42% · с рекламой»: the share of the viewers and the site's marks, as on the title's page.
@@ -445,10 +455,10 @@ struct PlayerOverlayView: View {
         if let percent = store.popularity.first(where: { $0.name == acting.name })?.percent {
             parts.append(percent < 1 ? "<1%" : "\(Int(percent.rounded()))%")
         }
-        if acting.isAds == "1" { parts.append("с рекламой") }
+        if acting.isAds == "1" { parts.append(L("с рекламой")) }
         if acting.isCamrip == "1" { parts.append("CAMRip") }
-        if acting.isDirector == "1" { parts.append("реж. версия") }
-        if acting.isPremium, isUserPremium == nil { parts.append("премиум") }
+        if acting.isDirector == "1" { parts.append(L("реж. версия")) }
+        if acting.isPremium, isUserPremium == nil { parts.append(L("премиум")) }
         return parts.isEmpty ? acting.name : "\(acting.name)  ·  \(parts.joined(separator: " · "))"
     }
 
@@ -513,7 +523,7 @@ struct PlayerOverlayView: View {
 
         return VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .center) {
-                Text(verbatim: "Серии")
+                Text(verbatim: L("Серии"))
                     .font(KP.font(17, .bold))
                     .foregroundStyle(KP.fg)
                 Spacer()
@@ -530,7 +540,7 @@ struct PlayerOverlayView: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
                         ForEach(seasons) { item in
-                            KPPill(title: item.name.first?.isNumber == true ? "\(item.name) сезон" : item.name, selected: item == season) {
+                            KPPill(title: item.name.first?.isNumber == true ? L("\(item.name) сезон") : item.name, selected: item == season) {
                                 withAnimation(.snappy) { panelSeason = item }
                             }
                         }
@@ -548,7 +558,7 @@ struct PlayerOverlayView: View {
                                 // Watched ones are greyed with a tick, as on the TV.
                                 let watched = !current && watchedEpisodes.contains(PlayerFeature.State.episodeKey(season, episode))
                                 KPPill(
-                                    title: episode.name.first?.isNumber == true ? "\(episode.name) серия" : episode.name,
+                                    title: episode.name.first?.isNumber == true ? L("\(episode.name) серия") : episode.name,
                                     detail: watched ? "✓" : nil,
                                     selected: current,
                                     dimmed: watched
@@ -594,12 +604,13 @@ private struct PlainIconStyle: ButtonStyle {
     }
 }
 
-/// «12:16 · закончится в 13:04», 24-hour like the rest of the app (not the system's 12-hour English format).
+/// «Закончится в 13:04» in a glass capsule, 24-hour like the rest of the app (not the system's 12-hour English format).
 private struct PlayerClock: View {
     /// Seconds still to go.
     let left: Double
     let rate: Float
-    let size: CGFloat
+
+    @Environment(\.kpMetrics) private var metrics
 
     private static let formatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -610,16 +621,17 @@ private struct PlayerClock: View {
 
     var body: some View {
         TimelineView(.everyMinute) { context in
-            HStack(spacing: 6) {
-                Text(verbatim: Self.formatter.string(from: context.date))
+            if left > 0, left < 60 * 60 * 24 {
+                let end = context.date.addingTimeInterval(left / Double(max(rate, 0.25)))
+                Text(verbatim: L("Закончится в \(Self.formatter.string(from: end))"))
+                    .font(KP.font(13, .semibold).monospacedDigit())
                     .foregroundStyle(KP.fg)
-                if left > 0, left < 60 * 60 * 24 {
-                    let end = context.date.addingTimeInterval(left / Double(max(rate, 0.25)))
-                    Text(verbatim: "·  закончится в \(Self.formatter.string(from: end))")
-                        .foregroundStyle(KP.fg70)
-                }
+                    .lineLimit(1)
+                    .fixedSize()
+                    .padding(.horizontal, 14)
+                    .frame(height: metrics.playerTransport)
+                    .kpClearGlass(in: Capsule())
             }
-            .font(KP.font(size, .semibold).monospacedDigit())
         }
     }
 }

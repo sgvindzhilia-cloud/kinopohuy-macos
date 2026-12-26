@@ -24,7 +24,7 @@ struct WatchingLaterCardView: View {
 
     /// «1 сезон 7 серия (Дубляж)» → «1 сезон 7 серия · Дубляж»; a watched one says so.
     private var note: String? {
-        if movie.watched { return "Просмотрено" }
+        if movie.watched { return L("Просмотрено") }
         let info = movie.watchingInfo.trim()
         guard !info.isEmpty else { return nil }
         // The demo keeps only a series' place («1 сезон 7 серия»), never a voice-over.
@@ -77,7 +77,7 @@ struct WatchingLaterCardView: View {
         }
         .buttonStyle(.plain)
         .onHover { hover = $0 }
-        .accessibilityHint(Text(verbatim: movie.watched ? "Открывает страницу" : "Продолжает просмотр"))
+        .accessibilityHint(Text(verbatim: movie.watched ? L("Открывает страницу") : L("Продолжает просмотр")))
         .opacity(movie.watched ? 0.55 : 1)
         .disabled(movie.watchLaterId.id == nil)
         // «Убрать из ряда», «Это смотрел не я», «Не моё» from the menu: the poster says so, with «Вернуть».
@@ -142,7 +142,7 @@ extension MovieWatchLater {
               let match = text.range(of: "ещ[её]\\s+\\d+\\s+\\S+", options: [.regularExpression, .caseInsensitive])
         else { return nil }
         let words = text[match].split(whereSeparator: \.isWhitespace).dropFirst()
-        return (["Ещё"] + words.map(String.init)).joined(separator: " ")
+        return ([L("Ещё")] + words.map(String.init)).joined(separator: " ")
     }
 
     /// «(2017-2021, проект завершен)» → «2017–2021», «(2011 - ...)» → «2011–…».
@@ -193,13 +193,13 @@ private struct WatchingMenu: ViewModifier {
                 Button {
                     navigate(.watch(movie.simple))
                 } label: {
-                    Label { Text(verbatim: "Продолжить просмотр") } icon: { Image(hi: "play.fill") }
+                    Label { Text(verbatim: L("Продолжить просмотр")) } icon: { Image(hi: "play.fill") }
                 }
             }
             Button {
                 navigate(.details(movie.simple))
             } label: {
-                Label { Text(verbatim: "Подробнее") } icon: { Image(hi: "info.circle") }
+                Label { Text(verbatim: L("Подробнее")) } icon: { Image(hi: "info.circle") }
             }
             if let titleId = movie.watchLaterId.id {
                 Divider()
@@ -217,7 +217,7 @@ private struct WatchingMenu: ViewModifier {
                 switchWatched()
             } label: {
                 Label {
-                    Text(verbatim: movie.watched ? "Отметить как непросмотренное" : "Отметить как просмотренное")
+                    Text(verbatim: movie.watched ? L("Отметить как непросмотренное") : L("Отметить как просмотренное"))
                 } icon: {
                     Image(hi: movie.watched ? "eye.slash" : "checkmark.circle")
                 }
@@ -225,7 +225,7 @@ private struct WatchingMenu: ViewModifier {
             Button(role: .destructive) {
                 remove()
             } label: {
-                Label { Text(verbatim: "Убрать из списка") } icon: { Image(hi: "trash") }
+                Label { Text(verbatim: L("Убрать из списка")) } icon: { Image(hi: "trash") }
             }
         }
     }

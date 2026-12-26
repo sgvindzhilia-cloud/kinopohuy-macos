@@ -18,26 +18,26 @@ struct PersonDetailsView: View {
 
     private var facts: [(String, String)] {
         [
-            ("Карьера", details.career),
-            ("Дата рождения", details.birthDate),
-            ("Место рождения", details.birthPlace),
-            ("Дата смерти", details.deathDate),
-            ("Место смерти", details.deathPlace),
-            ("Рост", details.height),
+            (L("Карьера"), details.career),
+            (L("Дата рождения"), details.birthDate),
+            (L("Место рождения"), details.birthPlace),
+            (L("Дата смерти"), details.deathDate),
+            (L("Место смерти"), details.deathPlace),
+            (L("Рост"), details.height),
         ].compactMap { label, value in value.flatMap { $0.isEmpty ? nil : (label, $0) } }
     }
 
     private var rows: [(String, [MovieSimple])] {
         [
-            ("Актёр", details.actorMovies),
-            ("Актриса", details.actressMovies),
-            ("Режиссёр", details.directorMovies),
-            ("Сценарист", details.screenwriterMovies),
-            ("Продюсер", details.producerMovies),
-            ("Оператор", details.operatorMovies),
-            ("Монтажёр", details.editorMovies),
-            ("Художник", details.artistMovies),
-            ("Композитор", details.composerMovies),
+            (L("Актёр"), details.actorMovies),
+            (L("Актриса"), details.actressMovies),
+            (L("Режиссёр"), details.directorMovies),
+            (L("Сценарист"), details.screenwriterMovies),
+            (L("Продюсер"), details.producerMovies),
+            (L("Оператор"), details.operatorMovies),
+            (L("Монтажёр"), details.editorMovies),
+            (L("Художник"), details.artistMovies),
+            (L("Композитор"), details.composerMovies),
         ].compactMap { title, movies in movies.flatMap { $0.isEmpty ? nil : (title, $0) } }
     }
 
@@ -89,7 +89,7 @@ struct PersonDetailsView: View {
                     }
 
                     ShareLink(item: mirror.appending(path: shareId, directoryHint: .notDirectory)) {
-                        Label("Поделиться", image: "hi.square.and.arrow.up")
+                        Label(L("Поделиться"), image: "hi.square.and.arrow.up")
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 }

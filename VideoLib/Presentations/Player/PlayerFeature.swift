@@ -147,8 +147,8 @@ struct PlayerFeature {
         /// The pause screen's kicker: what's on, or that it's over (the last episode, a film, the sleep timer's
         /// «До конца серии»).
         var pauseKicker: String {
-            guard pauseReason == .finished else { return "Вы смотрите" }
-            return isSeries ? "Серия закончилась" : "Фильм закончился"
+            guard pauseReason == .finished else { return L("Вы смотрите") }
+            return isSeries ? L("Серия закончилась") : L("Фильм закончился")
         }
 
         /// Ticked in «Серии» («season-episode»): the episodes before where the site says you stopped (in this
@@ -229,11 +229,11 @@ struct PlayerFeature {
             } else if let date = details.releaseDate, let range = date.range(of: "(19|20)\\d\\d", options: .regularExpression) {
                 facts.append(String(date[range]))
             }
-            if let countries = details.countries, !countries.isEmpty { facts.append("Производство: " + countries.prefix(2).map(\.name).joined(separator: ", ")) }
+            if let countries = details.countries, !countries.isEmpty { facts.append(L("Производство: ") + countries.prefix(2).map(\.name).joined(separator: ", ")) }
             if let genres = details.genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
             if isFilm, let duration = details.duration, duration > 0 {
                 let hours = duration / 60, minutes = duration % 60
-                facts.append(hours == 0 ? "\(minutes) мин" : minutes == 0 ? "\(hours) ч" : "\(hours) ч \(minutes) мин")
+                facts.append(hours == 0 ? L("\(minutes) мин") : minutes == 0 ? L("\(hours) ч") : L("\(hours) ч \(minutes) мин"))
             }
             if let age = details.ageRestriction, !age.isEmpty { facts.append(age) }
             return facts
@@ -693,7 +693,7 @@ struct PlayerFeature {
 
                 guard state.isReady, acting.translatorId != state.voiceActing.translatorId else { return wake }
 
-                state.hud = .notice(icon: "waveform", text: "Озвучка: \(acting.name)…")
+                state.hud = .notice(icon: "waveform", text: L("Озвучка: \(acting.name)…"))
                 state.isVoiceLoading = true
 
                 return .merge(wake, hudTimer(seconds: 8), loadVoice(acting, state))
@@ -708,7 +708,7 @@ struct PlayerFeature {
                 state.isVoiceLoading = false
 
                 guard !movie.needPremium else {
-                    return refuse("Озвучка «\(acting.name)» — только с премиумом", &state)
+                    return refuse(L("Озвучка «\(acting.name)» — только с премиумом"), &state)
                 }
 
                 let report = reportProgress(state)
@@ -727,7 +727,7 @@ struct PlayerFeature {
                 if !qualities.isEmpty, !qualities.contains(state.quality), let best = qualities.last {
                     state.quality = best
                 }
-                state.hud = .notice(icon: "waveform", text: "Озвучка: \(acting.name)")
+                state.hud = .notice(icon: "waveform", text: L("Озвучка: \(acting.name)"))
 
                 resetState(&state)
 
@@ -736,7 +736,7 @@ struct PlayerFeature {
             case .voiceLoaded(_, _, _, _, .failure):
                 state.isVoiceLoading = false
 
-                return refuse("Не получилось переключить озвучку", &state)
+                return refuse(L("Не получилось переключить озвучку"), &state)
 
             case let .voiceRefused(message):
                 state.isVoiceLoading = false
@@ -1103,7 +1103,7 @@ struct PlayerFeature {
 
         var notice = Effect<Action>.none
         if let position, position >= 30 {
-            state.hud = .notice(icon: "arrow.counterclockwise", text: "Продолжаем с \(Self.clock(position))")
+            state.hud = .notice(icon: "arrow.counterclockwise", text: L("Продолжаем с \(Self.clock(position))"))
             notice = hudTimer(seconds: 2.6)
         }
 
@@ -1155,7 +1155,7 @@ struct PlayerFeature {
                 guard let newSeason = seasons.first(where: { $0.seasonId == season.seasonId }),
                       let newEpisode = newSeason.episodes.first(where: { $0.episodeId == episode.episodeId })
                 else {
-                    await send(.voiceRefused("В озвучке «\(acting.name)» нет этой серии"))
+                    await send(.voiceRefused(L("В озвучке «\(acting.name)» нет этой серии")))
 
                     return
                 }

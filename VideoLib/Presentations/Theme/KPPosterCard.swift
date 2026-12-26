@@ -112,11 +112,11 @@ struct KPPosterCard<Poster: View>: View {
                     .lineLimit(1)
             }
             if let producer, !producer.isEmpty {
-                Text(verbatim: "Пр-во: \(producer)")
+                Text(verbatim: L("Пр-во: \(producer)"))
                     .font(KP.font(11))
                     .foregroundStyle(.white.opacity(0.65))
                     .lineLimit(1)
-                    .help("Производство: \(producer)")
+                    .help(L("Производство: \(producer)"))
             }
             if let progress {
                 ZStack(alignment: .leading) {

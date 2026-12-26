@@ -28,7 +28,7 @@ struct AppFeature {
         var path = StackState<Path.State>()
 
         var home = HomeFeature.State()
-        var newReleases = ListFeature.State(source: .category(.newest), title: "Новинки")
+        var newReleases = ListFeature.State(source: .category(.newest), title: L("Новинки"))
         var search = SearchFeature.State()
         var categories = CategoriesFeature.State()
         var collections = CollectionsFeature.State()
@@ -192,7 +192,7 @@ struct AppFeature {
             case .siteAddressChanged:
                 // Home asks the new address afresh (with none it showed «Укажите адрес сайта»), and the site's app
                 // version for the headers is read from it. «Новинки» is asked again when it's next opened, or at once if open.
-                state.newReleases = ListFeature.State(source: .category(.newest), title: "Новинки")
+                state.newReleases = ListFeature.State(source: .category(.newest), title: L("Новинки"))
 
                 return .merge(
                     .send(.home(.reload)),

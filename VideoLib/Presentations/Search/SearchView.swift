@@ -33,7 +33,7 @@ struct SearchView: View {
                 } else if store.query.trimmingCharacters(in: .whitespaces).isEmpty {
                     idle
                 } else if let movies = store.movies.data, movies.isEmpty {
-                    KPEmptyView(message: "Ничего не нашлось", symbol: "magnifyingglass")
+                    KPEmptyView(message: L("Ничего не нашлось"), symbol: "magnifyingglass")
                         .frame(height: 300)
                 } else if store.movies.isLoading {
                     KPLoadingView().frame(height: 200)
@@ -61,7 +61,7 @@ struct SearchView: View {
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(KP.fg55)
             TextField(text: $store.query) {
-                Text(verbatim: "Фильмы, сериалы, мультфильмы…")
+                Text(verbatim: L("Фильмы, сериалы, мультфильмы…"))
             }
             .textFieldStyle(.plain)
             .font(KP.font(15))
@@ -79,7 +79,7 @@ struct SearchView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Очистить")
+                .help(L("Очистить"))
             }
         }
         .padding(.horizontal, 14)
@@ -98,9 +98,9 @@ struct SearchView: View {
             if !store.recent.isEmpty {
                 VStack(alignment: .leading, spacing: metrics.stackGap) {
                     HStack(alignment: .firstTextBaseline) {
-                        KPSectionTitle(title: "Недавние запросы")
+                        KPSectionTitle(title: L("Недавние запросы"))
                         Spacer()
-                        QuietTextButton(title: "Очистить") {
+                        QuietTextButton(title: L("Очистить")) {
                             store.send(.recentCleared, animation: .smooth(duration: 0.3))
                         }
                     }
@@ -114,7 +114,7 @@ struct SearchView: View {
                                 Button {
                                     store.send(.recentRemoved(query), animation: .smooth(duration: 0.3))
                                 } label: {
-                                    Text(verbatim: "Убрать из недавних")
+                                    Text(verbatim: L("Убрать из недавних"))
                                 }
                             }
                         }
@@ -126,7 +126,7 @@ struct SearchView: View {
 
             if let popular = store.popular.data, !popular.isEmpty {
                 VStack(alignment: .leading, spacing: metrics.stackGap) {
-                    KPSectionTitle(title: "Популярно сейчас")
+                    KPSectionTitle(title: L("Популярно сейчас"))
                         .kpGutter()
                     KPGrid(items: popular) { movie in
                         CardView(movie: movie)
@@ -136,12 +136,12 @@ struct SearchView: View {
                 .transition(.opacity)
             } else if store.popular.isLoading {
                 VStack(alignment: .leading, spacing: metrics.stackGap) {
-                    KPSectionTitle(title: "Популярно сейчас")
+                    KPSectionTitle(title: L("Популярно сейчас"))
                         .kpGutter()
                     placeholders(6)
                 }
             } else if store.recent.isEmpty {
-                KPEmptyView(message: "Начните вводить название — результаты появятся сразу", symbol: "text.magnifyingglass")
+                KPEmptyView(message: L("Начните вводить название — результаты появятся сразу"), symbol: "text.magnifyingglass")
                     .frame(height: 300)
             }
         }

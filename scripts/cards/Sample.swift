@@ -54,3 +54,4 @@ extension View {
 }
 
 enum AppInfo { static let name = "Cinema" }
+extension NSApplication { func terminateClosingSheets() { terminate(nil) } }

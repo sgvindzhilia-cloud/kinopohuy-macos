@@ -33,7 +33,7 @@ extension WatchHistory {
         let minutes = max(1, Int(((duration - position) / 60).rounded()))
         let hours = minutes / 60
         return hours > 0
-            ? "Осталось \(hours) ч" + (minutes % 60 > 0 ? " \(minutes % 60) мин" : "")
-            : "Осталось \(minutes) мин"
+            ? L("Осталось \(hours) ч") + (minutes % 60 > 0 ? L(" \(minutes % 60) мин") : "")
+            : L("Осталось \(minutes) мин")
     }
 }

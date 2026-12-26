@@ -11,11 +11,11 @@ struct BookmarksView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: metrics.sectionGap - 10) {
-                KPScreenHeader(title: "Закладки", subtitle: subtitle) {
+                KPScreenHeader(title: L("Закладки"), subtitle: subtitle) {
                     Button {
                         store.send(.createTapped)
                     } label: {
-                        Label("Новая папка", image: "hi.plus")
+                        Label(L("Новая папка"), image: "hi.plus")
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .keyboardShortcut("n", modifiers: .command)
@@ -39,7 +39,7 @@ struct BookmarksView: View {
                         CardView(movie: movie, draggable: true)
                             .equatable()
                             .contextMenu {
-                                Button("Убрать из закладок", role: .destructive) {
+                                Button(L("Убрать из закладок"), role: .destructive) {
                                     if let movieId = movie.movieId.id {
                                         store.send(.removeMovies([movieId]))
                                     }
@@ -56,7 +56,7 @@ struct BookmarksView: View {
                     KPErrorView(message: error.kpMessage) { store.send(.reloadMovies) }
                         .frame(height: 280)
                 } else if store.bookmarks.data?.isEmpty == false, let movies = store.movies.data, movies.isEmpty {
-                    KPEmptyView(message: store.selectedBookmark == nil ? "Выберите папку" : "В этой папке пока пусто", symbol: "bookmark")
+                    KPEmptyView(message: store.selectedBookmark == nil ? L("Выберите папку") : L("В этой папке пока пусто"), symbol: "bookmark")
                         .frame(height: 280)
                 } else if store.movies.isLoading, store.selectedBookmark != nil {
                     KPLoadingView().frame(height: 200)
@@ -77,8 +77,8 @@ struct BookmarksView: View {
                 }
             } else if let bookmarks = store.bookmarks.data, bookmarks.isEmpty {
                 VStack(spacing: 16) {
-                    KPEmptyView(message: "Закладок пока нет", symbol: "bookmark").frame(height: 120)
-                    Button("Создать папку") { store.send(.createTapped) }
+                    KPEmptyView(message: L("Закладок пока нет"), symbol: "bookmark").frame(height: 120)
+                    Button(L("Создать папку")) { store.send(.createTapped) }
                         .buttonStyle(KPPrimaryButtonStyle(size: 14))
                 }
             } else if store.bookmarks.isLoading {
@@ -117,21 +117,21 @@ struct BookmarksView: View {
 
     private var filters: some View {
         Menu {
-            Picker("Сортировка", selection: $store.filter) {
+            Picker(L("Сортировка"), selection: $store.filter) {
                 ForEach(BookmarkFilters.allCases) { filter in
                     Text(filter.rawValue).tag(filter)
                 }
             }
             .pickerStyle(.inline)
 
-            Picker("Жанр", selection: $store.genre) {
+            Picker(L("Жанр"), selection: $store.genre) {
                 ForEach(Genres.allCases) { genre in
                     Text(genre.rawValue).tag(genre)
                 }
             }
             .pickerStyle(.inline)
         } label: {
-            Label("Фильтры", image: "hi.line.3.horizontal.decrease")
+            Label(L("Фильтры"), image: "hi.line.3.horizontal.decrease")
         }
         .kpGlassMenu()
         .disabled(store.movies.isLoading || store.selectedBookmark == nil)
@@ -171,8 +171,8 @@ private struct FolderPill: View {
         .buttonStyle(.plain)
         .onHover { hover = $0 }
         .contextMenu {
-            Button("Переименовать") { store.send(.renameTapped(bookmark)) }
-            Button("Удалить папку", role: .destructive) { store.send(.deleteBookmark(bookmark)) }
+            Button(L("Переименовать")) { store.send(.renameTapped(bookmark)) }
+            Button(L("Удалить папку"), role: .destructive) { store.send(.deleteBookmark(bookmark)) }
         }
         .dropDestination(for: MovieSimple.self) { movies, _ in
             guard !selected, !movies.compactMap(\.movieId.id).isEmpty else { return false }

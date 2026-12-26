@@ -19,25 +19,25 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: "Основное"
-        case .player: "Плеер"
-        case .recommendations: "Рекомендации"
-        case .downloads: "Загрузки"
-        case .updates: "Обновления"
-        case .data: "Данные"
-        case .about: "О программе"
+        case .general: L("Основное")
+        case .player: L("Плеер")
+        case .recommendations: L("Рекомендации")
+        case .downloads: L("Загрузки")
+        case .updates: L("Обновления")
+        case .data: L("Данные")
+        case .about: L("О программе")
         }
     }
 
     /// The line under the section's title.
     var subtitle: String {
         switch self {
-        case .general: "Адрес сайта, аккаунт и вид приложения"
-        case .player: "Как открывается, выглядит и звучит видео"
-        case .recommendations: "Что советовать и как узнать ваш вкус. Всё хранится только на этом Mac"
-        case .downloads: "Куда и сколько загружать одновременно"
-        case .updates: "Новые версии приходят сами или по кнопке"
-        case .data: "Кэш картинок, места просмотра и история"
+        case .general: L("Адрес сайта, аккаунт и вид приложения")
+        case .player: L("Как открывается, выглядит и звучит видео")
+        case .recommendations: L("Что советовать и как узнать ваш вкус. Всё хранится только на этом Mac")
+        case .downloads: L("Куда и сколько загружать одновременно")
+        case .updates: L("Новые версии приходят сами или по кнопке")
+        case .data: L("Кэш картинок, места просмотра и история")
         case .about: ""
         }
     }

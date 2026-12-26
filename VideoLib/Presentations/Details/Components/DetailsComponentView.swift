@@ -157,7 +157,7 @@ struct DetailsComponentView: View {
 
             let cast = castMembers(details)
             if !cast.isEmpty {
-                KPRow(title: "В ролях", items: cast, itemWidth: metrics.personColumn, spacing: metrics.compact ? 14 : 16) { member in
+                KPRow(title: L("В ролях"), items: cast, itemWidth: metrics.personColumn, spacing: metrics.compact ? 14 : 16) { member in
                     PersonCircle(person: member.person, role: member.role)
                 }
             }
@@ -173,7 +173,7 @@ struct DetailsComponentView: View {
             }
 
             if !details.watchAlsoMovies.isEmpty {
-                KPRow(title: "Смотрите также", items: details.watchAlsoMovies) { movie in
+                KPRow(title: L("Смотрите также"), items: details.watchAlsoMovies) { movie in
                     CardView(movie: movie)
                         .equatable()
                 }
@@ -187,12 +187,12 @@ struct DetailsComponentView: View {
         let section = store.id.pathParts.first ?? ""
         let isSeries = details.map { $0.series != nil }
         let kind: String? = switch section {
-        case "films": "Фильм"
-        case "series": "Сериал"
-        case "cartoons": isSeries == true ? "Мультфильм · сериал" : "Мультфильм"
-        case "animation": isSeries == true ? "Аниме · сериал" : "Аниме"
-        case "show": isSeries == true ? "ТВ-шоу · сериал" : "ТВ-шоу"
-        default: isSeries.map { $0 ? "Сериал" : "Фильм" }
+        case "films": L("Фильм")
+        case "series": L("Сериал")
+        case "cartoons": isSeries == true ? L("Мультфильм · сериал") : L("Мультфильм")
+        case "animation": isSeries == true ? L("Аниме · сериал") : L("Аниме")
+        case "show": isSeries == true ? L("ТВ-шоу · сериал") : L("ТВ-шоу")
+        default: isSeries.map { $0 ? L("Сериал") : L("Фильм") }
         }
         let parts = [kind, details?.ageRestriction].compactMap { $0 }.filter { !$0.isEmpty }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
@@ -204,9 +204,9 @@ struct DetailsComponentView: View {
     private func heroFacts(_ details: MovieDetailed) -> [String] {
         var facts: [String] = []
         if let year = details.displayYear { facts.append(year) }
-        if let countries = details.countries, !countries.isEmpty { facts.append("Производство: " + countries.prefix(2).map(\.name).joined(separator: ", ")) }
+        if let countries = details.countries, !countries.isEmpty { facts.append(L("Производство: ") + countries.prefix(2).map(\.name).joined(separator: ", ")) }
         if let duration = details.duration, duration > 0 {
-            facts.append(duration >= 60 ? "\(duration / 60) ч \(duration % 60) мин" : "\(duration) мин")
+            facts.append(duration >= 60 ? L("\(duration / 60) ч \(duration % 60) мин") : L("\(duration) мин"))
         }
         if let endsAt = endsAt(details) { facts.append(endsAt) }
         if let genres = details.genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
@@ -219,12 +219,12 @@ struct DetailsComponentView: View {
         let remaining = Double(duration * 60) - (store.selection?.resumePosition ?? 0)
         guard remaining > 60 else { return nil }
         let end = Calendar.current.dateComponents([.hour, .minute], from: now.addingTimeInterval(remaining))
-        return String(format: "закончится в %d:%02d", end.hour ?? 0, end.minute ?? 0)
+        return String(format: L("закончится в %d:%02d"), end.hour ?? 0, end.minute ?? 0)
     }
 
     /// «В ролях»: the directors first (signed «режиссёр»), then the cast.
     private func castMembers(_ details: MovieDetailed) -> [CastMember] {
-        let directors = (details.producer ?? []).map { CastMember(person: $0, role: "режиссёр") }
+        let directors = (details.producer ?? []).map { CastMember(person: $0, role: L("режиссёр")) }
         let actors = (details.actors ?? []).map { CastMember(person: $0, role: nil) }
         return directors + actors
     }
@@ -291,12 +291,12 @@ struct DetailsComponentView: View {
     private var playTitle: String {
         let selection = store.selection
         let what: String? = if let season = selection?.selectedSeason, let episode = selection?.selectedEpisode {
-            "\(season.name.first?.isNumber == true ? "\(season.name) сезон" : season.name), \(episode.name.first?.isNumber == true ? "\(episode.name) серия" : episode.name)"
+            "\(season.name.first?.isNumber == true ? L("\(season.name) сезон") : season.name), \(episode.name.first?.isNumber == true ? L("\(episode.name) серия") : episode.name)"
         } else {
             nil
         }
-        guard let resume = selection?.resumePosition else { return what.map { "Смотреть · \($0)" } ?? "Смотреть" }
-        return what.map { "Продолжить · \($0) с \(Self.clock(resume))" } ?? "Продолжить с \(Self.clock(resume))"
+        guard let resume = selection?.resumePosition else { return what.map { L("Смотреть · \($0)") } ?? L("Смотреть") }
+        return what.map { L("Продолжить · \($0) с \(Self.clock(resume))") } ?? L("Продолжить с \(Self.clock(resume))")
     }
 
     /// «12:34», «1:02:34».
@@ -341,18 +341,18 @@ struct DetailsComponentView: View {
                                 ProgressView().controlSize(.mini)
                             }
                         }
-                        Text(verbatim: "С начала")
+                        Text(verbatim: L("С начала"))
                     }
                 }
                 .buttonStyle(KPSecondaryButtonStyle())
-                .help("Смотреть с самого начала")
+                .help(L("Смотреть с самого начала"))
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.6, anchor: .leading).combined(with: .opacity))
             }
         } else {
             // «Скоро на сайте · 12 декабря 2025»: when, if the site says.
-            let soon = details.releaseDate.map { $0.isEmpty ? "Скоро на сайте" : "Скоро на сайте · \($0)" } ?? "Скоро на сайте"
+            let soon = details.releaseDate.map { $0.isEmpty ? L("Скоро на сайте") : L("Скоро на сайте · \($0)") } ?? L("Скоро на сайте")
             Label {
-                Text(verbatim: details.comingSoon ? soon : "Пока недоступно")
+                Text(verbatim: details.comingSoon ? soon : L("Пока недоступно"))
             } icon: {
                 Image(hi: details.comingSoon ? "clock" : "network.slash")
             }
@@ -374,13 +374,13 @@ struct DetailsComponentView: View {
                             ProgressView().controlSize(.mini)
                         }
                     }
-                    Text(verbatim: "Трейлер")
+                    Text(verbatim: L("Трейлер"))
                 }
             }
             .buttonStyle(KPSecondaryButtonStyle())
             .disabled(store.trailer == nil)
             .opacity(store.trailer == nil ? 0.5 : 1)
-            .help(store.trailer == nil ? "Ищем трейлер…" : "Трейлер")
+            .help(store.trailer == nil ? L("Ищем трейлер…") : L("Трейлер"))
             .transition(.scale(scale: 0.6, anchor: .leading).combined(with: .opacity))
         }
 
@@ -391,14 +391,14 @@ struct DetailsComponentView: View {
                 store.send(.bookmarksTapped)
             } label: {
                 Label {
-                    Text(verbatim: bookmarked ? "В закладках" : "В закладки")
+                    Text(verbatim: bookmarked ? L("В закладках") : L("В закладки"))
                 } icon: {
                     Image(hi: bookmarked ? "bookmark.fill" : "bookmark")
                 }
                 .contentTransition(.opacity)
             }
             .buttonStyle(KPSecondaryButtonStyle())
-            .help(bookmarked ? "Уже в закладках: изменить папки" : "Добавить в закладки")
+            .help(bookmarked ? L("Уже в закладках: изменить папки") : L("Добавить в закладки"))
         }
 
         if store.feedback.titleId != nil {
@@ -412,7 +412,7 @@ struct DetailsComponentView: View {
                 Image(hi: "arrow.down.circle")
             }
             .buttonStyle(KPIconButtonStyle())
-            .help("Скачать")
+            .help(L("Скачать"))
         }
 
         if details.available, hasExternalPlayer {
@@ -422,7 +422,7 @@ struct DetailsComponentView: View {
                 Image(hi: "arrow.up.forward.app")
             }
             .buttonStyle(KPIconButtonStyle())
-            .help("Открыть во внешнем плеере")
+            .help(L("Открыть во внешнем плеере"))
         }
 
         Button {
@@ -437,7 +437,7 @@ struct DetailsComponentView: View {
             }
         }
         .buttonStyle(KPSecondaryButtonStyle())
-        .help("Отзывы")
+        .help(L("Отзывы"))
         #if DEBUG
             .task {
                 // Test hook: KP_COMMENTS opens the reviews as soon as the page is in.
@@ -451,43 +451,43 @@ struct DetailsComponentView: View {
             Image(hi: "square.and.arrow.up")
         }
         .buttonStyle(KPIconButtonStyle())
-        .help("Поделиться")
+        .help(L("Поделиться"))
     }
 
     // MARK: - Facts
 
     private func facts(_ details: MovieDetailed) -> some View {
         VStack(alignment: .leading, spacing: metrics.stackGap + 4) {
-            KPSectionTitle(title: details.series != nil ? "О сериале" : "О фильме")
+            KPSectionTitle(title: details.series != nil ? L("О сериале") : L("О фильме"))
 
             HStack(alignment: .top, spacing: metrics.compact ? 32 : 40) {
                 VStack(alignment: .leading, spacing: metrics.compact ? 10 : 12) {
                     if let slogan = details.slogan, !slogan.isEmpty, slogan != "-" {
-                        FactRow(label: "Слоган") {
+                        FactRow(label: L("Слоган")) {
                             Text(verbatim: slogan).italic()
                         }
                     }
                     if let releaseDate = details.releaseDate, !releaseDate.isEmpty {
-                        FactRow(label: "Дата выхода") { Text(verbatim: releaseDate) }
+                        FactRow(label: L("Дата выхода")) { Text(verbatim: releaseDate) }
                     }
                     if let countries = details.countries, !countries.isEmpty {
-                        FactRow(label: "Производство") { ChipLinks(items: countries) }
+                        FactRow(label: L("Производство")) { ChipLinks(items: countries) }
                     }
                     if let genres = details.genres, !genres.isEmpty {
-                        FactRow(label: "Жанр") { ChipLinks(items: genres) }
+                        FactRow(label: L("Жанр")) { ChipLinks(items: genres) }
                     }
                     if let producer = details.producer, !producer.isEmpty {
-                        FactRow(label: "Режиссёр") { ChipLinks(items: producer) }
+                        FactRow(label: L("Режиссёр")) { ChipLinks(items: producer) }
                     }
                 }
                 .frame(maxWidth: 640, alignment: .leading)
 
                 VStack(alignment: .leading, spacing: metrics.compact ? 10 : 12) {
                     if details.imdbRating != nil || details.kpRating != nil || details.waRating != nil {
-                        FactRow(label: "Оценки") {
+                        FactRow(label: L("Оценки")) {
                             HStack(spacing: 8) {
                                 if let r = details.imdbRating { RatingLink(source: "IMDb", rating: r) }
-                                if let r = details.kpRating { RatingLink(source: "КиноПоиск", rating: r) }
+                                if let r = details.kpRating { RatingLink(source: L("КиноПоиск"), rating: r) }
                                 if let r = details.waRating { RatingLink(source: "World Art", rating: r) }
                                 CriticChips(
                                     imdbId: RecParsing.imdbId(fromLink: details.imdbRating?.link),
@@ -497,16 +497,16 @@ struct DetailsComponentView: View {
                         }
                     }
                     if let lists = details.lists, !lists.isEmpty {
-                        FactRow(label: "В списках") { ChipLinks(items: lists) }
+                        FactRow(label: L("В списках")) { ChipLinks(items: lists) }
                     }
                     if let collections = details.collections, !collections.isEmpty {
-                        FactRow(label: "Подборки") { ChipLinks(items: collections) }
+                        FactRow(label: L("Подборки")) { ChipLinks(items: collections) }
                     }
                     // «Вам подойдёт?»: only once the recommender knows enough to say (nothing is drawn otherwise).
                     if let titleId = store.feedback.titleId {
                         Color.clear
                             .frame(height: 0)
-                            .kpFitVerdictRow(titleId: titleId, label: "Вам подойдёт?", spacing: 0)
+                            .kpFitVerdictRow(titleId: titleId, label: L("Вам подойдёт?"), spacing: 0)
                     }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
@@ -520,10 +520,10 @@ struct DetailsComponentView: View {
     private func franchiseSection(_ franchise: [MovieFranchisePart]) -> some View {
         VStack(alignment: .leading, spacing: metrics.stackGap) {
             HStack(alignment: .firstTextBaseline) {
-                KPSectionTitle(title: "Франшиза", count: franchise.count)
+                KPSectionTitle(title: L("Франшиза"), count: franchise.count)
                 Spacer()
                 if franchise.count > 6 {
-                    KPLinkButton(title: franchiseExpanded ? "Свернуть" : "Показать все") {
+                    KPLinkButton(title: franchiseExpanded ? L("Свернуть") : L("Показать все")) {
                         withAnimation(.snappy) { franchiseExpanded.toggle() }
                     }
                 }
@@ -544,13 +544,13 @@ struct DetailsComponentView: View {
     private func scheduleSection(_ group: SeriesScheduleGroup, more: Bool) -> some View {
         VStack(alignment: .leading, spacing: metrics.stackGap) {
             HStack(alignment: .firstTextBaseline) {
-                KPSectionTitle(title: "Выход серий")
+                KPSectionTitle(title: L("Выход серий"))
                 Text(verbatim: group.name)
                     .font(KP.font(metrics.sectionCount, .medium))
                     .foregroundStyle(KP.fg55)
                 Spacer()
                 if more {
-                    KPLinkButton(title: "Всё расписание") { isSchedulePresented = true }
+                    KPLinkButton(title: L("Всё расписание")) { isSchedulePresented = true }
                 }
             }
 
@@ -701,7 +701,7 @@ private struct ChipLink<T: Named>: View {
 
     private var title: String {
         if let list = item as? MovieList, let position = list.moviePosition {
-            return "\(list.name) · \(position) место"
+            return L("\(list.name) · \(position) место")
         }
         return item.name
     }
@@ -741,7 +741,7 @@ private struct RatingLink: View {
             .kpPillGround()
         }
         .buttonStyle(.plain)
-        .help("Голосов: \(rating.votesCount)")
+        .help(L("Голосов: \(rating.votesCount)"))
     }
 }
 
@@ -759,11 +759,11 @@ private struct CriticChips: View {
         HStack(spacing: 8) {
             if let rt = scores?.rottenTomatoes {
                 chip("RT", "\(rt) %", color: KP.fg)
-                    .help("Rotten Tomatoes: доля положительных рецензий критиков (Викиданные)")
+                    .help(L("Rotten Tomatoes: доля положительных рецензий критиков (Викиданные)"))
             }
             if let mc = scores?.metacritic {
                 chip("Metacritic", "\(mc)", color: KP.fg)
-                    .help("Metacritic: средняя оценка критиков (Викиданные)")
+                    .help(L("Metacritic: средняя оценка критиков (Викиданные)"))
             }
         }
         .task(id: "\(imdbId ?? "")|\(kpId ?? 0)") {

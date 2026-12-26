@@ -87,7 +87,7 @@ struct OnboardingView: View {
                 .interpolation(.high)
                 .frame(width: 76, height: 76)
 
-            Text(verbatim: "Добро пожаловать в")
+            Text(verbatim: L("Добро пожаловать в"))
                 .font(KP.font(15, .medium))
                 .foregroundStyle(KP.fg55)
                 .padding(.top, 14)
@@ -95,14 +95,14 @@ struct OnboardingView: View {
             KPLogo(height: 36)
                 .padding(.top, 4)
 
-            Text(verbatim: "Каталог, плеер, закладки и загрузки в одном тёмном окне на Mac.")
+            Text(verbatim: L("Каталог, плеер, закладки и загрузки в одном тёмном окне на Mac."))
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg70)
                 .multilineTextAlignment(.center)
                 .padding(.top, 10)
 
             VStack(alignment: .leading, spacing: 12) {
-                Text(verbatim: "Прежде чем начать")
+                Text(verbatim: L("Прежде чем начать"))
                     .font(KP.font(13, .semibold))
                     .foregroundStyle(KP.fg)
 
@@ -117,7 +117,7 @@ struct OnboardingView: View {
             Button {
                 go(.address)
             } label: {
-                Text(verbatim: "Принимаю")
+                Text(verbatim: L("Принимаю"))
             }
             .buttonStyle(KPSheetButtonStyle(primary: true))
             .keyboardShortcut(.defaultAction)
@@ -125,7 +125,7 @@ struct OnboardingView: View {
             Button {
                 NSApp.terminateClosingSheets()
             } label: {
-                Text(verbatim: "Не сейчас — выйти")
+                Text(verbatim: L("Не сейчас — выйти"))
                     .font(KP.font(12.5, .medium))
                     .foregroundStyle(KP.fg55)
             }
@@ -144,13 +144,13 @@ struct OnboardingView: View {
                 .frame(width: 54, height: 54)
                 .background(Circle().fill(KP.sun.opacity(0.14)))
 
-            Text(verbatim: "Адрес сайта")
+            Text(verbatim: L("Адрес сайта"))
                 .font(KP.font(26, .heavy))
                 .tracking(-0.5)
                 .foregroundStyle(KP.fg)
                 .padding(.top, 16)
 
-            Text(verbatim: "В приложении нет адреса сайта: его указываете вы. Скопируйте адрес из адресной строки браузера.")
+            Text(verbatim: L("В приложении нет адреса сайта: его указываете вы. Скопируйте адрес из адресной строки браузера."))
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
@@ -173,7 +173,7 @@ struct OnboardingView: View {
 
             Spacer(minLength: 20)
 
-            Text(verbatim: "Адрес можно сменить в любой момент: Настройки → Основное.")
+            Text(verbatim: L("Адрес можно сменить в любой момент: Настройки → Основное."))
                 .font(KP.font(12, .medium))
                 .foregroundStyle(KP.fg55)
 
@@ -182,7 +182,7 @@ struct OnboardingView: View {
                 Button {
                     go(.done)
                 } label: {
-                    Text(verbatim: "Дальше")
+                    Text(verbatim: L("Дальше"))
                 }
                 .buttonStyle(KPSheetButtonStyle(primary: true))
                 .padding(.top, 14)
@@ -192,7 +192,7 @@ struct OnboardingView: View {
             Button {
                 go(.welcome)
             } label: {
-                Text(verbatim: "Назад")
+                Text(verbatim: L("Назад"))
             }
             .buttonStyle(KPSheetButtonStyle())
             .padding(.top, SiteAddress.isConfigured(mirror) ? 10 : 14)
@@ -202,9 +202,9 @@ struct OnboardingView: View {
 
     private var doneMessage: String {
         switch verified {
-        case true?: "Сайт отвечает, адрес сохранён."
-        case false?: "Адрес сохранён. Если страницы не откроются, проверьте адрес в настройках."
-        case nil: "Адрес сайта указан. Если страницы не откроются, проверьте адрес в настройках."
+        case true?: L("Сайт отвечает, адрес сохранён.")
+        case false?: L("Адрес сохранён. Если страницы не откроются, проверьте адрес в настройках.")
+        case nil: L("Адрес сайта указан. Если страницы не откроются, проверьте адрес в настройках.")
         }
     }
 
@@ -218,7 +218,7 @@ struct OnboardingView: View {
                 .frame(width: 58, height: 58)
                 .background(Circle().fill(KP.good.opacity(0.14)))
 
-            Text(verbatim: "Всё готово")
+            Text(verbatim: L("Всё готово"))
                 .font(KP.font(26, .heavy))
                 .tracking(-0.5)
                 .foregroundStyle(KP.fg)
@@ -230,7 +230,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, 8)
 
-            Text(verbatim: "Войдите в аккаунт сайта, чтобы видеть закладки, «Продолжить просмотр» и новые серии. Или сделайте это позже: кнопка «Войти» в боковом меню.")
+            Text(verbatim: L("Войдите в аккаунт сайта, чтобы видеть закладки, «Продолжить просмотр» и новые серии. Или сделайте это позже: кнопка «Войти» в боковом меню."))
                 .font(KP.font(13.5))
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
@@ -244,7 +244,7 @@ struct OnboardingView: View {
             Button {
                 finish(true)
             } label: {
-                Text(verbatim: "Войти")
+                Text(verbatim: L("Войти"))
             }
             .buttonStyle(KPSheetButtonStyle(primary: true))
             .keyboardShortcut(.defaultAction)
@@ -252,7 +252,7 @@ struct OnboardingView: View {
             Button {
                 finish(false)
             } label: {
-                Text(verbatim: "Позже")
+                Text(verbatim: L("Позже"))
             }
             .buttonStyle(KPSheetButtonStyle())
             .padding(.top, 10)

@@ -208,7 +208,7 @@ private struct CommentReplyButton: View {
                 if store.reply == commentId {
                     Image(hi: "chevron.up")
                 } else {
-                    Text(verbatim: "Ответить")
+                    Text(verbatim: L("Ответить"))
                 }
             }
             .font(KP.font(13, .semibold))

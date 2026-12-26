@@ -22,17 +22,17 @@ struct CreateBookmarkSheetView: View {
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
-                        Text(verbatim: "Новая папка")
+                        Text(verbatim: L("Новая папка"))
                             .font(KP.font(24, .heavy))
                             .foregroundStyle(KP.fg)
 
-                        Text(verbatim: "Название папки для закладок")
+                        Text(verbatim: L("Название папки для закладок"))
                             .font(KP.font(14, .medium))
                             .foregroundStyle(KP.fg55)
                             .multilineTextAlignment(.center)
                     }
 
-                    TextField("key.name", text: $store.name, prompt: Text(verbatim: "Название").foregroundStyle(KP.fg55))
+                    TextField("key.name", text: $store.name, prompt: Text(verbatim: L("Название")).foregroundStyle(KP.fg55))
                         .textFieldStyle(.plain)
                         .font(KP.font(16, .medium))
                         .foregroundStyle(KP.fg)

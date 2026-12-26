@@ -53,7 +53,7 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
                     KPSectionTitle(title: title, count: count)
                     Spacer()
                     if let seeAll {
-                        KPLinkButton(title: "Все", action: seeAll)
+                        KPLinkButton(title: L("Все"), action: seeAll)
                     }
                 }
                 .kpGutter()
@@ -449,7 +449,7 @@ struct KPErrorView: View {
                 .foregroundStyle(KP.fg70)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 460)
-            Button("Повторить", action: retry)
+            Button(L("Повторить"), action: retry)
                 .buttonStyle(KPSecondaryButtonStyle())
         }
         .padding(.leading, inset)

@@ -12,17 +12,17 @@ extension Error {
         if let urlError = underlying as? URLError {
             switch urlError.code {
             case .cannotFindHost, .dnsLookupFailed, .cannotConnectToHost, .secureConnectionFailed, .badServerResponse:
-                return "Сайт не открывается по этому адресу. Проверьте адрес в настройках (⌘,)."
+                return L("Сайт не открывается по этому адресу. Проверьте адрес в настройках (⌘,).")
             case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed:
                 // An unreachable address shows up this way too, not only a dead network.
-                return "Не удалось соединиться с сайтом. Проверьте интернет или адрес сайта в настройках (⌘,)."
+                return L("Не удалось соединиться с сайтом. Проверьте интернет или адрес сайта в настройках (⌘,).")
             case .timedOut:
-                return "Сайт долго не отвечает. Попробуйте ещё раз."
+                return L("Сайт долго не отвечает. Попробуйте ещё раз.")
             default:
                 break
             }
         }
         let text = (underlying as NSError).localizedDescription
-        return text.range(of: "[а-яА-ЯёЁ]", options: .regularExpression) != nil ? text : "Что-то пошло не так. Попробуйте ещё раз."
+        return text.range(of: "[а-яА-ЯёЁ]", options: .regularExpression) != nil ? text : L("Что-то пошло не так. Попробуйте ещё раз.")
     }
 }

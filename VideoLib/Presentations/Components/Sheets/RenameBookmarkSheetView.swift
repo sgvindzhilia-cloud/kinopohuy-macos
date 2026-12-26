@@ -22,17 +22,17 @@ struct RenameBookmarkSheetView: View {
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
-                        Text(verbatim: "Переименовать папку")
+                        Text(verbatim: L("Переименовать папку"))
                             .font(KP.font(24, .heavy))
                             .foregroundStyle(KP.fg)
 
-                        Text(verbatim: "Новое название папки")
+                        Text(verbatim: L("Новое название папки"))
                             .font(KP.font(14, .medium))
                             .foregroundStyle(KP.fg55)
                             .multilineTextAlignment(.center)
                     }
 
-                    TextField("key.name", text: $store.name, prompt: Text(verbatim: "Название").foregroundStyle(KP.fg55))
+                    TextField("key.name", text: $store.name, prompt: Text(verbatim: L("Название")).foregroundStyle(KP.fg55))
                         .textFieldStyle(.plain)
                         .font(KP.font(16, .medium))
                         .foregroundStyle(KP.fg)

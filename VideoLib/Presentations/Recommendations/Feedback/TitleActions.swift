@@ -183,7 +183,7 @@ struct RecCardMarkOverlay: View {
                         .contentTransition(.symbolEffect(.replace))
                         .allowsHitTesting(false)
 
-                    Text(verbatim: mark.rated.map { "Учтём: «\($0.title.lowercased())»" } ?? mark.action.confirmation)
+                    Text(verbatim: mark.rated.map { L("Учтём: «\($0.title.lowercased())»") } ?? mark.action.confirmation)
                         .font(KP.font(12.5, .semibold))
                         .foregroundStyle(KP.fg)
                         .multilineTextAlignment(.center)
@@ -193,7 +193,7 @@ struct RecCardMarkOverlay: View {
 
                     if mark.action == .seen {
                         VStack(spacing: 6) {
-                            Text(verbatim: "Как вам?")
+                            Text(verbatim: L("Как вам?"))
                                 .font(KP.font(11.5, .medium))
                                 .foregroundStyle(KP.fg55)
                                 .allowsHitTesting(false)
@@ -214,10 +214,10 @@ struct RecCardMarkOverlay: View {
                     Button {
                         marks.undo(titleId)
                     } label: {
-                        Text(verbatim: "Вернуть")
+                        Text(verbatim: L("Вернуть"))
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 12))
-                    .help("Отменить: тайтл снова будет в рекомендациях")
+                    .help(L("Отменить: тайтл снова будет в рекомендациях"))
                 }
                 .padding(10)
             }
@@ -266,7 +266,7 @@ struct TitleFeedbackMenuItems: View {
                 marks.undo(titleId)
             } label: {
                 Label {
-                    Text(verbatim: "Вернуть («\(mark.action.title)»)")
+                    Text(verbatim: L("Вернуть («\(mark.action.title)»)"))
                 } icon: {
                     Image(hi: "arrow.uturn.backward")
                 }

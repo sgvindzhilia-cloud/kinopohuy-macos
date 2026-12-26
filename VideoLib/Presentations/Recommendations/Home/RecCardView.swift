@@ -26,9 +26,9 @@ extension TitleFeatures {
         if let year { facts.append(String(year)) }
         if isSeries {
             if let seasons, seasons > 0 {
-                facts.append(RecText.count(seasons, "сезон", "сезона", "сезонов"))
+                facts.append(RecText.count(seasons, L("сезон"), L("сезона"), L("сезонов")))
             } else if let releasedEpisodes, releasedEpisodes > 0 {
-                facts.append(RecText.count(releasedEpisodes, "серия", "серии", "серий"))
+                facts.append(RecText.count(releasedEpisodes, L("серия"), L("серии"), L("серий")))
             }
         } else if let durationMin, durationMin > 0 {
             facts.append(RecText.duration(durationMin))
@@ -42,9 +42,9 @@ extension TitleFeatures {
     var recRatings: [(source: String, value: String)] {
         var ratings: [(source: String, value: String)] = []
         if let imdbRating { ratings.append(("IMDb", KP.ratingText(Float(imdbRating)))) }
-        if let kpRating { ratings.append(("КП", KP.ratingText(Float(kpRating)))) }
+        if let kpRating { ratings.append((L("КП"), KP.ratingText(Float(kpRating)))) }
         if let rtCritic { ratings.append(("RT", "\(rtCritic) %")) }
-        if ratings.isEmpty, let siteRating { ratings.append(("Сайт", KP.ratingText(Float(siteRating)))) }
+        if ratings.isEmpty, let siteRating { ratings.append((L("Сайт"), KP.ratingText(Float(siteRating)))) }
         return ratings
     }
 }
@@ -61,7 +61,7 @@ enum RecText {
 
     /// «1 ч 38 мин», «45 мин».
     static func duration(_ minutes: Int) -> String {
-        minutes >= 60 ? (minutes % 60 == 0 ? "\(minutes / 60) ч" : "\(minutes / 60) ч \(minutes % 60) мин") : "\(minutes) мин"
+        minutes >= 60 ? (minutes % 60 == 0 ? L("\(minutes / 60) ч") : L("\(minutes / 60) ч \(minutes % 60) мин")) : L("\(minutes) мин")
     }
 }
 

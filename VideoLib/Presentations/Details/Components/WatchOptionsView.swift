@@ -30,7 +30,7 @@ struct WatchOptionsView: View {
         VStack(alignment: .leading, spacing: metrics.compact ? 12 : 14) {
             if actings.count > 1 {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(verbatim: "Озвучка")
+                    Text(verbatim: L("Озвучка"))
                         .font(KP.font(12, .semibold))
                         .foregroundStyle(KP.fg55)
                         .kpGutter()
@@ -65,7 +65,7 @@ struct WatchOptionsView: View {
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
                             ForEach(seasons) { season in
-                                KPPill(title: season.name.first?.isNumber == true ? "\(season.name) сезон" : season.name, selected: season == store.selectedSeason) {
+                                KPPill(title: season.name.first?.isNumber == true ? L("\(season.name) сезон") : season.name, selected: season == store.selectedSeason) {
                                     if season != store.selectedSeason {
                                         withAnimation(.snappy) { store.selectedSeason = season }
                                     }
@@ -149,10 +149,10 @@ extension WatchOptionsView {
         if let percent = popularity.first(where: { $0.name == acting.name })?.percent {
             parts.append(percent < 1 ? "<1%" : "\(Int(percent.rounded()))%")
         }
-        if acting.isAds == "1" { parts.append("с рекламой") }
+        if acting.isAds == "1" { parts.append(L("с рекламой")) }
         if acting.isCamrip == "1" { parts.append("CAMRip") }
-        if acting.isDirector == "1" { parts.append("реж. версия") }
-        if acting.isPremium, isUserPremium == nil { parts.append("премиум") }
+        if acting.isDirector == "1" { parts.append(L("реж. версия")) }
+        if acting.isPremium, isUserPremium == nil { parts.append(L("премиум")) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
@@ -175,10 +175,10 @@ private struct EpisodeTile: View {
 
     /// «5 серия · «Пилот» · 12 октября», for the tooltip.
     private var fullTitle: String {
-        var parts = [isNumber ? "\(episode.name) серия" : episode.name]
+        var parts = [isNumber ? L("\(episode.name) серия") : episode.name]
         if let name = entry?.name { parts.append("«\(name)»") }
         if let date = entry?.date, !date.isEmpty { parts.append(EpisodeSchedule.withoutYear(date)) }
-        if watched { parts.append("просмотрена") }
+        if watched { parts.append(L("просмотрена")) }
         return parts.joined(separator: " · ")
     }
 
@@ -211,7 +211,7 @@ private struct EpisodeTile: View {
                         .font(KP.font(metrics.episodeNumber, .heavy))
                         .foregroundStyle(current ? KP.fg : watched ? KP.fg38 : KP.fg70)
                         .tracking(-1)
-                    Text(verbatim: isNumber ? entry?.name ?? "серия" : episode.name)
+                    Text(verbatim: isNumber ? entry?.name ?? L("серия") : episode.name)
                         .font(KP.font(metrics.compact ? 12 : 12.5, .semibold))
                         .foregroundStyle(watched && !current ? KP.fg38 : KP.fg55)
                         .lineLimit(isNumber ? 1 : 2)
@@ -281,7 +281,7 @@ private struct AnnouncedEpisodeTile: View {
                 .font(KP.font(metrics.episodeNumber, .heavy))
                 .tracking(-1)
                 .foregroundStyle(KP.fg.opacity(0.22))
-            Text(verbatim: entry.date.isEmpty ? "скоро" : EpisodeSchedule.withoutYear(entry.date))
+            Text(verbatim: entry.date.isEmpty ? L("скоро") : EpisodeSchedule.withoutYear(entry.date))
                 .font(KP.font(metrics.compact ? 12 : 12.5, .semibold))
                 .foregroundStyle(KP.fg55)
                 .lineLimit(1)
@@ -297,10 +297,10 @@ private struct AnnouncedEpisodeTile: View {
 
     /// «8 серия · «Название» · выйдет 26 ноября 2025»; once its day has come, that this voice-over doesn't have it yet.
     private var tooltip: String {
-        var parts = ["\(entry.episode) серия"]
+        var parts = [L("\(entry.episode) серия")]
         if let name = entry.name { parts.append("«\(name)»") }
         if !entry.date.isEmpty {
-            parts.append(EpisodeSchedule.hasAired(entry) ? "вышла \(entry.date), в этой озвучке ещё нет" : "выйдет \(entry.date)")
+            parts.append(EpisodeSchedule.hasAired(entry) ? L("вышла \(entry.date), в этой озвучке ещё нет") : L("выйдет \(entry.date)"))
         }
         return parts.joined(separator: " · ")
     }

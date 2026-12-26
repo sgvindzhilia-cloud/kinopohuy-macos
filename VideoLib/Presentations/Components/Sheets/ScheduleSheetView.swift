@@ -9,7 +9,7 @@ struct ScheduleSheetView: View {
     }
 
     var body: some View {
-        KPSheet(title: "Выход серий", subtitle: "Даты выхода по сезонам", symbol: "calendar", width: 620, height: 620) {
+        KPSheet(title: L("Выход серий"), subtitle: L("Даты выхода по сезонам"), symbol: "calendar", width: 620, height: 620) {
             ScrollView(.vertical) {
                 LazyVStack(alignment: .leading, spacing: 18) {
                     ForEach(Array(schedule.enumerated()), id: \.element.id) { index, group in

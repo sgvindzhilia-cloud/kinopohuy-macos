@@ -32,7 +32,7 @@ struct NextTimerView: View {
                     Button {
                         store.send(.creditsTapped, animation: .spring(response: 0.45, dampingFraction: 0.85))
                     } label: {
-                        Text(verbatim: "Смотреть титры")
+                        Text(verbatim: L("Смотреть титры"))
                     }
                     .buttonStyle(KPGlassButtonStyle(size: metrics.compact ? 12.5 : 13))
 
@@ -63,7 +63,7 @@ struct NextTimerView: View {
         } label: {
             HStack(alignment: .center, spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: "Следующая серия")
+                    Text(verbatim: L("Следующая серия"))
                         .font(KP.font(11.5, .bold))
                         .tracking(0.5)
                         .foregroundStyle(KP.sun)
@@ -98,12 +98,12 @@ struct NextTimerView: View {
             .kpGlass(in: shape, interactive: true)
         }
         .buttonStyle(.plain)
-        .help("Смотреть следующую серию сейчас")
+        .help(L("Смотреть следующую серию сейчас"))
     }
 
     private func label(_ season: MovieSeason, _ episode: MovieEpisode) -> String {
-        let s = season.name.first?.isNumber == true ? "\(season.name) сезон" : season.name
-        let e = episode.name.first?.isNumber == true ? "\(episode.name) серия" : episode.name
+        let s = season.name.first?.isNumber == true ? L("\(season.name) сезон") : season.name
+        let e = episode.name.first?.isNumber == true ? L("\(episode.name) серия") : episode.name
         return "\(s), \(e)"
     }
 }

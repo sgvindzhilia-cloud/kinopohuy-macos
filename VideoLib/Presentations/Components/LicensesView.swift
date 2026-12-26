@@ -5,8 +5,8 @@ import SwiftUI
 /// Inter, the license-list code), then every Swift package found at build time. Each row unfolds its full text.
 struct LicensesView: View {
     private let groups: [LicenseGroup] = [
-        LicenseGroup(title: "Приложение и встроенные компоненты", entries: LicenseEntry.bundled),
-        LicenseGroup(title: "Пакеты Swift", entries: Library.libraries.map(LicenseEntry.init)),
+        LicenseGroup(title: L("Приложение и встроенные компоненты"), entries: LicenseEntry.bundled),
+        LicenseGroup(title: L("Пакеты Swift"), entries: Library.libraries.map(LicenseEntry.init)),
     ]
 
     var body: some View {
@@ -183,34 +183,34 @@ struct LicenseEntry: Identifiable, Hashable {
         [
             LicenseEntry(
                 name: AppInfo.name,
-                note: "Лицензия MIT. Основано на открытом проекте voidboost: его уведомление об авторских правах сохранено.",
+                note: L("Лицензия MIT. Основано на открытом проекте voidboost: его уведомление об авторских правах сохранено."),
                 url: AppLinks.repository,
                 licenseBody: text("KinoPohuy-MIT")
             ),
             LicenseEntry(
                 name: "aria2",
                 version: "1.37.0",
-                note: "Загрузчик файлов (aria2c), GNU GPL версии 2 или новее. Собран из официального архива без изменений "
-                    + "скриптом scripts/aria2/build.sh из репозитория приложения; архив приложен к каждому релизу на GitHub "
-                    + "и лежит по ссылке ниже. Внутри — UTF-8-декодер Бьёрна Хёрманна (MIT), его текст — под GPL.",
+                note: L("Загрузчик файлов (aria2c), GNU GPL версии 2 или новее. Собран из официального архива без изменений ")
+                    + L("скриптом scripts/aria2/build.sh из репозитория приложения; архив приложен к каждому релизу на GitHub ")
+                    + L("и лежит по ссылке ниже. Внутри — UTF-8-декодер Бьёрна Хёрманна (MIT), его текст — под GPL."),
                 url: URL(string: "https://github.com/aria2/aria2/releases/tag/release-1.37.0"),
                 licenseBody: "aria2 1.37.0 — Copyright (C) 2006, 2019 Tatsuhiro Tsujikawa\n\n" + text("GPL-2.0") + "\n\n" + text("aria2-utf8-decoder-MIT")
             ),
             LicenseEntry(
                 name: "Hugeicons",
-                note: "Иконки интерфейса, бесплатный набор, лицензия MIT.",
+                note: L("Иконки интерфейса, бесплатный набор, лицензия MIT."),
                 url: URL(string: "https://hugeicons.com"),
                 licenseBody: text("Hugeicons-MIT")
             ),
             LicenseEntry(
                 name: "Inter",
-                note: "Шрифт интерфейса, SIL Open Font License 1.1.",
+                note: L("Шрифт интерфейса, SIL Open Font License 1.1."),
                 url: URL(string: "https://github.com/rsms/inter"),
                 licenseBody: text("Inter-OFL")
             ),
             LicenseEntry(
                 name: "LicenseList",
-                note: "Основа этого окна: список лицензий пакетов Swift, лицензия MIT, © 2022 Cybozu. Код изменён для приложения.",
+                note: L("Основа этого окна: список лицензий пакетов Swift, лицензия MIT, © 2022 Cybozu. Код изменён для приложения."),
                 url: URL(string: "https://github.com/cybozu/LicenseList"),
                 licenseBody: text("LicenseList-MIT")
             ),

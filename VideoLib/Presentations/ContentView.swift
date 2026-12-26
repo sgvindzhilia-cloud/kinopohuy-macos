@@ -122,21 +122,21 @@ struct ContentView: View {
     private var sidebarAccount: some View {
         if isLoggedIn {
             Menu {
-                Button("Выйти из аккаунта") {
+                Button(L("Выйти из аккаунта")) {
                     store.isSignOutPresented = true
                 }
             } label: {
-                Label("Профиль", image: "hi.person.fill")
+                Label(L("Профиль"), image: "hi.person.fill")
             }
             .menuStyle(.button)
             .menuIndicator(.hidden)
             .buttonStyle(KPSidebarRowStyle())
-            .help("Аккаунт")
+            .help(L("Аккаунт"))
         } else {
             Button {
                 store.send(.signInTapped)
             } label: {
-                Label("Войти", image: "hi.person.fill")
+                Label(L("Войти"), image: "hi.person.fill")
             }
             .buttonStyle(KPSidebarRowStyle())
         }
@@ -147,20 +147,20 @@ struct ContentView: View {
         Button {
             store.send(.pickForMeTapped(focusText: false))
         } label: {
-            Label("Выбери за меня", image: "hi.die.face.5")
+            Label(L("Выбери за меня"), image: "hi.die.face.5")
         }
         .buttonStyle(KPSidebarRowStyle())
-        .help("Выбери за меня (⌘J)")
+        .help(L("Выбери за меня (⌘J)"))
 
         Button {
             store.send(.home(.seriesUpdatesTapped))
         } label: {
-            Label("Новые серии", image: "hi.bell")
+            Label(L("Новые серии"), image: "hi.bell")
         }
         .buttonStyle(KPSidebarRowStyle())
 
         SettingsLink {
-            Label("Настройки", image: "hi.gearshape")
+            Label(L("Настройки"), image: "hi.gearshape")
         }
         .buttonStyle(KPSidebarRowStyle())
     }

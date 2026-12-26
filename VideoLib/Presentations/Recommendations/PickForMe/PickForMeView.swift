@@ -13,7 +13,7 @@ struct PickForMeView: View {
     @FocusState private var sheetFocused: Bool
 
     var body: some View {
-        KPSheet(title: "Что хочется сегодня?", subtitle: subtitle, symbol: "die.face.5", width: 760) {
+        KPSheet(title: L("Что хочется сегодня?"), subtitle: subtitle, symbol: "die.face.5", width: 760) {
             VStack(alignment: .leading, spacing: 14) {
                 field
                 if !store.turns.isEmpty || store.note != nil {
@@ -59,12 +59,12 @@ struct PickForMeView: View {
 
     private var subtitle: String {
         if let main = store.result?.main, main.reason.kind == .canStart || main.reason.kind == .bookmark {
-            return "Из вашего: закладки и начатое"
+            return L("Из вашего: закладки и начатое")
         }
         switch store.pool {
-        case .own: return "Только своё: закладки, начатое, следующие части"
-        case .mix: return "Своё и то, что точно в вашем вкусе"
-        case .discover: return "Открытия: то, до чего вы сами не дошли бы"
+        case .own: return L("Только своё: закладки, начатое, следующие части")
+        case .mix: return L("Своё и то, что точно в вашем вкусе")
+        case .discover: return L("Открытия: то, до чего вы сами не дошли бы")
         }
     }
 
@@ -77,7 +77,7 @@ struct PickForMeView: View {
             TextField(
                 "",
                 text: $store.text,
-                prompt: Text(verbatim: "Например: лёгкое на полтора часа, смотрим вдвоём").foregroundStyle(KP.fg55)
+                prompt: Text(verbatim: L("Например: лёгкое на полтора часа, смотрим вдвоём")).foregroundStyle(KP.fg55)
             )
             .textFieldStyle(.plain)
             .font(KP.font(15, .medium))
@@ -99,7 +99,7 @@ struct PickForMeView: View {
         VStack(alignment: .leading, spacing: 4) {
             ForEach(store.turns) { turn in
                 HStack(spacing: 6) {
-                    Text(verbatim: "Вы: \(turn.you)")
+                    Text(verbatim: L("Вы: \(turn.you)"))
                         .foregroundStyle(KP.fg55)
                     Image(hi: "arrow.right")
                         .font(.system(size: 9, weight: .bold))
@@ -126,7 +126,7 @@ struct PickForMeView: View {
 
     private var chips: some View {
         HStack(spacing: 8) {
-            Text(verbatim: store.chips.isEmpty ? "Без пожеланий" : "Понял так:")
+            Text(verbatim: store.chips.isEmpty ? L("Без пожеланий") : L("Понял так:"))
                 .font(KP.font(12.5, .semibold))
                 .foregroundStyle(KP.fg55)
                 .fixedSize()
@@ -151,7 +151,7 @@ struct PickForMeView: View {
                             .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
-                        .help("Убрать «\(chip.label)»")
+                        .help(L("Убрать «\(chip.label)»"))
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                     }
                 }
@@ -164,32 +164,32 @@ struct PickForMeView: View {
 
     private var addMenu: some View {
         Menu {
-            Section("Что") {
-                Button("Всё равно") { store.send(.setKinds(nil)) }
-                Button("Фильм") { store.send(.setKinds([.film])) }
-                Button("Сериал") { store.send(.setKinds([.series])) }
-                Button("Мультфильм") { store.send(.setKinds([.cartoon])) }
-                Button("Аниме") { store.send(.setKinds([.anime])) }
+            Section(L("Что")) {
+                Button(L("Всё равно")) { store.send(.setKinds(nil)) }
+                Button(L("Фильм")) { store.send(.setKinds([.film])) }
+                Button(L("Сериал")) { store.send(.setKinds([.series])) }
+                Button(L("Мультфильм")) { store.send(.setKinds([.cartoon])) }
+                Button(L("Аниме")) { store.send(.setKinds([.anime])) }
             }
-            Section("Сколько времени") {
-                Button("До 90 минут") { store.send(.setTime(.maxMinutes(90))) }
-                Button("Фильм на вечер") { store.send(.setTime(.filmNight)) }
-                Button("Серия на 20–45 минут") { store.send(.setTime(.episode(20 ... 45))) }
-                Button("Сериал на выходные") { store.send(.setTime(.weekendSeries)) }
+            Section(L("Сколько времени")) {
+                Button(L("До 90 минут")) { store.send(.setTime(.maxMinutes(90))) }
+                Button(L("Фильм на вечер")) { store.send(.setTime(.filmNight)) }
+                Button(L("Серия на 20–45 минут")) { store.send(.setTime(.episode(20 ... 45))) }
+                Button(L("Сериал на выходные")) { store.send(.setTime(.weekendSeries)) }
             }
-            Section("Настроение") {
-                Button("Посмеяться") { store.send(.setMood(.laugh)) }
-                Button("Напряжение") { store.send(.setMood(.tension)) }
-                Button("Подумать") { store.send(.setMood(.think)) }
-                Button("Уютное") { store.send(.setMood(.cozy)) }
-                Button("Погрустить") { store.send(.setMood(.cry)) }
-                Button("Пострашнее") { store.send(.setMood(.scare)) }
+            Section(L("Настроение")) {
+                Button(L("Посмеяться")) { store.send(.setMood(.laugh)) }
+                Button(L("Напряжение")) { store.send(.setMood(.tension)) }
+                Button(L("Подумать")) { store.send(.setMood(.think)) }
+                Button(L("Уютное")) { store.send(.setMood(.cozy)) }
+                Button(L("Погрустить")) { store.send(.setMood(.cry)) }
+                Button(L("Пострашнее")) { store.send(.setMood(.scare)) }
             }
-            Section("С кем") {
-                Button("Один") { store.send(.setCompany(.solo)) }
-                Button("Вдвоём") { store.send(.setCompany(.couple)) }
-                Button("Всей семьёй") { store.send(.setCompany(.family)) }
-                Button("С друзьями") { store.send(.setCompany(.friends)) }
+            Section(L("С кем")) {
+                Button(L("Один")) { store.send(.setCompany(.solo)) }
+                Button(L("Вдвоём")) { store.send(.setCompany(.couple)) }
+                Button(L("Всей семьёй")) { store.send(.setCompany(.family)) }
+                Button(L("С друзьями")) { store.send(.setCompany(.friends)) }
             }
         } label: {
             Image(hi: "plus")
@@ -202,22 +202,22 @@ struct PickForMeView: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("Добавить пожелание")
+        .help(L("Добавить пожелание"))
     }
 
     private var controls: some View {
         HStack(spacing: 14) {
             Picker("", selection: $store.pool) {
-                Text(verbatim: "Своё").tag(PickPool.own)
-                Text(verbatim: "Микс").tag(PickPool.mix)
-                Text(verbatim: "Открытия").tag(PickPool.discover)
+                Text(verbatim: L("Своё")).tag(PickPool.own)
+                Text(verbatim: L("Микс")).tag(PickPool.mix)
+                Text(verbatim: L("Открытия")).tag(PickPool.discover)
             }
             .pickerStyle(.segmented)
             .labelsHidden()
             .frame(width: 260)
 
             Toggle(isOn: $store.highRating) {
-                Text(verbatim: "КП или IMDb от 7")
+                Text(verbatim: L("КП или IMDb от 7"))
                     .font(KP.font(12.5, .medium))
                     .foregroundStyle(KP.fg70)
             }
@@ -283,7 +283,7 @@ struct PickForMeView: View {
                     .clipShape(RoundedRectangle(cornerRadius: KP.posterRadius, style: .continuous))
             }
             .buttonStyle(.plain)
-            .help("Открыть страницу")
+            .help(L("Открыть страницу"))
 
             VStack(alignment: .leading, spacing: 8) {
                 Text(verbatim: title.name)
@@ -319,7 +319,7 @@ struct PickForMeView: View {
                     Button {
                         store.send(.watch(main.titleId))
                     } label: {
-                        Label("Смотреть", image: "hi.play.fill")
+                        Label(L("Смотреть"), image: "hi.play.fill")
                     }
                     .buttonStyle(KPPrimaryButtonStyle(size: 13))
                     .keyboardShortcut(.defaultAction)
@@ -327,22 +327,22 @@ struct PickForMeView: View {
                     Button {
                         store.send(.other)
                     } label: {
-                        Label("Другое", image: "hi.arrow.triangle.2.circlepath")
+                        Label(L("Другое"), image: "hi.arrow.triangle.2.circlepath")
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
-                    .help("Пробел")
+                    .help(L("Пробел"))
 
                     Menu {
-                        Button("Не сегодня") { store.send(.notToday) }
-                        Button("Не моё") { store.send(.notMe) }
-                        Button("Уже смотрел") { store.send(.alreadySeen) }
+                        Button(L("Не сегодня")) { store.send(.notToday) }
+                        Button(L("Не моё")) { store.send(.notMe) }
+                        Button(L("Уже смотрел")) { store.send(.alreadySeen) }
                         Divider()
-                        Button("Подробнее") { store.send(.open(main.titleId)) }
+                        Button(L("Подробнее")) { store.send(.open(main.titleId)) }
                     } label: {
                         Image(hi: "ellipsis")
                     }
                     .kpGlassMenu(circle: true)
-                    .help("Не сегодня, не моё, уже смотрел")
+                    .help(L("Не сегодня, не моё, уже смотрел"))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -352,7 +352,7 @@ struct PickForMeView: View {
 
     private func alternatives(_ items: [Recommendation]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(verbatim: "Или:")
+            Text(verbatim: L("Или:"))
                 .font(KP.font(12, .bold))
                 .foregroundStyle(KP.fg55)
             ForEach(items.prefix(2), id: \.titleId) { item in
@@ -381,7 +381,7 @@ struct PickForMeView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .help("Сделать главным")
+                    .help(L("Сделать главным"))
                 }
             }
         }
@@ -390,7 +390,7 @@ struct PickForMeView: View {
 
     private func grid(_ result: PickResult) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: "Тогда из этих трёх:")
+            Text(verbatim: L("Тогда из этих трёх:"))
                 .font(KP.font(13, .semibold))
                 .foregroundStyle(KP.fg70)
             HStack(alignment: .top, spacing: 16) {
@@ -404,7 +404,7 @@ struct PickForMeView: View {
                             }
                         }
                         .buttonStyle(.plain)
-                        .help("Смотреть")
+                        .help(L("Смотреть"))
                     }
                 }
                 Spacer(minLength: 0)
@@ -429,13 +429,13 @@ struct PickForMeView: View {
 
     private func ratePrompt(_ prompt: PickForMeFeature.RatePrompt) -> some View {
         HStack(spacing: 8) {
-            Text(verbatim: "Как вам «\(RecText.short(prompt.name, 30))»?")
+            Text(verbatim: L("Как вам «\(RecText.short(prompt.name, 30))»?"))
                 .font(KP.font(12.5, .semibold))
                 .foregroundStyle(KP.fg70)
-            Button("Не моё") { store.send(.rateSeen(-2)) }
-            Button("Нравится") { store.send(.rateSeen(1)) }
-            Button("Обожаю") { store.send(.rateSeen(2)) }
-            Button("Позже") { store.send(.rateSeen(nil)) }
+            Button(L("Не моё")) { store.send(.rateSeen(-2)) }
+            Button(L("Нравится")) { store.send(.rateSeen(1)) }
+            Button(L("Обожаю")) { store.send(.rateSeen(2)) }
+            Button(L("Позже")) { store.send(.rateSeen(nil)) }
         }
         .buttonStyle(KPSecondaryButtonStyle(size: 13))
         .transition(.opacity)
@@ -443,10 +443,10 @@ struct PickForMeView: View {
 
     private var refine: some View {
         HStack(spacing: 8) {
-            Text(verbatim: "Уточнить настроение?")
+            Text(verbatim: L("Уточнить настроение?"))
                 .font(KP.font(12.5, .semibold))
                 .foregroundStyle(KP.fg70)
-            ForEach([(Mood.laugh, "Посмеяться"), (.tension, "Напряжение"), (.cozy, "Уютное"), (.think, "Подумать")], id: \.0) { mood, label in
+            ForEach([(Mood.laugh, L("Посмеяться")), (.tension, L("Напряжение")), (.cozy, L("Уютное")), (.think, L("Подумать"))], id: \.0) { mood, label in
                 Button(label) { store.send(.setMood(mood)) }
             }
         }
@@ -455,12 +455,12 @@ struct PickForMeView: View {
 
     private var nothing: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(verbatim: "Ничего подходящего не нашлось")
+            Text(verbatim: L("Ничего подходящего не нашлось"))
                 .font(KP.font(16, .bold))
                 .foregroundStyle(KP.fg)
             Text(verbatim: store.chips.isEmpty
-                ? "Каталог ещё собирается: откройте несколько тайтлов или оцените просмотренное — и попробуйте снова."
-                : "Попробуйте убрать что-нибудь из «Понял так» или переключиться на «Микс».")
+                ? L("Каталог ещё собирается: откройте несколько тайтлов или оцените просмотренное — и попробуйте снова.")
+                : L("Попробуйте убрать что-нибудь из «Понял так» или переключиться на «Микс»."))
                 .font(KP.font(13, .medium))
                 .foregroundStyle(KP.fg55)
                 .fixedSize(horizontal: false, vertical: true)
@@ -472,20 +472,20 @@ struct PickForMeView: View {
 
     private var critiques: some View {
         HStack(spacing: 6) {
-            critique("Полегче", .lighter)
-            critique("Помрачнее", .darker)
-            critique("Покороче", .shorter)
-            critique("Поновее", .newer)
-            critique("Постарше", .older)
+            critique(L("Полегче"), .lighter)
+            critique(L("Помрачнее"), .darker)
+            critique(L("Покороче"), .shorter)
+            critique(L("Поновее"), .newer)
+            critique(L("Постарше"), .older)
             if let genres = store.main?.genres, !genres.isEmpty {
                 Menu {
                     ForEach(genres, id: \.self) { genre in
                         Button(genre) {
-                            store.send(.critique(.notAbout(genre), label: "Не \(genre.lowercased())"))
+                            store.send(.critique(.notAbout(genre), label: L("Не \(genre.lowercased())")))
                         }
                     }
                 } label: {
-                    Text(verbatim: "Не про…")
+                    Text(verbatim: L("Не про…"))
                         .font(KP.font(12.5, .semibold))
                         .foregroundStyle(KP.fg80)
                         .padding(.horizontal, 10)
@@ -497,7 +497,7 @@ struct PickForMeView: View {
                 .menuIndicator(.hidden)
                 .fixedSize()
             }
-            critique("Ещё такое же", .moreLikeThis)
+            critique(L("Ещё такое же"), .moreLikeThis)
             Spacer(minLength: 0)
         }
         .disabled(store.result?.main == nil)

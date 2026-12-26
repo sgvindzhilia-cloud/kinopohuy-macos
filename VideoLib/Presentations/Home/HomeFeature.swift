@@ -575,14 +575,14 @@ struct HomeFeature {
             for (offset, item) in ([tonight.main] + tonight.alternatives).enumerated() {
                 guard let details = state.tonightDetails[item.id] else { continue }
                 slides.append(HeroSlide(
-                    details: details, kicker: offset == 0 ? "Сегодня вечером" : "Подобрано для вас",
+                    details: details, kicker: offset == 0 ? L("Сегодня вечером") : L("Подобрано для вас"),
                     reason: item.rec.reason.long, recId: item.id
                 ))
             }
         }
         if mode != .hidden {
             for movie in state.hero where slides.count <= Self.heroCount && !slides.contains(where: { $0.id == movie.movieId }) {
-                slides.append(HeroSlide(details: movie, kicker: "Сейчас в тренде"))
+                slides.append(HeroSlide(details: movie, kicker: L("Сейчас в тренде")))
             }
         }
 
@@ -780,8 +780,8 @@ struct HomeFeature {
     /// «30 октября 2026 (сегодня)» → «Сегодня»; «28 октября 2026» → «28 октября».
     private static func shortDate(_ text: String) -> String {
         let lowered = text.lowercased()
-        if lowered.contains("сегодня") { return "Сегодня" }
-        if lowered.contains("вчера") { return "Вчера" }
+        if lowered.contains("сегодня") { return L("Сегодня") }
+        if lowered.contains("вчера") { return L("Вчера") }
         return text
             .replacingOccurrences(of: "\\s*\\(.*\\)\\s*", with: "", options: .regularExpression)
             .replacingOccurrences(of: "\\s+\\d{4}$", with: "", options: .regularExpression)

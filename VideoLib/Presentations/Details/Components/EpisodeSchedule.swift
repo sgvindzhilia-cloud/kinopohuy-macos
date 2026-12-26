@@ -49,8 +49,8 @@ struct EpisodeSchedule: Equatable {
             return (day, entry)
         }
         guard let next = upcoming.min(by: { ($0.day, $0.entry.season, $0.entry.episode) < ($1.day, $1.entry.season, $1.entry.episode) }) else { return nil }
-        let when = next.day == today ? "сегодня" : Self.withoutYear(next.entry.date)
-        return "Новая серия \(when) · \(next.entry.title)"
+        let when = next.day == today ? L("сегодня") : Self.withoutYear(next.entry.date)
+        return L("Новая серия \(when) · \(next.entry.title)")
     }
 
     /// The season's episodes the schedule announces after its last one out, in order: dim tiles with their dates.

@@ -6,13 +6,13 @@ struct SeriesUpdatesSheetView: View {
     let store: StoreOf<SeriesUpdatesFeature>
 
     var body: some View {
-        KPSheet(title: "Новые серии", subtitle: "Что вышло за последние дни", symbol: "bell.badge", width: 620, height: 640) {
+        KPSheet(title: L("Новые серии"), subtitle: L("Что вышло за последние дни"), symbol: "bell.badge", width: 620, height: 640) {
             Group {
                 if let error = store.seriesUpdates.error {
                     KPErrorView(message: error.kpMessage) { store.send(.reload) }
                 } else if let groups = store.seriesUpdates.data {
                     if groups.isEmpty {
-                        KPEmptyView(message: "Пока ничего нового", symbol: "bell.slash")
+                        KPEmptyView(message: L("Пока ничего нового"), symbol: "bell.slash")
                     } else {
                         ScrollView(.vertical) {
                             LazyVStack(alignment: .leading, spacing: 18) {

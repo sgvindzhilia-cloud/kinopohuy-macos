@@ -81,7 +81,7 @@ struct ImageView: View {
                         Image(hi: "square.and.arrow.up")
                     }
                     .buttonStyle(KPIconButtonStyle(diameter: 38))
-                    .help("Поделиться")
+                    .help(L("Поделиться"))
 
                     Button {
                         dismiss()
@@ -89,7 +89,7 @@ struct ImageView: View {
                         Image(hi: "xmark")
                     }
                     .buttonStyle(KPIconButtonStyle(diameter: 38))
-                    .help("Закрыть (Esc)")
+                    .help(L("Закрыть (Esc)"))
                 }
                 .padding(20)
             }

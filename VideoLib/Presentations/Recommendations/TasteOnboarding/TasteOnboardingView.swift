@@ -98,21 +98,21 @@ struct TasteOnboardingView: View {
 
             HStack {
                 if store.step == .stack, !store.answers.isEmpty {
-                    QuietButton(title: "Назад", symbol: "chevron.left") {
+                    QuietButton(title: L("Назад"), symbol: "chevron.left") {
                         store.send(.backTapped, animation: .spring(response: 0.38, dampingFraction: 0.82))
                     }
                     .keyboardShortcut("z", modifiers: .command)
-                    .help("Вернуть предыдущий тайтл (⌘Z)")
+                    .help(L("Вернуть предыдущий тайтл (⌘Z)"))
                     .transition(.opacity)
                 }
                 Spacer()
                 if store.step == .done {
-                    QuietButton(title: "Закрыть") { store.send(.closeTapped) }
+                    QuietButton(title: L("Закрыть")) { store.send(.closeTapped) }
                 } else {
-                    QuietButton(title: "Пропустить") {
+                    QuietButton(title: L("Пропустить")) {
                         store.send(.skipStepTapped, animation: .spring(response: 0.42, dampingFraction: 0.88))
                     }
-                    .help(store.step == .intro ? "Сразу к рекомендациям" : "Дальше без этого шага")
+                    .help(store.step == .intro ? L("Сразу к рекомендациям") : L("Дальше без этого шага"))
                 }
             }
         }
@@ -126,14 +126,14 @@ struct TasteOnboardingView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 8)
 
-            Text(verbatim: "Что вам близко?")
+            Text(verbatim: L("Что вам близко?"))
                 .font(KP.font(28, .heavy))
                 .tracking(-0.5)
                 .foregroundStyle(KP.fg)
 
             Text(verbatim: store.bubbles.contains { $0.likedByData }
-                ? "Отмечено то, что мы поняли по вашим просмотрам. Нажмите, чтобы добавить или убрать; правый клик — «Не моё»."
-                : "Отметьте, что любите; правый клик — «Не моё». Всё хранится только на этом Mac.")
+                ? L("Отмечено то, что мы поняли по вашим просмотрам. Нажмите, чтобы добавить или убрать; правый клик — «Не моё».")
+                : L("Отметьте, что любите; правый клик — «Не моё». Всё хранится только на этом Mac."))
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
@@ -167,13 +167,13 @@ struct TasteOnboardingView: View {
             Button {
                 store.send(.startTapped, animation: .spring(response: 0.42, dampingFraction: 0.88))
             } label: {
-                Text(verbatim: store.stack.isEmpty ? "Дальше" : "Оценить пару тайтлов")
+                Text(verbatim: store.stack.isEmpty ? L("Дальше") : L("Оценить пару тайтлов"))
             }
             .buttonStyle(KPSheetButtonStyle(primary: true, width: 260))
             .keyboardShortcut(.defaultAction)
 
             if !store.stack.isEmpty {
-                Text(verbatim: "Ваши тайтлы, по одной клавише на каждый — остановиться можно когда угодно")
+                Text(verbatim: L("Ваши тайтлы, по одной клавише на каждый — остановиться можно когда угодно"))
                     .font(KP.font(12, .medium))
                     .foregroundStyle(KP.fg55)
                     .padding(.top, 8)
@@ -182,7 +182,7 @@ struct TasteOnboardingView: View {
             Button {
                 store.send(.skipAllTapped)
             } label: {
-                Text(verbatim: "Сразу к рекомендациям")
+                Text(verbatim: L("Сразу к рекомендациям"))
                     .font(KP.font(13, .semibold))
                     .foregroundStyle(KP.fg55)
                     .contentShape(Rectangle())
@@ -199,7 +199,7 @@ struct TasteOnboardingView: View {
             // How well the taste is known, not how many cards are left: the deck grows as you go.
             VStack(spacing: 7) {
                 HStack(spacing: 6) {
-                    Text(verbatim: "Вкус изучен на")
+                    Text(verbatim: L("Вкус изучен на"))
                         .foregroundStyle(KP.fg55)
                     Text(verbatim: "\(Int((store.confidence * 100).rounded())) %")
                         .foregroundStyle(KP.fg)
@@ -246,7 +246,7 @@ struct TasteOnboardingView: View {
                 choose(.dontRemember)
             } label: {
                 HStack(spacing: 6) {
-                    Text(verbatim: "Не смотрел")
+                    Text(verbatim: L("Не смотрел"))
                     Text(verbatim: "0 · ↓")
                         .font(KP.font(11, .semibold).monospacedDigit())
                         .foregroundStyle(KP.fg55)
@@ -308,7 +308,7 @@ struct TasteOnboardingView: View {
                 .overlay(alignment: .topTrailing) {
                     if let previous = store.currentPrevious {
                         Label {
-                            Text(verbatim: "Было: \(previous.title.lowercased())")
+                            Text(verbatim: L("Было: \(previous.title.lowercased())"))
                         } icon: {
                             Image(hi: previous.activeSymbol)
                         }
@@ -353,11 +353,11 @@ struct TasteOnboardingView: View {
 
     static func kindName(_ kind: TitleKind) -> String {
         switch kind {
-        case .film: "Фильм"
-        case .series: "Сериал"
-        case .cartoon: "Мультфильм"
-        case .anime: "Аниме"
-        case .show: "ТВ-шоу"
+        case .film: L("Фильм")
+        case .series: L("Сериал")
+        case .cartoon: L("Мультфильм")
+        case .anime: L("Аниме")
+        case .show: L("ТВ-шоу")
         }
     }
 
@@ -416,12 +416,12 @@ struct TasteOnboardingView: View {
     /// rating: it only tells the recommendations where to look.
     private var interest: some View {
         VStack(spacing: 0) {
-            Text(verbatim: "Что хочется посмотреть?")
+            Text(verbatim: L("Что хочется посмотреть?"))
                 .font(KP.font(26, .heavy))
                 .tracking(-0.5)
                 .foregroundStyle(KP.fg)
                 .padding(.top, 8)
-            Text(verbatim: "Это не оценка — вы их не смотрели. Отметьте, что интересно, и советы пойдут в ту сторону.")
+            Text(verbatim: L("Это не оценка — вы их не смотрели. Отметьте, что интересно, и советы пойдут в ту сторону."))
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
@@ -442,7 +442,7 @@ struct TasteOnboardingView: View {
             Button {
                 store.send(.skipStepTapped, animation: .spring(response: 0.42, dampingFraction: 0.88))
             } label: {
-                Text(verbatim: store.interested.isEmpty ? "Дальше" : "Дальше · отмечено \(store.interested.count)")
+                Text(verbatim: store.interested.isEmpty ? L("Дальше") : L("Дальше · отмечено \(store.interested.count)"))
             }
             .buttonStyle(KPSheetButtonStyle(primary: true, width: 260))
             .keyboardShortcut(.defaultAction)
@@ -461,13 +461,13 @@ struct TasteOnboardingView: View {
                 .frame(width: 58, height: 58)
                 .background(Circle().fill(KP.sun.opacity(0.13)))
 
-            Text(verbatim: "Чего не показывать?")
+            Text(verbatim: L("Чего не показывать?"))
                 .font(KP.font(26, .heavy))
                 .tracking(-0.5)
                 .foregroundStyle(KP.fg)
                 .padding(.top, 16)
 
-            Text(verbatim: "Это уберём из рекомендаций совсем. Изменить можно в настройках.")
+            Text(verbatim: L("Это уберём из рекомендаций совсем. Изменить можно в настройках."))
                 .font(KP.font(14, .medium))
                 .foregroundStyle(KP.fg55)
                 .multilineTextAlignment(.center)
@@ -485,7 +485,7 @@ struct TasteOnboardingView: View {
             .padding(.top, 24)
 
             VStack(spacing: 10) {
-                Text(verbatim: "Возраст")
+                Text(verbatim: L("Возраст"))
                     .font(KP.font(12.5, .semibold))
                     .foregroundStyle(KP.fg55)
                 HStack(spacing: 6) {
@@ -503,7 +503,7 @@ struct TasteOnboardingView: View {
             Button {
                 store.send(.finishTapped, animation: .spring(response: 0.42, dampingFraction: 0.88))
             } label: {
-                Text(verbatim: "Готово")
+                Text(verbatim: L("Готово"))
             }
             .buttonStyle(KPSheetButtonStyle(primary: true, width: 260))
             .keyboardShortcut(.defaultAction)
@@ -523,7 +523,7 @@ struct TasteOnboardingView: View {
                 .background(Circle().fill(KP.fg))
                 .symbolEffect(.bounce, value: store.step == .done)
 
-            Text(verbatim: "Готово")
+            Text(verbatim: L("Готово"))
                 .font(KP.font(26, .heavy))
                 .tracking(-0.5)
                 .foregroundStyle(KP.fg)
@@ -541,7 +541,7 @@ struct TasteOnboardingView: View {
             Button {
                 store.send(.closeTapped)
             } label: {
-                Text(verbatim: "К рекомендациям")
+                Text(verbatim: L("К рекомендациям"))
             }
             .buttonStyle(KPSheetButtonStyle(primary: true, width: 260))
             .keyboardShortcut(.defaultAction)
@@ -553,11 +553,11 @@ struct TasteOnboardingView: View {
         var lines: [String] = []
         let rated = store.ratedCount
         lines.append(rated > 0
-            ? "Учли \(rated) \(RussianPlural.form(rated, "оценку", "оценки", "оценок"))."
-            : "Рекомендации будут строиться по тому, что вы смотрите.")
+            ? L("Учли \(rated) \(RussianPlural.form(rated, L("оценку"), L("оценки"), L("оценок"))).")
+            : L("Рекомендации будут строиться по тому, что вы смотрите."))
         let excluded = ExclusionChip.allCases.filter(store.exclusions.contains).map { $0.title.lowercased() }
-        if !excluded.isEmpty { lines.append("Не покажем: \(excluded.joined(separator: ", ")).") }
-        lines.append("Уточнить вкус снова можно в настройках.")
+        if !excluded.isEmpty { lines.append(L("Не покажем: \(excluded.joined(separator: ", ")).")) }
+        lines.append(L("Уточнить вкус снова можно в настройках."))
         return lines.joined(separator: " ")
     }
 }
@@ -581,7 +581,7 @@ private struct StepDots: View {
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: current)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: finished)
         .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: "Шаг \(min(current + 1, count)) из \(count)"))
+        .accessibilityLabel(Text(verbatim: L("Шаг \(min(current + 1, count)) из \(count)")))
     }
 }
 
@@ -656,9 +656,9 @@ private struct TasteBubble: View {
         .onHover { hover = $0 }
         .animation(.snappy(duration: 0.15), value: hover)
         .contextMenu {
-            Button(bubble.state == .notForMe ? "Вернуть" : "Не моё", action: notForMe)
+            Button(bubble.state == .notForMe ? L("Вернуть") : L("Не моё"), action: notForMe)
         }
-        .help(bubble.state == .notForMe ? "Не моё — правый клик, чтобы вернуть" : "Нажмите, чтобы \(bubble.state == .liked ? "убрать" : "добавить"); правый клик — «Не моё»")
+        .help(bubble.state == .notForMe ? L("Не моё — правый клик, чтобы вернуть") : L("Нажмите, чтобы \(bubble.state == .liked ? L("убрать") : L("добавить")); правый клик — «Не моё»"))
     }
 }
 
@@ -715,7 +715,7 @@ private struct RecommendationPreview: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Text(verbatim: "Сейчас мы бы посоветовали")
+            Text(verbatim: L("Сейчас мы бы посоветовали"))
                 .font(KP.font(12, .semibold))
                 .foregroundStyle(KP.fg55)
             HStack(spacing: 8) {

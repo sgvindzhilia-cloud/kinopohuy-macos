@@ -52,13 +52,13 @@ struct WatchSheetView: View {
                     .interpolation(.high)
                     .frame(width: 54, height: 54)
 
-                Text(verbatim: details?.nameRussian ?? "Прежде чем начать")
+                Text(verbatim: details?.nameRussian ?? L("Прежде чем начать"))
                     .font(KP.font(26, .heavy))
                     .foregroundStyle(KP.fg)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
 
-                Text(verbatim: details?.series != nil ? "Выберите озвучку, сезон и серию" : "Выберите озвучку и качество")
+                Text(verbatim: details?.series != nil ? L("Выберите озвучку, сезон и серию") : L("Выберите озвучку и качество"))
                     .font(KP.font(15, .medium))
                     .foregroundStyle(KP.fg55)
                     .multilineTextAlignment(.center)
@@ -467,7 +467,7 @@ struct WatchSheetView: View {
             Button {
                 startWatching()
             } label: {
-                Label("Смотреть", image: "hi.play.fill")
+                Label(L("Смотреть"), image: "hi.play.fill")
                     .frame(width: 220)
             }
             .buttonStyle(KPPrimaryButtonStyle(size: 15))
@@ -478,7 +478,7 @@ struct WatchSheetView: View {
             Button {
                 dismiss()
             } label: {
-                Text(verbatim: "Отмена")
+                Text(verbatim: L("Отмена"))
                     .frame(width: 220)
             }
             .buttonStyle(KPSecondaryButtonStyle(size: 15))

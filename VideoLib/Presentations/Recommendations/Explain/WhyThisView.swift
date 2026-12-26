@@ -20,7 +20,7 @@ struct WhyThisView: View {
             HStack(spacing: 8) {
                 Image(hi: "sparkles")
                     .foregroundStyle(KP.sun)
-                Text(verbatim: "Почему «\(name)»")
+                Text(verbatim: L("Почему «\(name)»"))
                     .font(KP.font(15, .bold))
                     .foregroundStyle(KP.fg)
                     .lineLimit(1)
@@ -57,25 +57,25 @@ struct WhyThisView: View {
 
                 HStack(spacing: 8) {
                     if let feature = explanation.mainFeature {
-                        Button("Меньше такого") {
+                        Button(L("Меньше такого")) {
                             let until = Date.now.addingTimeInterval(60 * 24 * 3600).timeIntervalSince1970
                             act { await recommender.override(TasteOverride(feature: feature, mode: .mute, until: until)) }
                         }
-                        .help("Реже советовать «\(feature.value)» ближайшие два месяца")
+                        .help(L("Реже советовать «\(feature.value)» ближайшие два месяца"))
                     }
                     if let anchor = explanation.mainAnchorId {
-                        Button(anchorName.map { "Не учитывать «\(RecText.short($0, 24))»" } ?? "Не учитывать источник") {
+                        Button(anchorName.map { L("Не учитывать «\(RecText.short($0, 24))»") } ?? L("Не учитывать источник")) {
                             act { await recommender.feedback(anchor, .notSeed) }
                         }
-                        .help("Этот тайтл перестанет влиять на советы")
+                        .help(L("Этот тайтл перестанет влиять на советы"))
                     }
-                    Button("Не моё") {
+                    Button(L("Не моё")) {
                         act { await recommender.rate(titleId, -2, .app) }
                     }
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             } else if loaded {
-                Text(verbatim: "Это из общих подборок: о вашем вкусе здесь пока мало данных.")
+                Text(verbatim: L("Это из общих подборок: о вашем вкусе здесь пока мало данных."))
                     .font(KP.font(13, .medium))
                     .foregroundStyle(KP.fg55)
                     .fixedSize(horizontal: false, vertical: true)

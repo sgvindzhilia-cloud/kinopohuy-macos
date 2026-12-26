@@ -11,7 +11,7 @@ struct CollectionsView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: metrics.sectionGap - 6) {
-                KPScreenHeader(title: "Подборки")
+                KPScreenHeader(title: L("Подборки"))
 
                 if let collections = store.collections.data, !collections.isEmpty {
                     KPGrid(items: collections, itemWidth: CollectionCardView.width(for: metrics)) { collection in
@@ -39,7 +39,7 @@ struct CollectionsView: View {
                     store.send(.reload)
                 }
             } else if let collections = store.collections.data, collections.isEmpty {
-                KPEmptyView(message: "Подборок пока нет")
+                KPEmptyView(message: L("Подборок пока нет"))
             } else if store.collections.isLoading {
                 KPLoadingView()
             }

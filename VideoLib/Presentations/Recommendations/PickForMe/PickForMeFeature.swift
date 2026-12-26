@@ -126,8 +126,8 @@ struct PickForMeFeature {
 
             case let .parsed(text, parsed):
                 if parsed.offTopic {
-                    state.note = "Я подбираю, что посмотреть: скажите настроение, время или на что похоже"
-                    remember(&state, you: text, reply: "Не по теме")
+                    state.note = L("Я подбираю, что посмотреть: скажите настроение, время или на что похоже")
+                    remember(&state, you: text, reply: L("Не по теме"))
                     return .none
                 }
 
@@ -136,9 +136,9 @@ struct PickForMeFeature {
                 state.skips = 0
 
                 let understood = IntentChips.chips(for: parsed.intent).map(\.label)
-                var reply = understood.isEmpty ? "Не всё понял, но попробую" : "Понял: " + understood.joined(separator: " · ")
+                var reply = understood.isEmpty ? L("Не всё понял, но попробую") : L("Понял: ") + understood.joined(separator: " · ")
                 if !parsed.similarQueries.isEmpty, parsed.intent.similarTo.isEmpty {
-                    reply += " · «\(parsed.similarQueries[0])» пока не нашёл в каталоге"
+                    reply += L(" · «\(parsed.similarQueries[0])» пока не нашёл в каталоге")
                 }
                 state.note = nil
                 remember(&state, you: text, reply: reply)
@@ -148,7 +148,7 @@ struct PickForMeFeature {
             case let .removeChip(chip):
                 state.intent = IntentChips.removing(chip, from: state.intent)
                 state.chips = IntentChips.chips(for: state.intent)
-                remember(&state, you: "без «\(chip.label)»", reply: "Убрал «\(chip.label)»")
+                remember(&state, you: L("без «\(chip.label)»"), reply: L("Убрал «\(chip.label)»"))
 
                 return pick(&state)
 
@@ -187,7 +187,7 @@ struct PickForMeFeature {
                 if result.question != nil { state.askedQuestion = true }
 
                 if !result.relaxed.isEmpty, result.main != nil {
-                    state.note = "Ровно такого нет — " + result.relaxed.map(\.label).joined(separator: ", ")
+                    state.note = L("Ровно такого нет — ") + result.relaxed.map(\.label).joined(separator: ", ")
                 } else if result.main == nil {
                     state.note = nil
                 }
@@ -238,7 +238,7 @@ struct PickForMeFeature {
 
                 let id = main.titleId
                 state.ratePrompt = nil
-                remember(&state, you: "Не сегодня", reply: "Уберу «\(name(state, id))» на неделю")
+                remember(&state, you: L("Не сегодня"), reply: L("Уберу «\(name(state, id))» на неделю"))
 
                 return .merge(
                     .run { _ in await recommender.feedback(id, .notToday) },
@@ -250,7 +250,7 @@ struct PickForMeFeature {
 
                 let id = main.titleId
                 state.ratePrompt = nil
-                remember(&state, you: "Не моё", reply: "Больше не покажу «\(name(state, id))»")
+                remember(&state, you: L("Не моё"), reply: L("Больше не покажу «\(name(state, id))»"))
 
                 return .merge(
                     .run { _ in await recommender.rate(id, -2, .app) },
@@ -295,7 +295,7 @@ struct PickForMeFeature {
             case let .answer(option):
                 state.intent = state.intent.merging(option.intent)
                 state.chips = IntentChips.chips(for: state.intent)
-                remember(&state, you: option.label, reply: "Хорошо")
+                remember(&state, you: option.label, reply: L("Хорошо"))
 
                 return pick(&state)
 
@@ -347,7 +347,7 @@ struct PickForMeFeature {
     }
 
     private func name(_ state: State, _ titleId: String) -> String {
-        state.titles[titleId]?.name ?? "это"
+        state.titles[titleId]?.name ?? L("это")
     }
 }
 

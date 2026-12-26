@@ -40,7 +40,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Accoun
             VStack(alignment: .leading, spacing: 0) {
                 header()
 
-                heading("Смотреть")
+                heading(L("Смотреть"))
 
                 ForEach(tabs) { tab in
                     Button {
@@ -52,7 +52,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View, Accoun
                     .accessibilityAddTraits(tab == selected ? .isSelected : [])
                 }
 
-                heading("Ещё")
+                heading(L("Ещё"))
                     .padding(.top, 14)
 
                 tools()
@@ -127,7 +127,7 @@ struct KPBackButton: View {
                 }
                 .buttonStyle(KPGlassIconButtonStyle(diameter: 34))
                 .keyboardShortcut("[", modifiers: .command)
-                .help("Назад")
+                .help(L("Назад"))
                 .transition(.scale(scale: 0.6).combined(with: .opacity))
             }
         }

@@ -118,8 +118,8 @@ struct PlayerPauseScreenView: View {
     /// «1 сезон, 4 серия», for a series.
     private var episodeLabel: String? {
         guard store.isSeries, let season = store.season, let episode = store.episode else { return nil }
-        let s = season.name.first?.isNumber == true ? "\(season.name) сезон" : season.name
-        let e = episode.name.first?.isNumber == true ? "\(episode.name) серия" : episode.name
+        let s = season.name.first?.isNumber == true ? L("\(season.name) сезон") : season.name
+        let e = episode.name.first?.isNumber == true ? L("\(episode.name) серия") : episode.name
         return "\(s), \(e)"
     }
 

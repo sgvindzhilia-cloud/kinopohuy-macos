@@ -24,9 +24,9 @@ enum TasteLevel: String, CaseIterable, Sendable, Hashable {
 
     var title: String {
         switch self {
-        case .notForMe: "Не моё"
-        case .like: "Нравится"
-        case .love: "Обожаю"
+        case .notForMe: L("Не моё")
+        case .like: L("Нравится")
+        case .love: L("Обожаю")
         }
     }
 
@@ -137,15 +137,15 @@ enum TitleAction: String, CaseIterable, Sendable, Hashable {
     /// The menu item.
     var title: String {
         switch self {
-        case .notForMe: "Не моё"
-        case .like: "Нравится"
-        case .love: "Обожаю"
-        case .hidden: "Скрыть"
-        case .seen: "Уже смотрел"
-        case .notToday: "Не сегодня"
-        case .notMe: "Это смотрел не я"
-        case .continueHidden: "Убрать из ряда"
-        case .dropped: "Бросил"
+        case .notForMe: L("Не моё")
+        case .like: L("Нравится")
+        case .love: L("Обожаю")
+        case .hidden: L("Скрыть")
+        case .seen: L("Уже смотрел")
+        case .notToday: L("Не сегодня")
+        case .notMe: L("Это смотрел не я")
+        case .continueHidden: L("Убрать из ряда")
+        case .dropped: L("Бросил")
         }
     }
 
@@ -167,29 +167,29 @@ enum TitleAction: String, CaseIterable, Sendable, Hashable {
     /// a poster).
     var confirmation: String {
         switch self {
-        case .notForMe, .hidden: "Больше не покажем"
-        case .like: "Учтём"
-        case .love: "Учтём: любимое"
-        case .seen: "Отметили"
-        case .notToday: "Вернём через неделю"
-        case .notMe: "Не учитываем просмотр"
-        case .continueHidden: "Убрали из ряда"
-        case .dropped: "Отметили: бросили"
+        case .notForMe, .hidden: L("Больше не покажем")
+        case .like: L("Учтём")
+        case .love: L("Учтём: любимое")
+        case .seen: L("Отметили")
+        case .notToday: L("Вернём через неделю")
+        case .notMe: L("Не учитываем просмотр")
+        case .continueHidden: L("Убрали из ряда")
+        case .dropped: L("Отметили: бросили")
         }
     }
 
     /// The menu's explanation of what it changes (shown as help).
     var help: String {
         switch self {
-        case .notForMe: "Больше не советовать, и похожего станет меньше"
-        case .like: "Советовать больше похожего"
-        case .love: "Советовать похожее в первую очередь"
-        case .hidden: "Не показывать в рекомендациях; вкус не меняется"
-        case .seen: "Смотрели в другом месте: не советовать"
-        case .notToday: "Не показывать неделю"
-        case .notMe: "Просмотр не ваш (общий аккаунт, случайный клик): вкус его не учтёт"
-        case .continueHidden: "Убрать из «Продолжить просмотр»; прогресс на сайте останется"
-        case .dropped: "Больше не смотрите: тайтл уйдёт из «Похоже, бросили?»"
+        case .notForMe: L("Больше не советовать, и похожего станет меньше")
+        case .like: L("Советовать больше похожего")
+        case .love: L("Советовать похожее в первую очередь")
+        case .hidden: L("Не показывать в рекомендациях; вкус не меняется")
+        case .seen: L("Смотрели в другом месте: не советовать")
+        case .notToday: L("Не показывать неделю")
+        case .notMe: L("Просмотр не ваш (общий аккаунт, случайный клик): вкус его не учтёт")
+        case .continueHidden: L("Убрать из «Продолжить просмотр»; прогресс на сайте останется")
+        case .dropped: L("Больше не смотрите: тайтл уйдёт из «Похоже, бросили?»")
         }
     }
 
@@ -201,12 +201,12 @@ enum TitleAction: String, CaseIterable, Sendable, Hashable {
     /// The quiet label of a mark that's on (the title page lists them, each with «×» to take it back).
     var activeLabel: String {
         switch self {
-        case .hidden: "Скрыто"
-        case .seen: "Смотрели"
-        case .notToday: "Не сегодня"
-        case .notMe: "Смотрел не я"
-        case .continueHidden: "Убрано из ряда"
-        case .dropped: "Брошено"
+        case .hidden: L("Скрыто")
+        case .seen: L("Смотрели")
+        case .notToday: L("Не сегодня")
+        case .notMe: L("Смотрел не я")
+        case .continueHidden: L("Убрано из ряда")
+        case .dropped: L("Брошено")
         case .notForMe, .like, .love: title
         }
     }
@@ -226,10 +226,10 @@ enum WatchingSegment: String, CaseIterable, Sendable, Hashable, Identifiable {
 
     var title: String {
         switch self {
-        case .continueWatching: "Продолжить"
-        case .canStart: "Можно начать"
-        case .abandoned: "Похоже, бросили?"
-        case .watched: "Досмотрено"
+        case .continueWatching: L("Продолжить")
+        case .canStart: L("Можно начать")
+        case .abandoned: L("Похоже, бросили?")
+        case .watched: L("Досмотрено")
         }
     }
 
@@ -329,7 +329,7 @@ enum TasteOnboardingRules {
 
     /// «4 из 12».
     static func counter(index: Int, total: Int) -> String {
-        "\(min(index + 1, total)) из \(total)"
+        L("\(min(index + 1, total)) из \(total)")
     }
 }
 
@@ -378,7 +378,7 @@ enum OnboardingChoice: String, CaseIterable, Sendable, Hashable {
     }
 
     var title: String {
-        tasteLevel?.title ?? "Не помню"
+        tasteLevel?.title ?? L("Не помню")
     }
 }
 
@@ -397,13 +397,13 @@ enum ExclusionChip: String, CaseIterable, Sendable, Hashable, Identifiable {
 
     var title: String {
         switch self {
-        case .anime: "Аниме"
-        case .cartoons: "Мультфильмы"
-        case .shows: "ТВ-шоу"
-        case .documentary: "Документальное"
-        case .horror: "Ужасы"
-        case .melodrama: "Мелодрамы"
-        case .reality: "Реалити"
+        case .anime: L("Аниме")
+        case .cartoons: L("Мультфильмы")
+        case .shows: L("ТВ-шоу")
+        case .documentary: L("Документальное")
+        case .horror: L("Ужасы")
+        case .melodrama: L("Мелодрамы")
+        case .reality: L("Реалити")
         }
     }
 
@@ -462,10 +462,10 @@ enum AgeLimit: Int, CaseIterable, Sendable, Identifiable {
 
     var title: String {
         switch self {
-        case .any: "Любой"
-        case .six: "До 6+"
-        case .twelve: "До 12+"
-        case .sixteen: "До 16+"
+        case .any: L("Любой")
+        case .six: L("До 6+")
+        case .twelve: L("До 12+")
+        case .sixteen: L("До 16+")
         }
     }
 
@@ -491,9 +491,9 @@ enum TasteSummary {
         }
         if profile.positiveCount >= 5 {
             if profile.seriesShare >= 0.6 {
-                chips.append("Сериалы чаще фильмов")
+                chips.append(L("Сериалы чаще фильмов"))
             } else if profile.seriesShare <= 0.3 {
-                chips.append("Фильмы чаще сериалов")
+                chips.append(L("Фильмы чаще сериалов"))
             }
         }
         return chips
@@ -503,9 +503,9 @@ enum TasteSummary {
     static func counts(_ profile: ProfileSummary) -> String? {
         let total = profile.positiveCount + profile.negativeCount
         guard total > 0 else { return nil }
-        let head = "Учтено \(total) \(RussianPlural.form(total, "тайтл", "тайтла", "тайтлов"))"
+        let head = L("Учтено \(total) \(RussianPlural.form(total, L("тайтл"), L("тайтла"), L("тайтлов")))")
         guard profile.negativeCount > 0 else { return head }
-        return "\(head): \(profile.positiveCount) по душе, \(profile.negativeCount) нет"
+        return L("\(head): \(profile.positiveCount) по душе, \(profile.negativeCount) нет")
     }
 }
 
@@ -514,15 +514,15 @@ enum CatalogueStatusText {
     static func line(known: Int, pages: Int, fetchedToday: Int, dailyLimit: Int, enabled: Bool) -> String {
         var parts: [String] = []
         if known == 0 {
-            parts.append("Каталог пока пуст: он растёт, пока вы листаете")
+            parts.append(L("Каталог пока пуст: он растёт, пока вы листаете"))
         } else {
-            let studied = "Изучено \(RussianPlural.number(pages)) \(RussianPlural.form(pages, "тайтл", "тайтла", "тайтлов"))"
-            parts.append(known > pages ? "\(studied) из \(RussianPlural.number(known))" : studied)
+            let studied = L("Изучено \(RussianPlural.number(pages)) \(RussianPlural.form(pages, L("тайтл"), L("тайтла"), L("тайтлов")))")
+            parts.append(known > pages ? L("\(studied) из \(RussianPlural.number(known))") : studied)
         }
         if enabled {
-            if dailyLimit > 0 { parts.append("сегодня \(RussianPlural.number(fetchedToday)) из \(RussianPlural.number(dailyLimit))") }
+            if dailyLimit > 0 { parts.append(L("сегодня \(RussianPlural.number(fetchedToday)) из \(RussianPlural.number(dailyLimit))")) }
         } else {
-            parts.append("фоновое изучение выключено")
+            parts.append(L("фоновое изучение выключено"))
         }
         return parts.joined(separator: " · ")
     }
@@ -585,8 +585,8 @@ enum PostPlayRules {
     /// «Как вам «Мост»?», a long name cut so the pill stays small.
     static func question(_ name: String, maxLength: Int = 30) -> String {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return "Как вам?" }
+        guard !name.isEmpty else { return L("Как вам?") }
         let short = name.count > maxLength ? String(name.prefix(maxLength - 1)).trimmingCharacters(in: .whitespaces) + "…" : name
-        return "Как вам «\(short)»?"
+        return L("Как вам «\(short)»?")
     }
 }

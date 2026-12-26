@@ -15,7 +15,7 @@ struct WatchingLaterView: View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: metrics.sectionGap - 6) {
                 VStack(alignment: .leading, spacing: metrics.stackGap + 6) {
-                    KPScreenHeader(title: "Досмотреть", subtitle: subtitle)
+                    KPScreenHeader(title: L("Досмотреть"), subtitle: subtitle)
 
                     if let movies = store.movies.data, !movies.isEmpty {
                         filters
@@ -67,7 +67,7 @@ struct WatchingLaterView: View {
                     store.send(.reload)
                 }
             } else if let movies = store.movies.data, movies.isEmpty {
-                KPEmptyView(message: "Здесь появится то, что вы начали смотреть", symbol: "clock.arrow.circlepath")
+                KPEmptyView(message: L("Здесь появится то, что вы начали смотреть"), symbol: "clock.arrow.circlepath")
             } else if store.movies.isLoading {
                 KPLoadingView()
             }
@@ -145,10 +145,10 @@ struct WatchingLaterView: View {
 
     private static func segmentHelp(_ segment: WatchingSegment) -> String {
         switch segment {
-        case .continueWatching: "Смотрели за последний месяц или есть что досмотреть"
-        case .canStart: "В списке, но ещё не начато"
-        case .abandoned: "Больше двух месяцев без прогресса, досмотрено не больше половины фильма или двух серий"
-        case .watched: "Отмечено как просмотренное"
+        case .continueWatching: L("Смотрели за последний месяц или есть что досмотреть")
+        case .canStart: L("В списке, но ещё не начато")
+        case .abandoned: L("Больше двух месяцев без прогресса, досмотрено не больше половины фильма или двух серий")
+        case .watched: L("Отмечено как просмотренное")
         }
     }
 
@@ -158,7 +158,7 @@ struct WatchingLaterView: View {
             Image(hi: "hourglass")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(KP.sun)
-            Text(verbatim: "Больше двух месяцев без прогресса и почти не начато. Нажмите на постер, чтобы вернуться; «Бросил» учтётся во вкусе, «Убрать из ряда» просто спрячет.")
+            Text(verbatim: L("Больше двух месяцев без прогресса и почти не начато. Нажмите на постер, чтобы вернуться; «Бросил» учтётся во вкусе, «Убрать из ряда» просто спрячет."))
                 .font(KP.font(13, .medium))
                 .foregroundStyle(KP.fg55)
                 .fixedSize(horizontal: false, vertical: true)
@@ -169,20 +169,20 @@ struct WatchingLaterView: View {
 
     private var emptyMessage: String {
         switch store.segment {
-        case .continueWatching?: "Ничего начатого за последний месяц"
-        case .canStart?: "Всё из списка уже начато"
-        case .abandoned?: "Брошенного нет — всё под контролем"
-        case .watched?: "Досмотренного пока нет"
-        case nil: "Здесь пусто"
+        case .continueWatching?: L("Ничего начатого за последний месяц")
+        case .canStart?: L("Всё из списка уже начато")
+        case .abandoned?: L("Брошенного нет — всё под контролем")
+        case .watched?: L("Досмотренного пока нет")
+        case nil: L("Здесь пусто")
         }
     }
 
     /// «12 в процессе · 30 досмотрено»; under a pill, how many it shows of all.
     private var subtitle: String? {
         guard let movies = store.movies.data, !movies.isEmpty else { return nil }
-        guard store.filter == .all, store.segment == nil else { return "\(store.filtered.count) из \(movies.count)" }
+        guard store.filter == .all, store.segment == nil else { return L("\(store.filtered.count) из \(movies.count)") }
         let unwatched = movies.filter { !$0.watched }.count
-        return "\(unwatched) в процессе · \(movies.count - unwatched) досмотрено"
+        return L("\(unwatched) в процессе · \(movies.count - unwatched) досмотрено")
     }
 }
 

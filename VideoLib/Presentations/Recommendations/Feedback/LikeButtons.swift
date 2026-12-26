@@ -14,11 +14,11 @@ struct LikeButtons: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            thumb("hand.thumbsup", on: liked, help: liked ? "Убрать лайк" : "Нравится") {
+            thumb("hand.thumbsup", on: liked, help: liked ? L("Убрать лайк") : L("Нравится")) {
                 // «Обожаю», set after watching, is a like here too: pressing takes it back.
                 store.send(.levelTapped(store.level == .love ? .love : .like), animation: .snappy(duration: 0.22))
             }
-            thumb("hand.thumbsdown", on: disliked, help: disliked ? "Убрать дизлайк" : "Не нравится") {
+            thumb("hand.thumbsdown", on: disliked, help: disliked ? L("Убрать дизлайк") : L("Не нравится")) {
                 store.send(.levelTapped(.notForMe), animation: .snappy(duration: 0.22))
             }
         }

@@ -67,7 +67,7 @@ struct PostPlayRatingView: View {
                 Text(verbatim: PostPlayRules.question(name))
                     .font(KP.font(metrics.compact ? 14 : 15, .bold))
                     .foregroundStyle(KP.fg)
-                Text(verbatim: "Подборка учтёт ваш ответ")
+                Text(verbatim: L("Подборка учтёт ваш ответ"))
                     .font(KP.font(11.5, .medium))
                     .foregroundStyle(KP.fg55)
             }
@@ -85,20 +85,20 @@ struct PostPlayRatingView: View {
                 }
                 .buttonStyle(KPGlassButtonStyle(size: metrics.compact ? 12.5 : 13, height: metrics.compact ? 30 : 32))
                 .keyboardShortcut(KeyEquivalent(level.key), modifiers: [])
-                .help("\(level.title) — клавиша \(String(level.key))")
+                .help(L("\(level.title) — клавиша \(String(level.key))"))
             }
 
             Button {
                 hide()
             } label: {
-                Text(verbatim: "Позже")
+                Text(verbatim: L("Позже"))
                     .font(KP.font(12.5, .semibold))
                     .foregroundStyle(KP.fg55)
                     .padding(.horizontal, 4)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("Не сейчас")
+            .help(L("Не сейчас"))
         }
         .padding(.vertical, 10)
         .padding(.leading, 18)
@@ -135,7 +135,7 @@ struct PostPlayRatingView: View {
             Image(hi: level.activeSymbol)
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(KP.sun)
-            Text(verbatim: "Спасибо — учтём")
+            Text(verbatim: L("Спасибо — учтём"))
                 .font(KP.font(metrics.compact ? 13.5 : 14, .semibold))
                 .foregroundStyle(KP.fg)
         }

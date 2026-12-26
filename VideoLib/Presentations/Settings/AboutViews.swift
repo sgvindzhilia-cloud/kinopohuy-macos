@@ -57,7 +57,7 @@ struct AboutLinks: View {
         [
             Item(id: "GitHub", symbol: "chevron.left.forwardslash.chevron.right", url: AppLinks.repository),
             Item(id: "Telegram", symbol: "paperplane.fill", url: AppLinks.telegram),
-            Item(id: "Сообщить о проблеме", symbol: "exclamationmark.bubble.fill", url: AppLinks.issues),
+            Item(id: L("Сообщить о проблеме"), symbol: "exclamationmark.bubble.fill", url: AppLinks.issues),
         ]
         .filter { AppLinks.isSet($0.url) }
     }
@@ -129,22 +129,22 @@ enum Donations {
     /// The card first: it needs no account, while Boosty asks to sign in before a tip.
     static var options: [Option] {
         [
-            Option(id: "Картой или СБП", symbol: "creditcard.fill", url: AppLinks.cloudtips,
-                   help: "Через CloudTips: любой картой или по СБП, без регистрации"),
+            Option(id: L("Картой или СБП"), symbol: "creditcard.fill", url: AppLinks.cloudtips,
+                   help: L("Через CloudTips: любой картой или по СБП, без регистрации")),
             Option(id: "Boosty", symbol: "heart.fill", url: AppLinks.boosty,
-                   help: "Разово или подпиской, нужен аккаунт Boosty"),
-            Option(id: "ЮMoney", symbol: "rublesign.circle.fill", url: AppLinks.yoomoney,
-                   help: "Картой или из кошелька ЮMoney"),
+                   help: L("Разово или подпиской, нужен аккаунт Boosty")),
+            Option(id: L("ЮMoney"), symbol: "rublesign.circle.fill", url: AppLinks.yoomoney,
+                   help: L("Картой или из кошелька ЮMoney")),
         ]
         .filter { AppLinks.isSet($0.url) }
     }
 
     static var wallets: [Wallet] {
         [
-            Wallet(id: "USDT · TON", address: AppLinks.cryptoUSDT, note: "Только USDT в сети TON"),
-            Wallet(id: "Bybit · UID", address: AppLinks.bybitUID, note: "Перевод по UID внутри Bybit, без комиссии",
+            Wallet(id: "USDT · TON", address: AppLinks.cryptoUSDT, note: L("Только USDT в сети TON")),
+            Wallet(id: "Bybit · UID", address: AppLinks.bybitUID, note: L("Перевод по UID внутри Bybit, без комиссии"),
                    hasQR: false),
-            Wallet(id: "BTC", address: AppLinks.cryptoBTC, note: "Только BTC в сети Bitcoin"),
+            Wallet(id: "BTC", address: AppLinks.cryptoBTC, note: L("Только BTC в сети Bitcoin")),
         ]
         .filter { AppLinks.isSet($0.address) }
     }
@@ -168,11 +168,11 @@ struct SupportProjectCard: View {
                     .background(Circle().fill(KP.sun.opacity(0.14)))
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: "Поддержать проект")
+                    Text(verbatim: L("Поддержать проект"))
                         .font(KP.font(16, .bold))
                         .foregroundStyle(KP.fg)
 
-                    Text(verbatim: "КиноПохуй — открытый проект, и все функции доступны всем. Донат — просто спасибо: он пойдёт на сертификат Apple, чтобы приложение открывалось без лишних шагов, и на новые функции.")
+                    Text(verbatim: L("Cinema сделан на основе открытого проекта КиноПохуй, и все функции доступны всем. Донат — просто спасибо его автору: он пойдёт на сертификат Apple и на новые функции."))
                         .font(KP.font(12.5))
                         .foregroundStyle(KP.fg55)
                         .lineSpacing(2)
@@ -271,7 +271,7 @@ private struct WalletRow: View {
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(KPIconButtonStyle(diameter: 28))
-            .help(copied ? "Скопировано" : wallet.hasQR ? "Скопировать адрес" : "Скопировать UID")
+            .help(copied ? L("Скопировано") : wallet.hasQR ? L("Скопировать адрес") : L("Скопировать UID"))
 
             if wallet.hasQR {
                 Button {
@@ -280,7 +280,7 @@ private struct WalletRow: View {
                     Image(hi: "qrcode")
                 }
                 .buttonStyle(KPIconButtonStyle(diameter: 28))
-                .help("Показать QR-код")
+                .help(L("Показать QR-код"))
                 .popover(isPresented: $showQR, arrowEdge: .bottom) {
                     QRCodeView(text: wallet.address, caption: wallet.note)
                 }
@@ -352,20 +352,20 @@ struct AboutSettings: View {
         }
 
         SettingsGroup {
-            SettingsRow(title: "Отказ от ответственности", subtitle: "Что приложение делает и чего не делает") {
+            SettingsRow(title: L("Отказ от ответственности"), subtitle: L("Что приложение делает и чего не делает")) {
                 Button {
                     showDisclaimer = true
                 } label: {
-                    Text(verbatim: "Открыть")
+                    Text(verbatim: L("Открыть"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             }
 
-            SettingsRow(title: "Лицензии", subtitle: "Открытые библиотеки, на которых собрано приложение") {
+            SettingsRow(title: L("Лицензии"), subtitle: L("Открытые библиотеки, на которых собрано приложение")) {
                 Button {
                     openWindow(id: Windows.licenses.id)
                 } label: {
-                    Text(verbatim: "Открыть")
+                    Text(verbatim: L("Открыть"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             }
@@ -402,7 +402,7 @@ struct AboutView: View {
                             openSettings()
                         } label: {
                             Label {
-                                Text(verbatim: "Поддержать проект")
+                                Text(verbatim: L("Поддержать проект"))
                             } icon: {
                                 Image(hi: "heart.fill")
                             }
@@ -423,7 +423,7 @@ struct AboutView: View {
                 Button {
                     openWindow(id: Windows.licenses.id)
                 } label: {
-                    Text(verbatim: "Лицензии")
+                    Text(verbatim: L("Лицензии"))
                         .font(KP.font(11.5, .medium))
                         .foregroundStyle(KP.fg55)
                 }
@@ -482,7 +482,7 @@ struct DisclaimerSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        KPSheet(title: "Отказ от ответственности", symbol: "checkmark.shield.fill", width: 520) {
+        KPSheet(title: L("Отказ от ответственности"), symbol: "checkmark.shield.fill", width: 520) {
             DisclaimerPoints()
                 .padding(16)
                 .kpField()
@@ -500,7 +500,7 @@ struct DisclaimerSheetView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Text(verbatim: "Понятно")
+                    Text(verbatim: L("Понятно"))
                 }
                 .buttonStyle(KPSheetButtonStyle(primary: true, width: 150))
                 .keyboardShortcut(.defaultAction)

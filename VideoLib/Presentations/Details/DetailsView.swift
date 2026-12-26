@@ -71,7 +71,7 @@ private struct TrailerPlayerView: View {
                 Text(verbatim: title)
                     .font(KP.font(16, .bold))
                     .foregroundStyle(KP.fg)
-                Text(verbatim: "Трейлер")
+                Text(verbatim: L("Трейлер"))
                     .font(KP.font(14, .medium))
                     .foregroundStyle(KP.fg55)
                 Spacer()

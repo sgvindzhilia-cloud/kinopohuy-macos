@@ -8,14 +8,14 @@ struct BookmarksSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        KPSheet(title: "В закладки", subtitle: "Отметьте папки, в которых он будет", symbol: "bookmark.fill", width: 480) {
+        KPSheet(title: L("В закладки"), subtitle: L("Отметьте папки, в которых он будет"), symbol: "bookmark.fill", width: 480) {
             Group {
                 if let error = store.bookmarks.error {
                     KPErrorView(message: error.kpMessage) { store.send(.reload, animation: .easeInOut) }
                         .frame(height: 200)
                 } else if let bookmarks = store.bookmarks.data {
                     if bookmarks.isEmpty {
-                        KPEmptyView(message: "Папок пока нет — создайте первую", symbol: "bookmark")
+                        KPEmptyView(message: L("Папок пока нет — создайте первую"), symbol: "bookmark")
                             .frame(height: 160)
                     } else {
                         ScrollView(.vertical) {
@@ -39,11 +39,11 @@ struct BookmarksSheetView: View {
                 Button {
                     store.send(.createTapped)
                 } label: {
-                    Label("Новая папка", image: "hi.plus")
+                    Label(L("Новая папка"), image: "hi.plus")
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 14))
                 Spacer()
-                Button("Готово") {
+                Button(L("Готово")) {
                     dismiss()
                 }
                 .buttonStyle(KPPrimaryButtonStyle(size: 14))

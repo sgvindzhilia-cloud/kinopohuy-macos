@@ -76,7 +76,7 @@ struct RecommendationsSettings: View {
     // MARK: - Ваш вкус
 
     private var tasteGroup: some View {
-        SettingsGroup(title: "Ваш вкус", footer: tasteFooter) {
+        SettingsGroup(title: L("Ваш вкус"), footer: tasteFooter) {
             VStack(alignment: .leading, spacing: 12) {
                 let chips = profile.map { TasteSummary.chips($0, limit: 10) } ?? []
                 if chips.isEmpty {
@@ -84,7 +84,7 @@ struct RecommendationsSettings: View {
                         Image(hi: "sparkles")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(KP.sun)
-                        Text(verbatim: profile == nil ? "Собираем…" : "Пока мало данных: смотрите, отмечайте «Нравится» — и здесь появится ваш вкус")
+                        Text(verbatim: profile == nil ? L("Собираем…") : L("Пока мало данных: смотрите, отмечайте «Нравится» — и здесь появится ваш вкус"))
                             .font(KP.font(13, .medium))
                             .foregroundStyle(KP.fg70)
                             .fixedSize(horizontal: false, vertical: true)
@@ -114,37 +114,37 @@ struct RecommendationsSettings: View {
                         isOnboardingPresented = true
                     } label: {
                         Label {
-                            Text(verbatim: "Уточнить вкус")
+                            Text(verbatim: L("Уточнить вкус"))
                         } icon: {
                             Image(hi: "hand.thumbsup")
                         }
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
-                    .help("Оценить до 12 своих тайтлов и выбрать, чего не показывать — около минуты")
+                    .help(L("Оценить до 12 своих тайтлов и выбрать, чего не показывать — около минуты"))
 
                     Button {
                         importRatings()
                     } label: {
                         Label {
-                            Text(verbatim: "Импорт оценок…")
+                            Text(verbatim: L("Импорт оценок…"))
                         } icon: {
                             Image(hi: "square.and.arrow.down")
                         }
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
-                    .help("Оценки из IMDb (Your Ratings → Export) или Letterboxd (Settings → Import & Export): файл CSV")
+                    .help(L("Оценки из IMDb (Your Ratings → Export) или Letterboxd (Settings → Import & Export): файл CSV"))
 
                     Button {
                         export()
                     } label: {
                         Label {
-                            Text(verbatim: "Экспорт…")
+                            Text(verbatim: L("Экспорт…"))
                         } icon: {
                             Image(hi: "square.and.arrow.up")
                         }
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
-                    .help("Сохранить оценки, отметки и вкус в файл JSON: ваши данные принадлежат вам")
+                    .help(L("Сохранить оценки, отметки и вкус в файл JSON: ваши данные принадлежат вам"))
 
                     Spacer(minLength: 0)
 
@@ -160,38 +160,38 @@ struct RecommendationsSettings: View {
     }
 
     private var tasteFooter: String {
-        "Вкус строится из «Досмотреть», закладок, просмотров на этом Mac и ваших оценок. Никуда не отправляется."
+        L("Вкус строится из «Досмотреть», закладок, просмотров на этом Mac и ваших оценок. Никуда не отправляется.")
     }
 
     // MARK: - Главная
 
     private var homeGroup: some View {
-        SettingsGroup(title: "Главная") {
-            SettingsRow(title: "Наверху главной", subtitle: heroSubtitle) {
+        SettingsGroup(title: L("Главная")) {
+            SettingsRow(title: L("Наверху главной"), subtitle: heroSubtitle) {
                 Picker(selection: $heroMode) {
-                    Text(verbatim: "Сегодня вечером").tag(HeroMode.tonight.rawValue)
-                    Text(verbatim: "Тренды").tag(HeroMode.trends.rawValue)
-                    Text(verbatim: "Скрыть").tag(HeroMode.hidden.rawValue)
+                    Text(verbatim: L("Сегодня вечером")).tag(HeroMode.tonight.rawValue)
+                    Text(verbatim: L("Тренды")).tag(HeroMode.trends.rawValue)
+                    Text(verbatim: L("Скрыть")).tag(HeroMode.hidden.rawValue)
                 } label: {
-                    Text(verbatim: "Наверху главной")
+                    Text(verbatim: L("Наверху главной"))
                 }
                 .labelsHidden()
                 .pickerStyle(.segmented)
                 .fixedSize()
             }
 
-            SettingsRow(title: "Знакомое или новое", subtitle: familiaritySubtitle) {
+            SettingsRow(title: L("Знакомое или новое"), subtitle: familiaritySubtitle) {
                 HStack(spacing: 8) {
-                    Text(verbatim: "Знакомое")
+                    Text(verbatim: L("Знакомое"))
                         .font(KP.font(12, .medium))
                         .foregroundStyle(KP.fg55)
                     Slider(value: $familiarity, in: 0 ... 1) {
-                        Text(verbatim: "Знакомое или новое")
+                        Text(verbatim: L("Знакомое или новое"))
                     }
                     .labelsHidden()
                     .controlSize(.small)
                     .frame(width: 150)
-                    Text(verbatim: "Новое")
+                    Text(verbatim: L("Новое"))
                         .font(KP.font(12, .medium))
                         .foregroundStyle(KP.fg55)
                 }
@@ -201,31 +201,31 @@ struct RecommendationsSettings: View {
 
     private var heroSubtitle: String {
         switch HeroMode(rawValue: heroMode) ?? .tonight {
-        case .tonight: "Один главный вариант и два запасных под ваш вкус и время дня"
-        case .trends: "Что сейчас популярно на сайте, как раньше"
-        case .hidden: "Главная начинается с «Продолжить просмотр»"
+        case .tonight: L("Один главный вариант и два запасных под ваш вкус и время дня")
+        case .trends: L("Что сейчас популярно на сайте, как раньше")
+        case .hidden: L("Главная начинается с «Продолжить просмотр»")
         }
     }
 
     private var familiaritySubtitle: String {
         switch familiarity {
-        case ..<0.2: "Только проверенное: продолжения, похожее на любимое"
-        case ..<0.55: "В основном похожее на ваше, иногда что-то новое"
-        case ..<0.8: "Поровну похожего и новых жанров и стран"
-        default: "Больше открытий: жанры и страны, которые вы редко смотрите"
+        case ..<0.2: L("Только проверенное: продолжения, похожее на любимое")
+        case ..<0.55: L("В основном похожее на ваше, иногда что-то новое")
+        case ..<0.8: L("Поровну похожего и новых жанров и стран")
+        default: L("Больше открытий: жанры и страны, которые вы редко смотрите")
         }
     }
 
     // MARK: - Что показывать
 
     private var showGroup: some View {
-        SettingsGroup(title: "Что показывать") {
+        SettingsGroup(title: L("Что показывать")) {
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: "Не показывать")
+                    Text(verbatim: L("Не показывать"))
                         .font(KP.font(13.5, .medium))
                         .foregroundStyle(KP.fg)
-                    Text(verbatim: "Эти виды и жанры не попадут в рекомендации")
+                    Text(verbatim: L("Эти виды и жанры не попадут в рекомендации"))
                         .font(KP.font(12))
                         .foregroundStyle(KP.fg55)
                 }
@@ -240,13 +240,13 @@ struct RecommendationsSettings: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
 
-            SettingsRow(title: "Возраст", subtitle: "Не советовать то, что старше этой отметки") {
+            SettingsRow(title: L("Возраст"), subtitle: L("Не советовать то, что старше этой отметки")) {
                 Picker(selection: Binding(get: { AgeLimit(stored: maxAge) }, set: { maxAge = $0.rawValue })) {
                     ForEach(AgeLimit.allCases) { limit in
                         Text(verbatim: limit.title).tag(limit)
                     }
                 } label: {
-                    Text(verbatim: "Возраст")
+                    Text(verbatim: L("Возраст"))
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
@@ -254,8 +254,8 @@ struct RecommendationsSettings: View {
             }
 
             SettingsToggle(
-                title: "Спрашивать оценку после просмотра",
-                subtitle: "Когда фильм дошёл до титров или закончился сезон: «Как вам?» на 10 секунд, один раз на тайтл",
+                title: L("Спрашивать оценку после просмотра"),
+                subtitle: L("Когда фильм дошёл до титров или закончился сезон: «Как вам?» на 10 секунд, один раз на тайтл"),
                 isOn: $askAfterWatch
             )
         }
@@ -282,10 +282,10 @@ struct RecommendationsSettings: View {
     // MARK: - Учитывать
 
     private var sourcesGroup: some View {
-        SettingsGroup(title: "Учитывать", footer: "Выключенное не участвует во вкусе, но и не удаляется.") {
-            SettingsToggle(title: "Просмотры на этом Mac", subtitle: "Что и насколько досмотрено в плеере приложения", isOn: $useLocalHistory)
-            SettingsToggle(title: "Список «Досмотреть»", subtitle: "Начатое и просмотренное на сайте и на ТВ", isOn: $useAccountList)
-            SettingsToggle(title: "Закладки", subtitle: "Папки вроде «Любимое» говорят о вкусе, «На потом» — о намерении", isOn: $useBookmarks)
+        SettingsGroup(title: L("Учитывать"), footer: L("Выключенное не участвует во вкусе, но и не удаляется.")) {
+            SettingsToggle(title: L("Просмотры на этом Mac"), subtitle: L("Что и насколько досмотрено в плеере приложения"), isOn: $useLocalHistory)
+            SettingsToggle(title: L("Список «Досмотреть»"), subtitle: L("Начатое и просмотренное на сайте и на ТВ"), isOn: $useAccountList)
+            SettingsToggle(title: L("Закладки"), subtitle: L("Папки вроде «Любимое» говорят о вкусе, «На потом» — о намерении"), isOn: $useBookmarks)
         }
     }
 
@@ -293,22 +293,22 @@ struct RecommendationsSettings: View {
 
     private var catalogueGroup: some View {
         SettingsGroup(
-            title: "Изучение каталога",
-            footer: "Приложение открывает страницы сайта в фоне под вашим аккаунтом — сайт видит эти открытия, как если бы вы листали сами."
+            title: L("Изучение каталога"),
+            footer: L("Приложение открывает страницы сайта в фоне под вашим аккаунтом — сайт видит эти открытия, как если бы вы листали сами.")
         ) {
             SettingsToggle(
-                title: "Изучать каталог в фоне",
-                subtitle: isLoggedIn ? "Жанры, люди и связи тайтлов делают рекомендации точнее; страницы читаются по одной, не чаще раза в 3 секунды" : "Только после входа: гостям сайт страницы тайтлов не показывает",
+                title: L("Изучать каталог в фоне"),
+                subtitle: isLoggedIn ? L("Жанры, люди и связи тайтлов делают рекомендации точнее; страницы читаются по одной, не чаще раза в 3 секунды") : L("Только после входа: гостям сайт страницы тайтлов не показывает"),
                 isOn: $crawlEnabled
             )
 
-            SettingsRow(title: "Страниц в день", subtitle: "Больше — быстрее растёт каталог") {
+            SettingsRow(title: L("Страниц в день"), subtitle: L("Больше — быстрее растёт каталог")) {
                 Picker(selection: $crawlDailyLimit) {
                     ForEach(Self.dailyLimits, id: \.self) { limit in
                         Text(verbatim: "\(limit)").tag(limit)
                     }
                 } label: {
-                    Text(verbatim: "Страниц в день")
+                    Text(verbatim: L("Страниц в день"))
                 }
                 .labelsHidden()
                 .pickerStyle(.segmented)
@@ -317,11 +317,11 @@ struct RecommendationsSettings: View {
             }
             .opacity(crawlEnabled ? 1 : 0.5)
 
-            SettingsRow(title: "Сейчас", subtitle: statusLine) {
+            SettingsRow(title: L("Сейчас"), subtitle: statusLine) {
                 if status?.isEnriching == true, crawlEnabled {
                     HStack(spacing: 6) {
                         ProgressView().controlSize(.mini)
-                        Text(verbatim: "изучаем")
+                        Text(verbatim: L("изучаем"))
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.fg55)
                     }
@@ -332,7 +332,7 @@ struct RecommendationsSettings: View {
     }
 
     private var statusLine: String {
-        guard let status else { return "Считаем…" }
+        guard let status else { return L("Считаем…") }
         return CatalogueStatusText.line(
             known: status.known, pages: status.pages, fetchedToday: status.fetchedToday,
             dailyLimit: status.dailyLimit > 0 ? status.dailyLimit : crawlDailyLimit, enabled: crawlEnabled && isLoggedIn
@@ -342,57 +342,57 @@ struct RecommendationsSettings: View {
     // MARK: - Сброс
 
     private var resetGroup: some View {
-        SettingsGroup(title: "Сброс") {
-            SettingsRow(title: "Сбросить вкус", subtitle: "Забыть, что выведено из просмотров, и показы. Ваши оценки и исключения останутся") {
+        SettingsGroup(title: L("Сброс")) {
+            SettingsRow(title: L("Сбросить вкус"), subtitle: L("Забыть, что выведено из просмотров, и показы. Ваши оценки и исключения останутся")) {
                 Button {
                     confirmResetTaste = true
                 } label: {
-                    Text(verbatim: "Сбросить")
+                    Text(verbatim: L("Сбросить"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             }
 
-            SettingsRow(title: "Очистить данные рекомендаций", subtitle: resetSubtitle) {
+            SettingsRow(title: L("Очистить данные рекомендаций"), subtitle: resetSubtitle) {
                 Button {
                     confirmClearAll = true
                 } label: {
-                    Text(verbatim: "Очистить")
+                    Text(verbatim: L("Очистить"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             }
         }
-        .confirmationDialog(Text(verbatim: "Сбросить вкус?"), isPresented: $confirmResetTaste) {
+        .confirmationDialog(Text(verbatim: L("Сбросить вкус?")), isPresented: $confirmResetTaste) {
             Button(role: .destructive) {
                 Task {
                     await recommender.resetTaste()
                     await refreshProfile()
-                    show(.reset("Вкус сброшен: он соберётся заново из того, что вы смотрите"))
+                    show(.reset(L("Вкус сброшен: он соберётся заново из того, что вы смотрите")))
                 }
             } label: {
-                Text(verbatim: "Сбросить")
+                Text(verbatim: L("Сбросить"))
             }
         } message: {
-            Text(verbatim: "Оценки «Не моё · Нравится · Обожаю» и исключения сохранятся.")
+            Text(verbatim: L("Оценки «Не моё · Нравится · Обожаю» и исключения сохранятся."))
         }
-        .confirmationDialog(Text(verbatim: "Очистить все данные рекомендаций?"), isPresented: $confirmClearAll) {
+        .confirmationDialog(Text(verbatim: L("Очистить все данные рекомендаций?")), isPresented: $confirmClearAll) {
             Button(role: .destructive) {
                 Task {
                     await recommender.clearAll()
                     RecCardMarks.shared.forgetAll()
                     await refreshProfile()
-                    show(.reset("Данные рекомендаций очищены"))
+                    show(.reset(L("Данные рекомендаций очищены")))
                 }
             } label: {
-                Text(verbatim: "Очистить")
+                Text(verbatim: L("Очистить"))
             }
         } message: {
-            Text(verbatim: "Пропадут оценки, отметки «Скрыть» и «Уже смотрел», история показов и вкус. Изученный каталог останется. Отменить это нельзя — можно сначала сделать «Экспорт…».")
+            Text(verbatim: L("Пропадут оценки, отметки «Скрыть» и «Уже смотрел», история показов и вкус. Изученный каталог останется. Отменить это нельзя — можно сначала сделать «Экспорт…»."))
         }
     }
 
     private var resetSubtitle: String {
         if case let .reset(text) = notice { return text }
-        return "Оценки, отметки, показы и вкус. Изученный каталог тайтлов останется"
+        return L("Оценки, отметки, показы и вкус. Изученный каталог тайтлов останется")
     }
 
     // MARK: - Actions
@@ -418,17 +418,17 @@ struct RecommendationsSettings: View {
             let panel = NSOpenPanel()
             panel.allowedContentTypes = [.commaSeparatedText, .plainText]
             panel.allowsMultipleSelection = false
-            panel.message = "Файл оценок из IMDb (ratings.csv) или Letterboxd (ratings.csv / diary.csv)"
-            panel.prompt = "Импортировать"
+            panel.message = L("Файл оценок из IMDb (ratings.csv) или Letterboxd (ratings.csv / diary.csv)")
+            panel.prompt = L("Импортировать")
             guard await panel.begin() == .OK, let url = panel.url,
                   let text = try? String(contentsOf: url, encoding: .utf8)
             else { return }
             guard let result = await recommender.importRatings(text) else {
-                show(.taste("Это не экспорт IMDb или Letterboxd", ok: false))
+                show(.taste(L("Это не экспорт IMDb или Letterboxd"), ok: false))
                 return
             }
             show(.taste(
-                "\(result.source): узнали \(result.matched) из \(result.total), на сайте уже нашлось \(result.onSite) — остальные подтянутся в фоне",
+                L("\(result.source): узнали \(result.matched) из \(result.total), на сайте уже нашлось \(result.onSite) — остальные подтянутся в фоне"),
                 ok: result.matched > 0
             ))
         }
@@ -438,21 +438,21 @@ struct RecommendationsSettings: View {
     private func export() {
         Task {
             guard let data = await recommender.exportJSON() else {
-                show(.taste("Пока нечего сохранять", ok: false))
+                show(.taste(L("Пока нечего сохранять"), ok: false))
                 return
             }
             let panel = NSSavePanel()
             panel.allowedContentTypes = [.json]
             panel.canCreateDirectories = true
-            panel.nameFieldStringValue = "\(AppInfo.name) — вкус \(Date.now.formatted(.iso8601.year().month().day())).json"
-            panel.message = "Оценки, отметки и вкус: всё, что знают рекомендации"
-            panel.prompt = "Сохранить"
+            panel.nameFieldStringValue = L("\(AppInfo.name) — вкус \(Date.now.formatted(.iso8601.year().month().day())).json")
+            panel.message = L("Оценки, отметки и вкус: всё, что знают рекомендации")
+            panel.prompt = L("Сохранить")
             guard await panel.begin() == .OK, let url = panel.url else { return }
             do {
                 try data.write(to: url, options: .atomic)
-                show(.taste("Сохранено: \(url.lastPathComponent)", ok: true))
+                show(.taste(L("Сохранено: \(url.lastPathComponent)"), ok: true))
             } catch {
-                show(.taste("Не получилось сохранить: \(error.localizedDescription)", ok: false))
+                show(.taste(L("Не получилось сохранить: \(error.localizedDescription)"), ok: false))
             }
         }
     }

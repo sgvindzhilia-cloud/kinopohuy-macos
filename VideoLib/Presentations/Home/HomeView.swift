@@ -30,7 +30,7 @@ struct HomeView: View {
                     .onScrollVisibilityChange(threshold: 0.2) { heroOnScreen = $0 }
 
                 if !store.continueWatching.isEmpty {
-                    KPRow(title: "Продолжить просмотр", count: KPDemo.isOn ? nil : store.continueWatching.count, items: store.continueWatching, seeAll: {
+                    KPRow(title: L("Продолжить просмотр"), count: KPDemo.isOn ? nil : store.continueWatching.count, items: store.continueWatching, seeAll: {
                         store.send(.delegate(.showWatchingLater), animation: .spring(response: 0.38, dampingFraction: 0.82))
                     }) { movie in
                         WatchingLaterCardView(movie: movie)
@@ -45,7 +45,7 @@ struct HomeView: View {
                 }
 
                 if !store.newEpisodes.isEmpty {
-                    KPRow(title: "Новые серии", items: store.newEpisodes, seeAll: {
+                    KPRow(title: L("Новые серии"), items: store.newEpisodes, seeAll: {
                         store.send(.seriesUpdatesTapped)
                     }) { episode in
                         NewEpisodeCardView(episode: episode)
@@ -75,7 +75,7 @@ struct HomeView: View {
 
                 // The site's «смотрите также» for what's being watched, until the personal rows are there.
                 if store.recRows.isEmpty, let similar = store.similar {
-                    KPRow(title: "Похоже на «\(Self.short(similar.name))»", items: similar.movies) { movie in
+                    KPRow(title: L("Похоже на «\(Self.short(similar.name))»"), items: similar.movies) { movie in
                         CardView(movie: movie)
                             .equatable()
                     }
@@ -104,10 +104,10 @@ struct HomeView: View {
 
                 if store.paginationState.error != nil {
                     HStack {
-                        Text(verbatim: "Не удалось загрузить следующий ряд")
+                        Text(verbatim: L("Не удалось загрузить следующий ряд"))
                             .font(KP.font(metrics.body, .medium))
                             .foregroundStyle(KP.fg55)
-                        Button("Повторить") { store.send(.loadMore(reset: true)) }
+                        Button(L("Повторить")) { store.send(.loadMore(reset: true)) }
                             .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     }
                     .kpGutter()
@@ -136,7 +136,7 @@ struct HomeView: View {
                     store.send(.reload)
                 }
             } else if let categories = store.categories.data, categories.isEmpty {
-                KPEmptyView(message: "На главной пока ничего нет")
+                KPEmptyView(message: L("На главной пока ничего нет"))
             }
         }
         .background {
@@ -204,7 +204,7 @@ struct HomeView: View {
                     if let id = slide.recId { store.send(.recOpened(id)) }
                     store.send(.delegate(.push(.watch(simple))))
                 } label: {
-                    Label("Смотреть", image: "hi.play.fill")
+                    Label(L("Смотреть"), image: "hi.play.fill")
                 }
                 .buttonStyle(KPPrimaryButtonStyle())
 
@@ -212,7 +212,7 @@ struct HomeView: View {
                     if let id = slide.recId { store.send(.recOpened(id)) }
                     store.send(.delegate(.push(.details(simple))))
                 } label: {
-                    Label("Подробнее", image: "hi.info.circle")
+                    Label(L("Подробнее"), image: "hi.info.circle")
                 }
                 .buttonStyle(KPSecondaryButtonStyle())
 
@@ -249,16 +249,16 @@ struct HomeView: View {
     /// A pick's «…»: why it's here, and the three ways to say it isn't for tonight (its slide goes at once).
     private func pickMenu(id: String, name: String) -> some View {
         Menu {
-            Button("Почему это?") { whyPresented = true }
+            Button(L("Почему это?")) { whyPresented = true }
             Divider()
-            Button("Не сегодня") { store.send(.tonightFeedback(id, .notToday), animation: .easeInOut(duration: 0.5)) }
-            Button("Не моё") { store.send(.tonightFeedback(id, .notMe), animation: .easeInOut(duration: 0.5)) }
-            Button("Уже смотрел") { store.send(.tonightFeedback(id, .seen), animation: .easeInOut(duration: 0.5)) }
+            Button(L("Не сегодня")) { store.send(.tonightFeedback(id, .notToday), animation: .easeInOut(duration: 0.5)) }
+            Button(L("Не моё")) { store.send(.tonightFeedback(id, .notMe), animation: .easeInOut(duration: 0.5)) }
+            Button(L("Уже смотрел")) { store.send(.tonightFeedback(id, .seen), animation: .easeInOut(duration: 0.5)) }
         } label: {
             Image(hi: "ellipsis")
         }
         .kpGlassMenu(circle: true, size: .extraLarge)
-        .help("Почему это, не сегодня, не моё")
+        .help(L("Почему это, не сегодня, не моё"))
         .popover(isPresented: $whyPresented, arrowEdge: .bottom) {
             WhyThisView(titleId: id, name: name) {
                 whyPresented = false
@@ -272,10 +272,10 @@ extension MovieDetailed {
     var heroFacts: [String] {
         var facts: [String] = []
         if let year = displayYear { facts.append(year) }
-        if let countries, !countries.isEmpty { facts.append("Производство: " + countries.prefix(2).map(\.name).joined(separator: ", ")) }
+        if let countries, !countries.isEmpty { facts.append(L("Производство: ") + countries.prefix(2).map(\.name).joined(separator: ", ")) }
         if let genres, !genres.isEmpty { facts.append(genres.prefix(2).map(\.name).joined(separator: ", ")) }
         if let duration, duration > 0 {
-            facts.append(duration >= 60 ? "\(duration / 60) ч \(duration % 60) мин" : "\(duration) мин")
+            facts.append(duration >= 60 ? L("\(duration / 60) ч \(duration % 60) мин") : L("\(duration) мин"))
         }
         if let ageRestriction, !ageRestriction.isEmpty { facts.append(ageRestriction) }
         return facts
@@ -291,8 +291,8 @@ extension MovieDetailed {
     var heroRatings: [(source: String, value: String)] {
         var ratings: [(source: String, value: String)] = []
         if let imdbRating { ratings.append(("IMDb", KP.ratingText(imdbRating.value))) }
-        if let kpRating { ratings.append(("КП", KP.ratingText(kpRating.value))) }
-        if ratings.isEmpty, let rating { ratings.append(("Сайт", KP.ratingText(rating))) }
+        if let kpRating { ratings.append((L("КП"), KP.ratingText(kpRating.value))) }
+        if ratings.isEmpty, let rating { ratings.append((L("Сайт"), KP.ratingText(rating))) }
         return ratings
     }
 }
@@ -347,7 +347,7 @@ private struct NewEpisodeCardView: View {
 
     var body: some View {
         KPRouteLink(route: .details(episode.simple)) {
-            KPPosterCard(title: episode.name, subtitle: episode.detail, kind: "Новая", note: episode.place) {
+            KPPosterCard(title: episode.name, subtitle: episode.detail, kind: L("Новая"), note: episode.place) {
                 ZStack {
                     KP.surface
                     Image(hi: "sparkles.tv")

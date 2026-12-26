@@ -68,6 +68,6 @@ struct PlayerHUDView: View {
     /// 10 → «10 с», 90 → «1:30».
     private static func format(_ seconds: Double) -> String {
         let s = Int(seconds.rounded())
-        return s < 60 ? "\(s) с" : String(format: "%d:%02d", s / 60, s % 60)
+        return s < 60 ? L("\(s) с") : String(format: "%d:%02d", s / 60, s % 60)
     }
 }

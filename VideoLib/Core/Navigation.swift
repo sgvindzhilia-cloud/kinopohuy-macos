@@ -31,13 +31,13 @@ enum Tabs: Hashable, Identifiable, CaseIterable {
     /// Its name in the top bar.
     var title: String {
         switch self {
-        case .home: "Главная"
-        case .newReleases: "Новинки"
-        case .search: "Поиск"
-        case .categories: "Каталог"
-        case .collections: "Подборки"
-        case .watchingLater: "Досмотреть"
-        case .bookmarks: "Закладки"
+        case .home: L("Главная")
+        case .newReleases: L("Новинки")
+        case .search: L("Поиск")
+        case .categories: L("Каталог")
+        case .collections: L("Подборки")
+        case .watchingLater: L("Досмотреть")
+        case .bookmarks: L("Закладки")
         }
     }
 

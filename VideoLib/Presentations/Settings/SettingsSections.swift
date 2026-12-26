@@ -15,14 +15,16 @@ struct GeneralSettings: View {
     @Default(.showLogo) private var showLogo
     @Default(.recentSearches) private var recentSearches
 
+    @State private var language = AppLanguage.chosen
+
     @Dependency(\.appRouter) private var appRouter
 
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        SettingsGroup(title: "Сайт", footer: "Адрес не встроен в приложение: его указываете вы.") {
+        SettingsGroup(title: L("Сайт"), footer: L("Адрес не встроен в приложение: его указываете вы.")) {
             VStack(alignment: .leading, spacing: 10) {
-                Text(verbatim: "Адрес сайта")
+                Text(verbatim: L("Адрес сайта"))
                     .font(KP.font(13.5, .medium))
                     .foregroundStyle(KP.fg)
 
@@ -30,20 +32,20 @@ struct GeneralSettings: View {
             }
         }
 
-        SettingsGroup(title: "Аккаунт") {
-            SettingsRow(title: isLoggedIn ? "Вход выполнен" : "Вход не выполнен", subtitle: accountSubtitle) {
+        SettingsGroup(title: L("Аккаунт")) {
+            SettingsRow(title: isLoggedIn ? L("Вход выполнен") : L("Вход не выполнен"), subtitle: accountSubtitle) {
                 if isLoggedIn {
                     Button {
                         showInMainWindow(.signOut)
                     } label: {
-                        Text(verbatim: "Выйти")
+                        Text(verbatim: L("Выйти"))
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 } else {
                     Button {
                         showInMainWindow(.signIn)
                     } label: {
-                        Text(verbatim: "Войти")
+                        Text(verbatim: L("Войти"))
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .disabled(!SiteAddress.isConfigured(mirror))
@@ -52,18 +54,35 @@ struct GeneralSettings: View {
             }
         }
 
-        SettingsGroup(title: "Вид") {
-            SettingsToggle(title: "Логотип и название в боковом меню", subtitle: "Над разделами в боковом меню", isOn: $showLogo)
+        SettingsGroup(title: L("Вид")) {
+            SettingsRow(title: L("Язык"), subtitle: language == .current ? L("Названия и описания фильмов приходят с сайта на русском") : L("Язык сменится после перезапуска")) {
+                HStack(spacing: 10) {
+                    if language != .current {
+                        Button(L("Перезапустить")) { AppLanguage.relaunch() }
+                    }
+                    Picker(selection: $language) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(verbatim: language.name).tag(language)
+                        }
+                    } label: {
+                        EmptyView()
+                    }
+                    .labelsHidden()
+                    .fixedSize()
+                    .onChange(of: language) { AppLanguage.choose(language) }
+                }
+            }
+            SettingsToggle(title: L("Логотип и название в боковом меню"), subtitle: L("Над разделами в боковом меню"), isOn: $showLogo)
         }
 
-        SettingsGroup(title: "Поиск") {
-            SettingsRow(title: "Недавние запросы", subtitle: recentSearches.isEmpty ? "Пока пусто" : "Сохранено запросов: \(recentSearches.count)") {
+        SettingsGroup(title: L("Поиск")) {
+            SettingsRow(title: L("Недавние запросы"), subtitle: recentSearches.isEmpty ? L("Пока пусто") : L("Сохранено запросов: \(recentSearches.count)")) {
                 Button {
                     withAnimation(.snappy) {
                         recentSearches = []
                     }
                 } label: {
-                    Text(verbatim: "Очистить")
+                    Text(verbatim: L("Очистить"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 .disabled(recentSearches.isEmpty)
@@ -75,13 +94,13 @@ struct GeneralSettings: View {
     private var accountSubtitle: String {
         if isLoggedIn {
             if let isUserPremium {
-                return "Премиум ещё \(isUserPremium) дн."
+                return L("Премиум ещё \(isUserPremium) дн.")
             }
 
-            return "Закладки, история и новые серии берутся с сайта"
+            return L("Закладки, история и новые серии берутся с сайта")
         }
 
-        return SiteAddress.isConfigured(mirror) ? "Войдите, чтобы видеть закладки, историю и новые серии" : "Сначала укажите адрес сайта"
+        return SiteAddress.isConfigured(mirror) ? L("Войдите, чтобы видеть закладки, историю и новые серии") : L("Сначала укажите адрес сайта")
     }
 
     /// Sign-in and sign-out live on the main window (its sheet and confirmation): bring it forward (opened first if it
@@ -111,50 +130,50 @@ struct PlayerSettings: View {
     @Default(.mediaControlButtonIsSeeking) private var mediaControlButtonIsSeeking
 
     var body: some View {
-        SettingsGroup(title: "Воспроизведение") {
-            SettingsRow(title: "Качество по умолчанию", subtitle: "С ним начинается видео; поменять можно в самом плеере") {
+        SettingsGroup(title: L("Воспроизведение")) {
+            SettingsRow(title: L("Качество по умолчанию"), subtitle: L("С ним начинается видео; поменять можно в самом плеере")) {
                 Picker(selection: $defaultQuality) {
                     ForEach(DefaultQuality.allCases) { quality in
                         Text(quality.localizedKey)
                             .tag(quality)
                     }
                 } label: {
-                    Text(verbatim: "Качество по умолчанию")
+                    Text(verbatim: L("Качество по умолчанию"))
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
                 .fixedSize()
             }
 
-            SettingsToggle(title: "Открывать плеер на весь экран", isOn: $playerFullscreen)
-            SettingsToggle(title: "Прятать главное окно, пока открыт плеер", subtitle: "Оно вернётся, когда плеер закроется", isOn: $hideMainWindow)
+            SettingsToggle(title: L("Открывать плеер на весь экран"), isOn: $playerFullscreen)
+            SettingsToggle(title: L("Прятать главное окно, пока открыт плеер"), subtitle: L("Оно вернётся, когда плеер закроется"), isOn: $hideMainWindow)
         }
 
-        SettingsGroup(title: "Картинка и звук") {
-            SettingsRow(title: "Картинка", subtitle: "Как видео ложится в окно") {
+        SettingsGroup(title: L("Картинка и звук")) {
+            SettingsRow(title: L("Картинка"), subtitle: L("Как видео ложится в окно")) {
                 Picker(selection: $videoGravity) {
                     ForEach(VideoGravity.allCases) { gravity in
                         Text(gravity.localizedKey)
                             .tag(gravity)
                     }
                 } label: {
-                    Text(verbatim: "Картинка")
+                    Text(verbatim: L("Картинка"))
                 }
                 .labelsHidden()
                 .pickerStyle(.segmented)
                 .fixedSize()
             }
 
-            SettingsToggle(title: "Подсветка вокруг видео", subtitle: "Поля вокруг кадра мягко светятся его цветами. Работает в режиме «Вместить»", isOn: $ambientLight)
+            SettingsToggle(title: L("Подсветка вокруг видео"), subtitle: L("Поля вокруг кадра мягко светятся его цветами. Работает в режиме «Вместить»"), isOn: $ambientLight)
 
-            SettingsRow(title: "Пространственное аудио", subtitle: "Объёмный звук в наушниках, которые его поддерживают") {
+            SettingsRow(title: L("Пространственное аудио"), subtitle: L("Объёмный звук в наушниках, которые его поддерживают")) {
                 Picker(selection: $spatialAudio) {
                     ForEach(SpatialAudio.allCases) { format in
                         Text(format.localizedKey)
                             .tag(format)
                     }
                 } label: {
-                    Text(verbatim: "Пространственное аудио")
+                    Text(verbatim: L("Пространственное аудио"))
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
@@ -162,8 +181,8 @@ struct PlayerSettings: View {
             }
         }
 
-        SettingsGroup(title: "Управление") {
-            SettingsToggle(title: "Медиаклавиши перематывают", subtitle: "⏮ и ⏭ на клавиатуре и в наушниках перематывают видео, а не переключают серии", isOn: $mediaControlButtonIsSeeking)
+        SettingsGroup(title: L("Управление")) {
+            SettingsToggle(title: L("Медиаклавиши перематывают"), subtitle: L("⏮ и ⏭ на клавиатуре и в наушниках перематывают видео, а не переключают серии"), isOn: $mediaControlButtonIsSeeking)
         }
     }
 }
@@ -177,20 +196,20 @@ struct DownloadsSettings: View {
     @Environment(Downloader.self) private var downloader
 
     var body: some View {
-        SettingsGroup(footer: "Ход загрузок виден в строке меню, пока они идут.") {
-            SettingsRow(title: "Папка", subtitle: "Загрузки › \(Downloader.folderName)") {
+        SettingsGroup(footer: L("Ход загрузок виден в строке меню, пока они идут.")) {
+            SettingsRow(title: L("Папка"), subtitle: L("Загрузки › \(Downloader.folderName)")) {
                 Button {
                     showFolder()
                 } label: {
-                    Text(verbatim: "Показать в Finder")
+                    Text(verbatim: L("Показать в Finder"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             }
 
-            SettingsRow(title: "Одновременно загружать", subtitle: downloader.downloads.isEmpty ? nil : "Сейчас в списке: \(downloader.downloads.count)") {
+            SettingsRow(title: L("Одновременно загружать"), subtitle: downloader.downloads.isEmpty ? nil : L("Сейчас в списке: \(downloader.downloads.count)")) {
                 HStack(spacing: 12) {
                     Slider(value: Binding { Double(maxConcurrentDownloads) } set: { maxConcurrentDownloads = Int($0) }, in: 1 ... 10, step: 1) {
-                        Text(verbatim: "Одновременно загружать")
+                        Text(verbatim: L("Одновременно загружать"))
                     } onEditingChanged: { isEditing in
                         if !isEditing {
                             downloader.maxConcurrentDownloadsChange()
@@ -242,29 +261,29 @@ struct DataSettings: View {
     @State private var confirmClearRecommendations = false
 
     var body: some View {
-        SettingsGroup(title: "Картинки") {
-            SettingsRow(title: "Кэш обложек", subtitle: "Где хранить обложки, чтобы не скачивать их снова") {
+        SettingsGroup(title: L("Картинки")) {
+            SettingsRow(title: L("Кэш обложек"), subtitle: L("Где хранить обложки, чтобы не скачивать их снова")) {
                 Picker(selection: $cache) {
                     ForEach(Cache.allCases) { cache in
                         Text(cache.localizedKey)
                             .tag(cache)
                     }
                 } label: {
-                    Text(verbatim: "Кэш обложек")
+                    Text(verbatim: L("Кэш обложек"))
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
                 .fixedSize()
             }
 
-            SettingsRow(title: "Занято на диске", subtitle: diskCacheSize.map { Int64($0).formatted(.byteCount(style: .file).locale(Locale(identifier: "ru_RU"))) } ?? "Считаем…") {
+            SettingsRow(title: L("Занято на диске"), subtitle: diskCacheSize.map { Int64($0).formatted(.byteCount(style: .file).locale(Locale(identifier: "ru_RU"))) } ?? L("Считаем…")) {
                 Button {
                     Task {
                         await ImageCache.default.clearCache()
                         await measureDiskCache()
                     }
                 } label: {
-                    Text(verbatim: "Очистить")
+                    Text(verbatim: L("Очистить"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 .disabled(diskCacheSize == 0)
@@ -281,12 +300,12 @@ struct DataSettings: View {
             await measureDiskCache()
         }
 
-        SettingsGroup(title: "Просмотр") {
-            SettingsRow(title: "Места просмотра и история", subtitle: playerPositionsCount == 0 ? "Пока пусто" : "Сохранено мест: \(playerPositionsCount). По ним работают «Продолжить просмотр» и полоски прогресса") {
+        SettingsGroup(title: L("Просмотр")) {
+            SettingsRow(title: L("Места просмотра и история"), subtitle: playerPositionsCount == 0 ? L("Пока пусто") : L("Сохранено мест: \(playerPositionsCount). По ним работают «Продолжить просмотр» и полоски прогресса")) {
                 Button {
                     confirmClearPositions = true
                 } label: {
-                    Text(verbatim: "Очистить")
+                    Text(verbatim: L("Очистить"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 .disabled(playerPositionsCount == 0)
@@ -294,21 +313,21 @@ struct DataSettings: View {
             }
 
             // Beside the history, as the recommendations are built from it (the same button as in «Рекомендации»).
-            SettingsRow(title: "Данные рекомендаций", subtitle: "Оценки, отметки «Скрыть» и «Уже смотрел», показы и вкус. Изученный каталог тайтлов останется") {
+            SettingsRow(title: L("Данные рекомендаций"), subtitle: L("Оценки, отметки «Скрыть» и «Уже смотрел», показы и вкус. Изученный каталог тайтлов останется")) {
                 Button {
                     confirmClearRecommendations = true
                 } label: {
-                    Text(verbatim: "Очистить")
+                    Text(verbatim: L("Очистить"))
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
             }
 
             if !isLoggedIn {
-                SettingsRow(title: "Выбранные озвучки и серии", subtitle: selectPositionsCount == 0 ? "Пока пусто" : "Запомнено для тайтлов: \(selectPositionsCount). Без входа это хранится только здесь") {
+                SettingsRow(title: L("Выбранные озвучки и серии"), subtitle: selectPositionsCount == 0 ? L("Пока пусто") : L("Запомнено для тайтлов: \(selectPositionsCount). Без входа это хранится только здесь")) {
                     Button {
                         confirmClearSelections = true
                     } label: {
-                        Text(verbatim: "Очистить")
+                        Text(verbatim: L("Очистить"))
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .disabled(selectPositionsCount == 0)
@@ -316,7 +335,7 @@ struct DataSettings: View {
                 }
             }
         }
-        .confirmationDialog(Text(verbatim: "Очистить места просмотра и историю?"), isPresented: $confirmClearPositions) {
+        .confirmationDialog(Text(verbatim: L("Очистить места просмотра и историю?")), isPresented: $confirmClearPositions) {
             Button(role: .destructive) {
                 Task.detached(priority: .utility) {
                     try? await database.write { db in
@@ -325,12 +344,12 @@ struct DataSettings: View {
                     }
                 }
             } label: {
-                Text(verbatim: "Очистить")
+                Text(verbatim: L("Очистить"))
             }
         } message: {
-            Text(verbatim: "Пропадут «Продолжить просмотр» и полоски прогресса. Отменить это нельзя.")
+            Text(verbatim: L("Пропадут «Продолжить просмотр» и полоски прогресса. Отменить это нельзя."))
         }
-        .confirmationDialog(Text(verbatim: "Забыть выбранные озвучки и серии?"), isPresented: $confirmClearSelections) {
+        .confirmationDialog(Text(verbatim: L("Забыть выбранные озвучки и серии?")), isPresented: $confirmClearSelections) {
             Button(role: .destructive) {
                 Task.detached(priority: .utility) {
                     try? await database.write { db in
@@ -338,22 +357,22 @@ struct DataSettings: View {
                     }
                 }
             } label: {
-                Text(verbatim: "Забыть")
+                Text(verbatim: L("Забыть"))
             }
         } message: {
-            Text(verbatim: "Тайтлы будут открываться с озвучкой и серией по умолчанию.")
+            Text(verbatim: L("Тайтлы будут открываться с озвучкой и серией по умолчанию."))
         }
-        .confirmationDialog(Text(verbatim: "Очистить все данные рекомендаций?"), isPresented: $confirmClearRecommendations) {
+        .confirmationDialog(Text(verbatim: L("Очистить все данные рекомендаций?")), isPresented: $confirmClearRecommendations) {
             Button(role: .destructive) {
                 Task {
                     await recommender.clearAll()
                     RecCardMarks.shared.forgetAll()
                 }
             } label: {
-                Text(verbatim: "Очистить")
+                Text(verbatim: L("Очистить"))
             }
         } message: {
-            Text(verbatim: "Пропадут оценки, отметки «Скрыть» и «Уже смотрел», история показов и вкус. Отменить это нельзя — можно сначала сделать «Экспорт…» в разделе «Рекомендации».")
+            Text(verbatim: L("Пропадут оценки, отметки «Скрыть» и «Уже смотрел», история показов и вкус. Отменить это нельзя — можно сначала сделать «Экспорт…» в разделе «Рекомендации»."))
         }
     }
 

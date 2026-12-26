@@ -48,14 +48,14 @@ struct SiteAddressEditor: View {
 
                 if prominent {
                     Button(action: check) {
-                        Text(verbatim: status == .checking ? "Проверяем…" : "Проверить")
+                        Text(verbatim: status == .checking ? L("Проверяем…") : L("Проверить"))
                     }
                     .buttonStyle(KPPrimaryButtonStyle(size: 13))
                     .disabled(!canCheck)
                     .opacity(canCheck ? 1 : 0.45)
                 } else {
                     Button(action: check) {
-                        Text(verbatim: status == .checking ? "Проверяем…" : "Проверить")
+                        Text(verbatim: status == .checking ? L("Проверяем…") : L("Проверить"))
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .disabled(!canCheck)
@@ -86,7 +86,7 @@ struct SiteAddressEditor: View {
                 .foregroundStyle(focused ? KP.fg70 : KP.fg38)
 
             TextField(text: $text, prompt: Text(verbatim: prompt).foregroundStyle(KP.fg55)) {
-                Text(verbatim: "Адрес сайта")
+                Text(verbatim: L("Адрес сайта"))
             }
             .labelsHidden()
             .multilineTextAlignment(.leading)
@@ -110,7 +110,7 @@ struct SiteAddressEditor: View {
             return host
         }
 
-        return "https://адрес-сайта"
+        return L("https://адрес-сайта")
     }
 
     @ViewBuilder
@@ -118,22 +118,22 @@ struct SiteAddressEditor: View {
         switch status {
         case .idle:
             if prominent, isConfigured {
-                SettingsStatusLine(text: "Адрес уже указан. Пустое поле проверит его, или введите другой.", symbol: "info.circle")
+                SettingsStatusLine(text: L("Адрес уже указан. Пустое поле проверит его, или введите другой."), symbol: "info.circle")
             } else if prominent {
-                SettingsStatusLine(text: "Вставьте адрес из браузера и нажмите «Проверить».", symbol: "info.circle")
+                SettingsStatusLine(text: L("Вставьте адрес из браузера и нажмите «Проверить»."), symbol: "info.circle")
             } else if isConfigured {
-                SettingsStatusLine(text: "Чтобы изменить адрес, введите новый. Пустое поле проверит текущий.", symbol: "info.circle")
+                SettingsStatusLine(text: L("Чтобы изменить адрес, введите новый. Пустое поле проверит текущий."), symbol: "info.circle")
             } else {
-                SettingsStatusLine(text: "Адрес не указан: без него приложение не откроет ни одной страницы.", symbol: "exclamationmark.circle", tone: .warning)
+                SettingsStatusLine(text: L("Адрес не указан: без него приложение не откроет ни одной страницы."), symbol: "exclamationmark.circle", tone: .warning)
             }
         case .invalid:
-            SettingsStatusLine(text: "Это не похоже на адрес сайта. Пример: https://site.example", symbol: "exclamationmark.circle.fill", tone: .bad)
+            SettingsStatusLine(text: L("Это не похоже на адрес сайта. Пример: https://site.example"), symbol: "exclamationmark.circle.fill", tone: .bad)
         case .checking:
-            SettingsStatusLine(text: "Проверяем, отвечает ли сайт…", symbol: "clock")
+            SettingsStatusLine(text: L("Проверяем, отвечает ли сайт…"), symbol: "clock")
         case .reachable:
-            SettingsStatusLine(text: "Сайт отвечает", symbol: "checkmark.circle.fill", tone: .good)
+            SettingsStatusLine(text: L("Сайт отвечает"), symbol: "checkmark.circle.fill", tone: .good)
         case let .saved(verified):
-            SettingsStatusLine(text: verified ? "Сайт отвечает, адрес сохранён" : "Адрес сохранён без проверки", symbol: "checkmark.circle.fill", tone: verified ? .good : .warning)
+            SettingsStatusLine(text: verified ? L("Сайт отвечает, адрес сохранён") : L("Адрес сохранён без проверки"), symbol: "checkmark.circle.fill", tone: verified ? .good : .warning)
         case let .failed(url, message):
             VStack(alignment: .leading, spacing: 8) {
                 SettingsStatusLine(text: message, symbol: "exclamationmark.triangle.fill", tone: .bad)
@@ -142,7 +142,7 @@ struct SiteAddressEditor: View {
                     Button {
                         save(url, verified: false)
                     } label: {
-                        Text(verbatim: "Сохранить всё равно")
+                        Text(verbatim: L("Сохранить всё равно"))
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 }

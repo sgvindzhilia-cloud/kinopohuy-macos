@@ -68,7 +68,7 @@ struct FitVerdictView: View {
             }
             content(verdict)
         }
-        .help("Как это сходится с тем, что вы смотрели и оценивали")
+        .help(L("Как это сходится с тем, что вы смотрели и оценивали"))
     }
 
     private func content(_ verdict: FitVerdict) -> some View {
@@ -95,9 +95,9 @@ struct FitVerdictView: View {
 
     private func levelText(_ level: FitVerdict.Level) -> String {
         switch level {
-        case .likely: "Скорее зайдёт"
-        case .maybe: "50 на 50"
-        case .unlikely: "Скорее нет"
+        case .likely: L("Скорее зайдёт")
+        case .maybe: L("50 на 50")
+        case .unlikely: L("Скорее нет")
         }
     }
 
