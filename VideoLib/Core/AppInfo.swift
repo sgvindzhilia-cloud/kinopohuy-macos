@@ -2,11 +2,11 @@ import Foundation
 
 /// The app's name, version and credits as the user sees them: the About window, Settings and the menus.
 enum AppInfo {
-    /// «КиноПохуй»: the shown Cyrillic name, not the ASCII bundle name.
+    /// «Cinema»: the shown name, not the ASCII bundle name.
     static var name: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
             ?? Bundle.main.object(forInfoDictionaryKey: kCFBundleNameKey as String) as? String
-            ?? "КиноПохуй"
+            ?? "Cinema"
     }
 
     /// «2.0.0».
@@ -24,10 +24,10 @@ enum AppInfo {
         "Версия \(version) (\(build))"
     }
 
-    /// «© 2026 КиноПохуй» (Info.plist's copyright line, the same text when it's missing).
+    /// «© 2026 Cinema» (Info.plist's copyright line, the same text when it's missing).
     static var copyright: String {
         let plist = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String ?? ""
-        return plist.isEmpty ? "© 2026 КиноПохуй" : plist
+        return plist.isEmpty ? "© 2026 Cinema" : plist
     }
 
     /// What the app is, in one line under its name.

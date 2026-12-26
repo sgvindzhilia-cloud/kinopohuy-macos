@@ -5,7 +5,7 @@ import SwiftUI
 
 // MARK: - Pieces shared by the About window and Settings → «О программе»
 
-/// The icon with a warm glow, «КиноПохуй», the version, what the app is, the copyright.
+/// The icon with a warm glow, «Cinema», the version, what the app is, the copyright.
 struct AboutHero: View {
     var iconSize: CGFloat = 96
 
@@ -381,7 +381,7 @@ struct AboutSettings: View {
 
 // MARK: - The About window
 
-/// «О программе «КиноПохуй»»: a small window of its own in place of the standard panel.
+/// «О программе «Cinema»»: a small window of its own in place of the standard panel.
 struct AboutView: View {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings

@@ -52,3 +52,5 @@ extension View {
     // As in VideoLib/Utils/View.swift, which needs the app's packages.
     func viewModifier(@ViewBuilder body: (_ content: Self) -> some View) -> some View { body(self) }
 }
+
+enum AppInfo { static let name = "Cinema" }

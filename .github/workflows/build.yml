@@ -25,11 +25,11 @@ jobs:
       - name: Build
         run: DERIVED="$RUNNER_TEMP/kp" ./build-mac.sh --no-launch
       - name: Pack
-        run: ditto -c -k --sequesterRsrc --keepParent "/Applications/КиноПохуй.app" KinoPohuy.app.zip
+        run: ditto -c -k --sequesterRsrc --keepParent "/Applications/Cinema.app" Cinema.app.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: KinoPohuy-${{ matrix.os }}
-          path: KinoPohuy.app.zip
+          name: Cinema
+          path: Cinema.app.zip
       - name: Compiler errors
         if: failure()
         run: grep -E "error:" "$RUNNER_TEMP/kp.log" | sort -u | head -50 || true
@@ -38,11 +38,10 @@ jobs:
         run: |
           shot() { screencapture -x -t png "$RUNNER_TEMP/$1.png"; sips -s format jpeg -s formatOptions 80 "$RUNNER_TEMP/$1.png" --out "$RUNNER_TEMP/$1.jpg" >/dev/null; echo "@@BEGIN$1"; base64 -i "$RUNNER_TEMP/$1.jpg" -b 2000; echo "@@END$1"; }
           defaults write com.kinopohuy.mac AppleLanguages -array ru
-          defaults write com.kinopohuy.mac mirror -string '"https://example.com/"'
-          open "/Applications/КиноПохуй.app"; sleep 15; shot 1
+          open "/Applications/Cinema.app" --args -mirror '"\"https://example.com/\""'; sleep 15; shot 1
           osascript -e 'tell application "System Events" to keystroke "," using command down' || true
           sleep 4; shot 2
-          osascript -e 'tell application "КиноПохуй" to quit' || true
+          osascript -e 'tell application "Cinema" to quit' || true
           cd VideoLib/Presentations/Theme
           xcrun swiftc -swift-version 5 -parse-as-library -target arm64-apple-macos26.0 KP.swift KPMetrics.swift KPGlass.swift KPSidebar.swift KPScrollState.swift KPDemo.swift KPPosterCard.swift ../../../scripts/cards/Sample.swift -o "$RUNNER_TEMP/cards" 2>&1 | grep error: | head -20 || true
           "$RUNNER_TEMP/cards" & sleep 6; shot 3; kill $! || true

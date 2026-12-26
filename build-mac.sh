@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds КиноПохуй for this Mac (Release, only this Mac's architecture, signed to run here) and installs it as
-# /Applications/КиноПохуй.app. The public universal build with the DMG and the update is scripts/release.sh.
+# Builds Cinema for this Mac (Release, only this Mac's architecture, signed to run here) and installs it as
+# /Applications/Cinema.app. The public universal build with the DMG and the update is scripts/release.sh.
 # Needs Xcode at /Applications/Xcode.app (or DEVELOPER_DIR=…/Contents/Developer); it doesn't have to be the selected
 # one. Usage: ./build-mac.sh [--no-launch]
 set -euo pipefail
@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
 DERIVED=${DERIVED:-$HOME/Library/Developer/KinoPohuy-build}
 APP_ID=com.kinopohuy.mac
-DEST="/Applications/КиноПохуй.app"
+DEST="/Applications/Cinema.app"
 # Release is universal (arm64 + x86_64); a local install needs only this Mac's half, twice as fast.
 ARCH=$(uname -m)
 
@@ -28,7 +28,7 @@ rm -rf "$DEST"
 ditto "$BUILT" "$DEST"
 
 # The executable keeps a Latin name (codesign trips over Cyrillic ones); the menu bar shows CFBundleName.
-/usr/libexec/PlistBuddy -c "Set :CFBundleName КиноПохуй" "$DEST/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleName Cinema" "$DEST/Contents/Info.plist"
 codesign -d --entitlements :- "$BUILT" > "$DERIVED/entitlements.plist" 2>/dev/null
 # --generate-entitlement-der as Xcode does: without the DER copy the sandbox ignores the entitlements (no network).
 codesign --force --sign - --generate-entitlement-der --entitlements "$DERIVED/entitlements.plist" "$DEST" 2>/dev/null
