@@ -1,18 +1,18 @@
 import CoreText
 import SwiftUI
 
-/// КиноПохуй's look, shared with the TV app: #333333, Inter, white text at a few opacity tiers, a white
+/// КиноПохуй's look, shared with the TV app: macOS's own dark grey, Inter, white text at a few opacity tiers, a white
 /// capsule for the main action, Liquid Glass for everything that floats. No accent colour.
 enum KP {
-    static let bg = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255) // #333333
+    static let bg = Color(red: 29 / 255, green: 29 / 255, blue: 29 / 255) // #1D1D1D, the dark windows of macOS itself (System Settings)
     static let fg = Color.white
     static let fg80 = fg.opacity(0.8)
     static let fg70 = fg.opacity(0.7)
     static let fg55 = fg.opacity(0.65)
     static let fg38 = fg.opacity(0.5)
-    static let ink = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255)
-    static let surface = Color(red: 64 / 255, green: 64 / 255, blue: 64 / 255)
-    static let surfaceHigh = Color(red: 77 / 255, green: 77 / 255, blue: 77 / 255)
+    static let ink = Color(red: 29 / 255, green: 29 / 255, blue: 29 / 255)
+    static let surface = Color(red: 46 / 255, green: 46 / 255, blue: 46 / 255) // #2E2E2E, their buttons
+    static let surfaceHigh = Color(red: 58 / 255, green: 58 / 255, blue: 58 / 255)
     static let line = Color.white.opacity(0.12)
     static let chip = Color.white.opacity(0.1)
     static let chipStrong = Color.white.opacity(0.2)
