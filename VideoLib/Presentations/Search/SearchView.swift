@@ -100,7 +100,7 @@ struct SearchView: View {
                             store.send(.recentCleared, animation: .smooth(duration: 0.3))
                         }
                     }
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: 4) {
                         ForEach(store.recent, id: \.self) { query in
                             KPPill(title: query) {
                                 store.send(.recentTapped(query))

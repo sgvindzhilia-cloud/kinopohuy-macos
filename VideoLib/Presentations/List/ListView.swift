@@ -68,7 +68,7 @@ struct ListView: View {
 
     /// «Новинки»: everything, or only the films, the series, …
     private var kinds: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             ForEach([Genres.all, .films, .series, .cartoons, .anime]) { genre in
                 KPPill(title: Self.kindTitle(genre), selected: store.filterGenre == genre) {
                     store.filterGenre = genre

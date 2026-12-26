@@ -62,7 +62,7 @@ struct PostPlayRatingView: View {
     // MARK: - Pieces
 
     private func asking(titleId: String, name: String) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: PostPlayRules.question(name))
                     .font(KP.font(metrics.compact ? 14 : 15, .bold))

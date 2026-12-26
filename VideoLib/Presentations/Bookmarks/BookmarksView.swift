@@ -25,7 +25,7 @@ struct BookmarksView: View {
                 }
 
                 if let bookmarks = store.bookmarks.data, !bookmarks.isEmpty {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: 4) {
                         ForEach(bookmarks) { bookmark in
                             FolderPill(bookmark: bookmark, selected: store.selectedBookmark == bookmark.bookmarkId)
                                 .environment(store)
@@ -167,7 +167,8 @@ private struct FolderPill: View {
             .foregroundStyle(selected ? KP.ink : KP.fg)
             .padding(.horizontal, metrics.pillPaddingH)
             .padding(.vertical, metrics.pillPaddingV)
-            .background(Capsule().fill(selected ? KP.fg : dropTarget ? KP.sun.opacity(0.5) : hover ? KP.chipStrong : KP.chip))
+            .kpPillGlass(selected: selected)
+            .overlay(Capsule().strokeBorder(KP.fg, lineWidth: dropTarget ? 1.5 : 0)) // a title is held over it
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

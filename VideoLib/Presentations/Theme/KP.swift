@@ -1,7 +1,7 @@
 import CoreText
 import SwiftUI
 
-/// КиноПохуй's look, shared with the TV app: #333333, Nunito Sans, white text at a few opacity tiers, a white
+/// КиноПохуй's look, shared with the TV app: #333333, Inter, white text at a few opacity tiers, a white
 /// capsule for the main action, Liquid Glass for everything that floats. No accent colour.
 enum KP {
     static let bg = Color(red: 51 / 255, green: 51 / 255, blue: 51 / 255) // #333333
@@ -30,22 +30,23 @@ enum KP {
     static let cardWidth: CGFloat = 168
     static func cardPosterPixels() -> CGSize { CGSize(width: cardWidth * 3, height: cardWidth * 4.5) }
 
-    /// Nunito Sans at a given weight; the system font if it didn't load. It runs a little narrower and smaller than the
-    /// sizes here were chosen for (Inter), so it's drawn a touch larger.
+    /// Inter at a given weight (its variable file's named instances); the system font if it didn't load.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         guard fontsRegistered else { return .system(size: size, weight: weight) }
-        return .custom("NunitoSans-" + faceName(weight), fixedSize: size * 1.03)
+        return .custom(interName(weight), size: size)
     }
 
-    private static func faceName(_ weight: Font.Weight) -> String {
+    private static func interName(_ weight: Font.Weight) -> String {
         switch weight {
-        case .ultraLight, .thin, .light: "Light"
-        case .medium: "Medium"
-        case .semibold: "SemiBold"
-        case .bold: "Bold"
-        case .heavy: "ExtraBold"
-        case .black: "Black"
-        default: "Regular"
+        case .ultraLight: "InterVariable-ExtraLight"
+        case .thin: "InterVariable-Thin"
+        case .light: "InterVariable-Light"
+        case .medium: "InterVariable-Medium"
+        case .semibold: "InterVariable-SemiBold"
+        case .bold: "InterVariable-Bold"
+        case .heavy: "InterVariable-ExtraBold"
+        case .black: "InterVariable-Black"
+        default: "InterVariable"
         }
     }
 
@@ -53,13 +54,8 @@ enum KP {
 
     /// Once at launch, before anything is drawn.
     static func registerFonts(in bundle: Bundle = .main) {
-        guard !fontsRegistered else { return }
-        let faces = ["Regular", "Light", "Medium", "SemiBold", "Bold", "ExtraBold", "Black", "Italic", "MediumItalic"]
-        let registered = faces.map { face in
-            guard let url = bundle.url(forResource: "NunitoSans-\(face)", withExtension: "ttf") else { return false }
-            return CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-        }
-        fontsRegistered = registered.allSatisfy { $0 }
+        guard !fontsRegistered, let url = bundle.url(forResource: "InterVariable", withExtension: "ttf") else { return }
+        fontsRegistered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
     }
 }
 
@@ -82,7 +78,8 @@ struct KPPrimaryButtonStyle: ButtonStyle {
                 .fixedSize(horizontal: true, vertical: false) // the capsule grows with its label, never truncates it
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
-                .background(Capsule().fill(hover ? Color.white : KP.fg))
+                .contentShape(Capsule())
+                .kpPillGlass(selected: true, interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -106,8 +103,8 @@ struct KPSheetButtonStyle: ButtonStyle {
                 .foregroundStyle(primary ? KP.ink : KP.fg)
                 .lineLimit(1)
                 .frame(width: width, height: 34)
-                .background(Capsule().fill(primary ? (hover && on ? Color.white : KP.fg) : (hover && on ? KP.chipStrong : KP.chip)))
                 .contentShape(Capsule())
+                .kpPillGlass(selected: primary, interactive: on)
                 .opacity(on ? 1 : 0.38)
                 .scaleEffect(configuration.isPressed && on ? 0.97 : 1)
                 .animation(.easeOut(duration: 0.15), value: hover)
@@ -142,7 +139,7 @@ struct KPSecondaryButtonStyle: ButtonStyle {
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
                 .contentShape(Capsule())
-                .kpGlass(in: Capsule(), interactive: true)
+                .kpPillGlass(interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -202,9 +199,7 @@ struct KPPill: View {
                 .foregroundStyle(selected ? KP.ink : dimmed ? KP.fg38 : KP.fg)
                 .padding(.horizontal, metrics.pillPaddingH)
                 .padding(.vertical, metrics.pillPaddingV)
-                .background {
-                    Capsule().fill(selected ? KP.fg : hover ? KP.chipStrong : KP.chip)
-                }
+                .kpPillGlass(selected: selected, interactive: true)
                 .overlay(alignment: .bottom) {
                     if let progress, progress > 0, !selected {
                         GeometryReader { proxy in
@@ -237,7 +232,7 @@ struct KPHoverable<Content: View>: View {
 
 // MARK: - Small pieces
 
-/// A small rounded label over a poster or in a line of facts («IMDb 7.8», «16+», «Сериал»).
+/// A small glass capsule over a poster or in a line of facts («IMDb 7.8», «16+», «Сериал»).
 struct KPBadge: View {
     let text: String
     var color: Color = .black.opacity(0.62)
@@ -248,9 +243,9 @@ struct KPBadge: View {
             .font(KP.font(11, .semibold))
             .foregroundStyle(foreground)
             .lineLimit(1)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 3)
-            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(color))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3.5)
+            .kpGlass(in: Capsule(), tint: color.opacity(0.3), clear: true)
     }
 }
 
@@ -269,7 +264,7 @@ struct KPRatingChip: View {
         .font(KP.font(metrics.facts - 0.5, .semibold))
         .padding(.horizontal, 9)
         .padding(.vertical, 4)
-        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(KP.chip))
+        .kpPillGlass()
     }
 }
 

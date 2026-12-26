@@ -76,7 +76,7 @@ struct ImageView: View {
                                     }))
             )
             .overlay(alignment: .topTrailing) {
-                HStack(spacing: 10) {
+                HStack(spacing: 4) {
                     ShareLink(item: url) {
                         Image(hi: "square.and.arrow.up")
                     }

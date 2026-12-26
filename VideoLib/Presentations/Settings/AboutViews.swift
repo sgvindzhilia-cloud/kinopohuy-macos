@@ -79,7 +79,7 @@ struct AboutLinks: View {
     }
 
     private func row(_ items: [Item]) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             ForEach(items) { item in
                 Link(destination: item.url) {
                     Label {
@@ -181,7 +181,7 @@ struct SupportProjectCard: View {
             }
 
             if !Donations.options.isEmpty {
-                HStack(spacing: 8) {
+                HStack(spacing: 4) {
                     ForEach(Donations.options) { option in
                         Link(destination: option.url) {
                             Label {
@@ -487,7 +487,7 @@ struct DisclaimerSheetView: View {
                 .padding(16)
                 .kpField()
 
-            HStack(spacing: 10) {
+            HStack(spacing: 4) {
                 if SiteAddress.isConfigured(mirror) {
                     Link(destination: mirror.appending(path: "rules/", directoryHint: .notDirectory)) {
                         Text("key.site.rules")

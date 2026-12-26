@@ -32,13 +32,6 @@
 
 Код «КиноПохуй» с aria2 не компонуется: он общается с отдельным процессом `aria2c` по локальному JSON-RPC. Поэтому лицензия MIT основного кода не меняется.
 
-### Nunito Sans
-
-- Что это: шрифт интерфейса. Из вариативного файла сделаны отдельные начертания.
-- Файлы: `VideoLib/Resources/Fonts/NunitoSans-*.ttf`.
-- Лицензия: SIL Open Font License 1.1, Copyright 2016 The Nunito Sans Project Authors. Полный текст: [`VideoLib/Resources/Fonts/NunitoSans-OFL.txt`](VideoLib/Resources/Fonts/NunitoSans-OFL.txt).
-- Источник: <https://github.com/Fonthausen/NunitoSans>
-
 ### Inter
 
 - Что это: шрифт интерфейса.

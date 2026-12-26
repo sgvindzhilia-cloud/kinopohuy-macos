@@ -43,7 +43,7 @@ struct SiteAddressEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
+            HStack(spacing: 4) {
                 field
 
                 if prominent {

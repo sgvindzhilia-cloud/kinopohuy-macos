@@ -82,7 +82,7 @@ struct FitVerdictView: View {
             .foregroundStyle(color(verdict.level))
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
-            .background(Capsule().fill(color(verdict.level).opacity(0.14)))
+            .kpPillGlass()
 
             Text(verbatim: (verdict.pros.prefix(2).map { "+ \($0)" } + verdict.cons.prefix(1).map { "− \($0)" }).joined(separator: "  ·  "))
                 .font(KP.font(13, .medium))

@@ -100,7 +100,7 @@ private struct TasteToggleButton: View {
             .foregroundStyle(selected ? KP.ink : hover ? KP.fg : KP.fg80)
             .padding(.horizontal, 11)
             .frame(height: 28)
-            .background(Capsule().fill(selected ? KP.fg : hover ? KP.chipStrong : KP.chip))
+            .kpPillGlass(selected: selected)
             .overlay {
                 Capsule()
                     .strokeBorder(KP.sun.opacity(invites && !selected ? 0.7 : 0), lineWidth: 1.5)
@@ -142,7 +142,7 @@ private struct MarkChip: View {
             .foregroundStyle(KP.fg70)
             .padding(.horizontal, 9)
             .frame(height: 24)
-            .background(Capsule().fill(hover ? KP.chip : KP.chip.opacity(0.55)))
+            .kpPillGlass()
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

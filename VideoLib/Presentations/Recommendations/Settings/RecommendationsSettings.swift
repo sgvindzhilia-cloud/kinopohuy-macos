@@ -90,14 +90,14 @@ struct RecommendationsSettings: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 } else {
-                    FlowLayout(spacing: 6) {
+                    FlowLayout(spacing: 4) {
                         ForEach(chips, id: \.self) { chip in
                             Text(verbatim: chip)
                                 .font(KP.font(12.5, .semibold))
                                 .foregroundStyle(KP.fg)
                                 .padding(.horizontal, 11)
                                 .padding(.vertical, 5)
-                                .background(Capsule().fill(KP.chip))
+                                .kpPillGlass()
                         }
                     }
                     .transition(.opacity)
@@ -109,7 +109,7 @@ struct RecommendationsSettings: View {
                         .foregroundStyle(KP.fg55)
                 }
 
-                HStack(spacing: 8) {
+                HStack(spacing: 4) {
                     Button {
                         isOnboardingPresented = true
                     } label: {
@@ -230,7 +230,7 @@ struct RecommendationsSettings: View {
                         .font(KP.font(12))
                         .foregroundStyle(KP.fg55)
                 }
-                FlowLayout(spacing: 6) {
+                FlowLayout(spacing: 4) {
                     ForEach(ExclusionChip.allCases) { chip in
                         KPPill(title: chip.title, selected: excludedChips.contains(chip)) {
                             toggle(chip)

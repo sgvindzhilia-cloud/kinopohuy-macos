@@ -260,7 +260,7 @@ struct HomeView: View {
                 .foregroundStyle(KP.fg80)
                 .frame(width: metrics.control, height: metrics.control)
                 .contentShape(Circle())
-                .kpGlass(in: Circle(), interactive: true)
+                .kpPillGlass(in: Circle(), interactive: true)
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
