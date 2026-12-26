@@ -140,7 +140,7 @@ struct TasteOnboardingView: View {
                 .frame(maxWidth: 480)
                 .padding(.top, 8)
 
-            FlowLayout(spacing: 4) {
+            FlowLayout(spacing: 9) {
                 ForEach(Array(store.bubbles.enumerated()), id: \.element.id) { index, bubble in
                     TasteBubble(bubble: bubble) {
                         store.send(.bubbleTapped(bubble.feature), animation: .spring(response: 0.32, dampingFraction: 0.7))
@@ -473,7 +473,7 @@ struct TasteOnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, 8)
 
-            FlowLayout(spacing: 4) {
+            FlowLayout(spacing: 8) {
                 ForEach(ExclusionChip.allCases) { chip in
                     ExclusionChipButton(title: chip.title, selected: store.exclusions.contains(chip)) {
                         store.send(.exclusionToggled(chip), animation: .snappy(duration: 0.2))
@@ -488,7 +488,7 @@ struct TasteOnboardingView: View {
                 Text(verbatim: "Возраст")
                     .font(KP.font(12.5, .semibold))
                     .foregroundStyle(KP.fg55)
-                HStack(spacing: 4) {
+                HStack(spacing: 6) {
                     ForEach(AgeLimit.allCases) { limit in
                         KPPill(title: limit.title, selected: store.maxAge == limit) {
                             store.send(.maxAgeSelected(limit), animation: .snappy(duration: 0.2))
@@ -614,7 +614,7 @@ private struct TasteChip: View {
             .foregroundStyle(KP.fg)
             .padding(.horizontal, 13)
             .padding(.vertical, 7)
-            .kpPillGlass()
+            .background(Capsule().fill(KP.chip))
             .overlay(Capsule().strokeBorder(KP.sun.opacity(0.25), lineWidth: 1))
     }
 }
@@ -648,7 +648,7 @@ private struct TasteBubble: View {
             .foregroundStyle(bubble.state == .liked ? KP.ink : bubble.state == .notForMe ? KP.fg38 : KP.fg)
             .padding(.horizontal, 12 + 4 * bubble.strength)
             .padding(.vertical, 7 + 2 * bubble.strength)
-            .kpPillGlass(selected: bubble.state == .liked)
+            .background(Capsule().fill(bubble.state == .liked ? KP.fg : hover ? KP.chipStrong : KP.chip))
             .scaleEffect(hover ? 1.04 : 1)
             .contentShape(Capsule())
         }
@@ -757,7 +757,10 @@ private struct ChoiceButton: View {
             }
             .foregroundStyle(primary ? KP.ink : KP.fg)
             .frame(width: 128, height: 82)
-            .kpPillGlass(in: RoundedRectangle(cornerRadius: 16, style: .continuous), selected: primary, interactive: true)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(primary ? (hover || highlighted ? Color.white : KP.fg) : (hover || highlighted ? KP.chipStrong : KP.chip))
+            )
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .scaleEffect(highlighted ? 0.95 : hover ? 1.04 : 1)
         }
@@ -788,7 +791,7 @@ private struct ExclusionChipButton: View {
             .foregroundStyle(selected ? KP.ink : KP.fg80)
             .padding(.horizontal, 14)
             .frame(height: 34)
-            .kpPillGlass(selected: selected)
+            .background(Capsule().fill(selected ? KP.fg : hover ? KP.chipStrong : KP.chip))
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

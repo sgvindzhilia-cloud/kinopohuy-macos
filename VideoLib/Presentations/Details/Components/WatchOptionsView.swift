@@ -35,7 +35,7 @@ struct WatchOptionsView: View {
                         .foregroundStyle(KP.fg38)
                         .kpGutter()
                     ScrollView(.horizontal) {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 8) {
                             ForEach(actings) { acting in
                                 KPPill(
                                     title: acting.name,
@@ -63,7 +63,7 @@ struct WatchOptionsView: View {
 
                 if let seasons = store.seasons, seasons.count > 1 {
                     ScrollView(.horizontal) {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 8) {
                             ForEach(seasons) { season in
                                 KPPill(title: season.name.first?.isNumber == true ? "\(season.name) сезон" : season.name, selected: season == store.selectedSeason) {
                                     if season != store.selectedSeason {

@@ -125,7 +125,7 @@ struct PickForMeView: View {
     }
 
     private var chips: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 8) {
             Text(verbatim: store.chips.isEmpty ? "Без пожеланий" : "Понял так:")
                 .font(KP.font(12.5, .semibold))
                 .foregroundStyle(KP.fg55)
@@ -147,7 +147,7 @@ struct PickForMeView: View {
                             .foregroundStyle(KP.fg)
                             .padding(.horizontal, 10)
                             .frame(height: 26)
-                            .kpPillGlass()
+                            .background(Capsule().fill(KP.chip))
                             .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
@@ -196,7 +196,7 @@ struct PickForMeView: View {
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(KP.fg80)
                 .frame(width: 26, height: 26)
-                .kpPillGlass(in: Circle())
+                .background(Circle().fill(KP.chip))
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
@@ -300,7 +300,7 @@ struct PickForMeView: View {
                     KPReasonLine(text: main.reason.long)
                 }
                 if !title.recRatings.isEmpty {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 6) {
                         ForEach(Array(title.recRatings.enumerated()), id: \.offset) { _, rating in
                             KPRatingChip(source: rating.source, value: rating.value)
                         }
@@ -315,7 +315,7 @@ struct PickForMeView: View {
 
                 Spacer(minLength: 2)
 
-                HStack(spacing: 4) {
+                HStack(spacing: 8) {
                     Button {
                         store.send(.watch(main.titleId))
                     } label: {
@@ -343,7 +343,7 @@ struct PickForMeView: View {
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(KP.fg80)
                             .frame(width: 30, height: 30)
-                            .kpPillGlass(in: Circle())
+                            .background(Circle().fill(KP.chip))
                     }
                     .menuStyle(.button)
                     .buttonStyle(.plain)
@@ -420,7 +420,7 @@ struct PickForMeView: View {
     }
 
     private func questionView(_ question: ClarifyingQuestion) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 10) {
             Text(verbatim: question.text)
                 .font(KP.font(13.5, .semibold))
                 .foregroundStyle(KP.fg)
@@ -497,7 +497,7 @@ struct PickForMeView: View {
                         .foregroundStyle(KP.fg80)
                         .padding(.horizontal, 10)
                         .frame(height: 26)
-                        .kpPillGlass()
+                        .background(Capsule().fill(KP.chip))
                 }
                 .menuStyle(.button)
                 .buttonStyle(.plain)

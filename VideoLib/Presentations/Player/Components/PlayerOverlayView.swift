@@ -108,7 +108,7 @@ struct PlayerOverlayView: View {
     // MARK: - Top
 
     private var topBar: some View {
-        HStack(alignment: .center, spacing: 4) {
+        HStack(alignment: .center, spacing: 12) {
             Button {
                 Windows.player.window?.performClose(nil)
             } label: {
@@ -148,7 +148,7 @@ struct PlayerOverlayView: View {
             }
             .padding(.horizontal, 8)
             .frame(height: metrics.playerTransport)
-            .kpPillGlass()
+            .kpGlass()
 
             Spacer()
 
@@ -173,7 +173,7 @@ struct PlayerOverlayView: View {
             .padding(.leading, 16)
             .padding(.trailing, 8)
             .frame(height: metrics.playerTransport)
-            .kpPillGlass()
+            .kpGlass()
         }
         .padding(.top, 20)
         .padding(.leading, isFullScreen ? KP.gutter : 92) // the traffic lights (in a window)
@@ -259,14 +259,14 @@ struct PlayerOverlayView: View {
                 }
                 .padding(.horizontal, 8)
                 .frame(height: metrics.playerTransport)
-                .kpPillGlass()
+                .kpGlass()
             }
 
             SeekBarView()
 
             HStack(spacing: 10) {
-                KPGlassGroup {
-                    HStack(spacing: 4) {
+                KPGlassGroup(spacing: 10) {
+                    HStack(spacing: 10) {
                         if store.synopsis != nil || !store.facts.isEmpty {
                             Button(store.isSeries ? "О сериале" : "О фильме") {
                                 toggle(.info)
@@ -305,7 +305,7 @@ struct PlayerOverlayView: View {
 
                 Spacer(minLength: 12)
 
-                PlayerClock(left: max(0, store.duration - store.currentTime), rate: rate, height: metrics.playerTransport, size: metrics.compact ? 12.5 : 13)
+                PlayerClock(left: max(0, store.duration - store.currentTime), rate: rate, size: metrics.compact ? 12.5 : 13)
             }
         }
         .padding(.horizontal, KP.gutter)
@@ -528,7 +528,7 @@ struct PlayerOverlayView: View {
 
             if seasons.count > 1 {
                 ScrollView(.horizontal) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 8) {
                         ForEach(seasons) { item in
                             KPPill(title: item.name.first?.isNumber == true ? "\(item.name) сезон" : item.name, selected: item == season) {
                                 withAnimation(.snappy) { panelSeason = item }
@@ -542,7 +542,7 @@ struct PlayerOverlayView: View {
             if let season {
                 ScrollViewReader { proxy in
                     ScrollView(.horizontal) {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 8) {
                             ForEach(season.episodes) { episode in
                                 let current = season == store.season && episode == store.episode
                                 // Watched ones are greyed with a tick, as on the TV.
@@ -599,8 +599,6 @@ private struct PlayerClock: View {
     /// Seconds still to go.
     let left: Double
     let rate: Float
-    /// As tall as the buttons beside it.
-    let height: CGFloat
     let size: CGFloat
 
     private static let formatter: DateFormatter = {
@@ -622,9 +620,6 @@ private struct PlayerClock: View {
                 }
             }
             .font(KP.font(size, .semibold).monospacedDigit())
-            .padding(.horizontal, 14)
-            .frame(height: height)
-            .kpPillGlass()
         }
     }
 }

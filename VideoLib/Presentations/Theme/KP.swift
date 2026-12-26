@@ -78,8 +78,7 @@ struct KPPrimaryButtonStyle: ButtonStyle {
                 .fixedSize(horizontal: true, vertical: false) // the capsule grows with its label, never truncates it
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
-                .contentShape(Capsule())
-                .kpPillGlass(selected: true, interactive: true)
+                .background(Capsule().fill(hover ? Color.white : KP.fg))
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -103,8 +102,8 @@ struct KPSheetButtonStyle: ButtonStyle {
                 .foregroundStyle(primary ? KP.ink : KP.fg)
                 .lineLimit(1)
                 .frame(width: width, height: 34)
+                .background(Capsule().fill(primary ? (hover && on ? Color.white : KP.fg) : (hover && on ? KP.chipStrong : KP.chip)))
                 .contentShape(Capsule())
-                .kpPillGlass(selected: primary, interactive: on)
                 .opacity(on ? 1 : 0.38)
                 .scaleEffect(configuration.isPressed && on ? 0.97 : 1)
                 .animation(.easeOut(duration: 0.15), value: hover)
@@ -139,7 +138,7 @@ struct KPSecondaryButtonStyle: ButtonStyle {
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
                 .contentShape(Capsule())
-                .kpPillGlass(interactive: true)
+                .kpGlass(in: Capsule(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -199,7 +198,9 @@ struct KPPill: View {
                 .foregroundStyle(selected ? KP.ink : dimmed ? KP.fg38 : KP.fg)
                 .padding(.horizontal, metrics.pillPaddingH)
                 .padding(.vertical, metrics.pillPaddingV)
-                .kpPillGlass(selected: selected, interactive: true)
+                .background {
+                    Capsule().fill(selected ? KP.fg : hover ? KP.chipStrong : KP.chip)
+                }
                 .overlay(alignment: .bottom) {
                     if let progress, progress > 0, !selected {
                         GeometryReader { proxy in
@@ -232,7 +233,7 @@ struct KPHoverable<Content: View>: View {
 
 // MARK: - Small pieces
 
-/// A small glass capsule over a poster or in a line of facts («IMDb 7.8», «16+», «Сериал»).
+/// A small rounded label over a poster or in a line of facts («IMDb 7.8», «16+», «Сериал»).
 struct KPBadge: View {
     let text: String
     var color: Color = .black.opacity(0.62)
@@ -243,9 +244,9 @@ struct KPBadge: View {
             .font(KP.font(11, .semibold))
             .foregroundStyle(foreground)
             .lineLimit(1)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3.5)
-            .kpGlass(in: Capsule(), tint: color.opacity(0.3), clear: true)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 3)
+            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(color))
     }
 }
 
@@ -264,7 +265,7 @@ struct KPRatingChip: View {
         .font(KP.font(metrics.facts - 0.5, .semibold))
         .padding(.horizontal, 9)
         .padding(.vertical, 4)
-        .kpPillGlass()
+        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(KP.chip))
     }
 }
 

@@ -110,7 +110,7 @@ struct WatchingLaterView: View {
     /// (pressed again, off). They wrap onto a second line in a narrow window.
     private var filters: some View {
         let movies = store.movies.data ?? []
-        return FlowLayout(spacing: 4) {
+        return FlowLayout(spacing: 8) {
             ForEach(WatchingLaterFeature.Filter.allCases) { filter in
                 KPPill(
                     title: filter.title,
@@ -192,7 +192,7 @@ private struct AbandonedActions: View {
     let setAside: () -> Void
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 6) {
             SmallAction(title: TitleAction.dropped.title, symbol: "xmark", help: TitleAction.dropped.help, action: drop)
             SmallAction(title: TitleAction.continueHidden.title, symbol: nil, help: TitleAction.continueHidden.help, action: setAside)
         }
@@ -220,7 +220,7 @@ private struct SmallAction: View {
             .lineLimit(1)
             .padding(.horizontal, 9)
             .frame(height: 24)
-            .kpPillGlass()
+            .background(Capsule().fill(hover ? KP.chipStrong : KP.chip))
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

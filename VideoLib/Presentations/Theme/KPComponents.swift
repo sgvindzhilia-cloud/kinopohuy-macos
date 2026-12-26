@@ -411,10 +411,8 @@ struct KPHero<Art: View, Actions: View>: View {
                             .transition(.opacity)
                         } else {
                             HStack(spacing: 10) {
-                                HStack(spacing: 4) {
-                                    ForEach(Array(ratings.enumerated()), id: \.offset) { _, rating in
-                                        KPRatingChip(source: rating.source, value: rating.value)
-                                    }
+                                ForEach(Array(ratings.enumerated()), id: \.offset) { _, rating in
+                                    KPRatingChip(source: rating.source, value: rating.value)
                                 }
                                 if !facts.isEmpty {
                                     Text(verbatim: facts.joined(separator: "  ·  "))
@@ -456,7 +454,7 @@ struct KPHero<Art: View, Actions: View>: View {
                     }
                 }
                 // At its own width: the text column's 700 pt mustn't wrap a long «Смотреть · 1 сезон, 1 серия».
-                HStack(spacing: 4) {
+                HStack(spacing: 12) {
                     actions()
                 }
                 .lineLimit(1)
@@ -650,7 +648,7 @@ struct KPScreenHeader<Trailing: View>: View {
                 }
             }
             Spacer(minLength: 16)
-            HStack(spacing: 4) {
+            HStack(spacing: 10) {
                 trailing()
             }
         }

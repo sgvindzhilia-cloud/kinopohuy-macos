@@ -179,7 +179,7 @@ struct RecCardMarkOverlay: View {
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(KP.fg)
                         .frame(width: 38, height: 38)
-                        .kpPillGlass(in: Circle())
+                        .background(Circle().fill(KP.chipStrong))
                         .contentTransition(.symbolEffect(.replace))
                         .allowsHitTesting(false)
 
@@ -197,7 +197,7 @@ struct RecCardMarkOverlay: View {
                                 .font(KP.font(11.5, .medium))
                                 .foregroundStyle(KP.fg55)
                                 .allowsHitTesting(false)
-                            HStack(spacing: 4) {
+                            HStack(spacing: 6) {
                                 ForEach(TasteLevel.allCases, id: \.self) { level in
                                     Button {
                                         marks.rate(level, titleId)

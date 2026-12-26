@@ -33,7 +33,7 @@ struct CategoriesTypeView: View {
                 .buttonStyle(.plain)
             }
 
-            FlowLayout(spacing: 4) {
+            FlowLayout(spacing: 8) {
                 ForEach(type.genres) { genre in
                     GenreChip(genre: genre)
                 }
@@ -95,7 +95,7 @@ private struct GenreChip: View {
                 .foregroundStyle(hover ? KP.ink : KP.fg80)
                 .padding(.horizontal, metrics.pillPaddingH)
                 .padding(.vertical, metrics.pillPaddingV)
-                .kpPillGlass(selected: hover)
+                .background(Capsule().fill(hover ? KP.fg : KP.chip))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

@@ -1,16 +1,5 @@
 import SwiftUI
 
-extension View {
-    /// A pill's or a button's ground: clear Liquid Glass; the chosen one and the main action in white glass, for dark text.
-    func kpPillGlass(selected: Bool = false, interactive: Bool = false) -> some View {
-        kpPillGlass(in: Capsule(), selected: selected, interactive: interactive)
-    }
-
-    func kpPillGlass<S: Shape>(in shape: S, selected: Bool = false, interactive: Bool = false) -> some View {
-        kpGlass(in: shape, interactive: interactive, tint: selected ? Color.white.opacity(0.88) : nil, clear: !selected)
-    }
-}
-
 extension Image {
     /// An icon from Hugeicons (hugeicons.com, the free MIT set), kept in the asset catalog as «hi.» and the name of the
     /// SF Symbol it stands for. It's a custom symbol, so it follows the font's size and the symbol transitions.
@@ -27,13 +16,10 @@ extension View {
         kpGlass(in: Capsule(), interactive: interactive, tint: tint)
     }
 
-    /// clear: the airy glass, which bends what's behind it at the edges and hardly frosts it: every pill and button. The
-    /// regular, frosted one is for what's read at length (the sidebar, the player's panels).
     @ViewBuilder
-    func kpGlass<S: Shape>(in shape: S, interactive: Bool = false, tint: Color? = nil, clear: Bool = false) -> some View {
+    func kpGlass<S: Shape>(in shape: S, interactive: Bool = false, tint: Color? = nil) -> some View {
         if #available(macOS 26.0, *) {
-            let glass = (clear ? Glass.clear : Glass.regular).tint(tint)
-            glassEffect(interactive ? glass.interactive() : glass, in: shape)
+            glassEffect(interactive ? Glass.regular.tint(tint).interactive() : Glass.regular.tint(tint), in: shape)
         } else {
             background {
                 ZStack {
@@ -51,7 +37,7 @@ extension View {
     @ViewBuilder
     func kpIconSurface(filled: Bool, hover: Bool) -> some View {
         if filled {
-            kpPillGlass(in: Circle(), interactive: true)
+            kpGlass(in: Circle(), interactive: true)
         } else {
             background(Circle().fill(hover ? KP.chip : Color.clear))
         }
@@ -60,7 +46,7 @@ extension View {
 
 /// Glass shapes inside blend into each other and morph when they appear or move (macOS 26 and later).
 struct KPGlassGroup<Content: View>: View {
-    var spacing: CGFloat = 0
+    var spacing: CGFloat = 12
     @ViewBuilder var content: () -> Content
 
     var body: some View {
@@ -90,7 +76,7 @@ struct KPGlassIconButtonStyle: ButtonStyle {
                 .foregroundStyle(KP.fg)
                 .frame(width: diameter, height: diameter)
                 .contentShape(Circle())
-                .kpPillGlass(in: Circle(), interactive: true)
+                .kpGlass(in: Circle(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.9 : hover ? 1.06 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -120,7 +106,7 @@ struct KPGlassButtonStyle: ButtonStyle {
                 .padding(.horizontal, metrics.compact ? 12 : 14)
                 .frame(height: height ?? metrics.playerTransport)
                 .contentShape(Capsule())
-                .kpPillGlass(interactive: true)
+                .kpGlass(in: Capsule(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.95 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)

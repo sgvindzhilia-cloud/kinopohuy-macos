@@ -35,7 +35,7 @@ struct CommentView: View {
 
                 CommentTextView(text: comment.text)
 
-                HStack(alignment: .center, spacing: 4) {
+                HStack(alignment: .center, spacing: 8) {
                     CommentLikeButton(comment: comment)
 
                     CommentReplyButton(commentId: comment.commentId)
@@ -50,7 +50,7 @@ struct CommentView: View {
                                 .frame(height: 30)
                                 .padding(.horizontal, 14)
                                 .contentShape(.capsule)
-                                .kpPillGlass()
+                                .background(Capsule().fill(KP.chip))
                         }
                         .buttonStyle(.plain)
                     }
@@ -67,7 +67,7 @@ struct CommentView: View {
                                 .frame(height: 30)
                                 .padding(.horizontal, 14)
                                 .contentShape(.capsule)
-                                .kpPillGlass()
+                                .background(Capsule().fill(KP.chip))
                         }
                         .buttonStyle(.plain)
                     }
@@ -144,7 +144,7 @@ private struct CommentLikeButton: View {
             }
             .frame(height: 30)
             .padding(.horizontal, 14)
-            .kpPillGlass()
+            .background(Capsule().fill(comment.isLiked ? KP.sun.opacity(0.16) : KP.chip))
         }
         .buttonStyle(.plain)
         .disabled(comment.selfComment)
@@ -216,7 +216,7 @@ private struct CommentReplyButton: View {
             .frame(height: 30)
             .padding(.horizontal, 14)
             .contentShape(.capsule)
-            .kpPillGlass()
+            .background(Capsule().fill(KP.chip))
         }
         .buttonStyle(.plain)
     }

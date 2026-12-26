@@ -78,12 +78,12 @@ struct DetailsComponentView: View {
                 // side in the row for a moment.
                 ZStack(alignment: .leading) {
                     if let details {
-                        HStack(spacing: 4) { actions(details) }
+                        HStack(spacing: 12) { actions(details) }
                             .animation(.smooth(duration: 0.3), value: store.selection?.resumePosition != nil)
                             .animation(.smooth(duration: 0.3), value: store.isBookmarked)
                             .transition(.opacity)
                     } else {
-                        HStack(spacing: 4) { DetailsActionsPlaceholder() }
+                        HStack(spacing: 12) { DetailsActionsPlaceholder() }
                             .transition(.opacity)
                     }
                 }
@@ -360,7 +360,7 @@ struct DetailsComponentView: View {
             .foregroundStyle(KP.fg55)
             .padding(.horizontal, metrics.controlPadding)
             .frame(height: metrics.control)
-            .kpPillGlass()
+            .background(Capsule().fill(KP.chip))
         }
 
         if store.trailer != nil || store.trailerSearching {
@@ -496,7 +496,7 @@ struct DetailsComponentView: View {
                     }
                     if details.imdbRating != nil || details.kpRating != nil || details.waRating != nil {
                         FactRow(label: "Оценки") {
-                            HStack(spacing: 4) {
+                            HStack(spacing: 8) {
                                 if let r = details.imdbRating { RatingLink(source: "IMDb", rating: r) }
                                 if let r = details.kpRating { RatingLink(source: "КиноПоиск", rating: r) }
                                 if let r = details.waRating { RatingLink(source: "World Art", rating: r) }
@@ -692,7 +692,7 @@ private struct ChipLinks<T: Named>: View {
     let items: [T]
 
     var body: some View {
-        FlowLayout(spacing: 4) {
+        FlowLayout(spacing: 6) {
             ForEach(items) { item in
                 ChipLink(item: item)
             }
@@ -719,7 +719,7 @@ private struct ChipLink<T: Named>: View {
                 .lineLimit(1)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .kpPillGlass()
+                .background(Capsule().fill(hover ? KP.chipStrong : KP.chip))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -743,7 +743,7 @@ private struct RatingLink: View {
             .font(KP.font(metrics.compact ? 12.5 : 13, .semibold))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .kpPillGlass()
+            .background(Capsule().fill(KP.chip))
         }
         .buttonStyle(.plain)
         .help("Голосов: \(rating.votesCount)")
@@ -785,7 +785,7 @@ private struct CriticChips: View {
         .font(KP.font(metrics.compact ? 12.5 : 13, .semibold))
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
-        .kpPillGlass()
+        .background(Capsule().fill(KP.chip))
     }
 }
 
@@ -859,7 +859,7 @@ private struct FranchiseRow: View {
                 .font(KP.font(12, .bold))
                 .foregroundStyle(part.current ? KP.ink : KP.fg70)
                 .frame(width: 24, height: 24)
-                .kpPillGlass(in: Circle(), selected: part.current)
+                .background(Circle().fill(part.current ? KP.fg : KP.chip))
             Text(verbatim: part.name)
                 .font(KP.font(14, part.current ? .bold : .medium))
                 .foregroundStyle(part.current || hover ? KP.fg : KP.fg80)
