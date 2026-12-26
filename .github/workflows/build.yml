@@ -1,0 +1,25 @@
+name: Build
+on:
+  push:
+    branches: [apple-glass]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Build
+        run: DERIVED="$RUNNER_TEMP/kp" ./build-mac.sh --no-launch
+      - name: Pack
+        run: ditto -c -k --sequesterRsrc --keepParent "/Applications/КиноПохуй.app" KinoPohuy.app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KinoPohuy
+          path: KinoPohuy.app.zip
+      - name: Compiler errors
+        if: failure()
+        run: grep -E "error:" "$RUNNER_TEMP/kp.log" | sort -u | head -50 || true
