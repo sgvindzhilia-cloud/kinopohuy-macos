@@ -81,7 +81,7 @@ struct RecommendationsSettings: View {
                 let chips = profile.map { TasteSummary.chips($0, limit: 10) } ?? []
                 if chips.isEmpty {
                     HStack(spacing: 10) {
-                        Image(systemName: "sparkles")
+                        Image(hi: "sparkles")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(KP.sun)
                         Text(verbatim: profile == nil ? "Собираем…" : "Пока мало данных: смотрите, отмечайте «Нравится» — и здесь появится ваш вкус")
@@ -116,7 +116,7 @@ struct RecommendationsSettings: View {
                         Label {
                             Text(verbatim: "Уточнить вкус")
                         } icon: {
-                            Image(systemName: "hand.thumbsup")
+                            Image(hi: "hand.thumbsup")
                         }
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
@@ -128,7 +128,7 @@ struct RecommendationsSettings: View {
                         Label {
                             Text(verbatim: "Импорт оценок…")
                         } icon: {
-                            Image(systemName: "square.and.arrow.down")
+                            Image(hi: "square.and.arrow.down")
                         }
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
@@ -140,7 +140,7 @@ struct RecommendationsSettings: View {
                         Label {
                             Text(verbatim: "Экспорт…")
                         } icon: {
-                            Image(systemName: "square.and.arrow.up")
+                            Image(hi: "square.and.arrow.up")
                         }
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))

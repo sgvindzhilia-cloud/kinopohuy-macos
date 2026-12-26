@@ -102,7 +102,7 @@ struct FormatButtonView: View {
             }
         } label: {
             if let icon {
-                Image(systemName: icon)
+                Image(hi: icon)
                     .font(.title2)
                     .frame(height: 28)
                     .padding(.horizontal, 16)

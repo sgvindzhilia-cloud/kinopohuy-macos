@@ -95,7 +95,7 @@ struct LicensesView: View {
                         showLicense.toggle()
                     }
                 } label: {
-                    Label(showLicense ? String(localized: "key.license.hide") : String(localized: "key.license.show"), systemImage: showLicense ? "chevron.up" : "chevron.down")
+                    Label(showLicense ? String(localized: "key.license.hide") : String(localized: "key.license.show"), image: "hi." + (showLicense ? "chevron.up" : "chevron.down"))
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)

@@ -29,7 +29,7 @@ struct SignUpSheetView: View {
             if store.status.isLoading {
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.crop.circle.badge.plus")
+                        Image(hi: "person.crop.circle.badge.plus")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -58,7 +58,7 @@ struct SignUpSheetView: View {
             } else {
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.crop.circle.badge.plus")
+                        Image(hi: "person.crop.circle.badge.plus")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -149,7 +149,7 @@ struct SignUpSheetView: View {
                                     }
 
                                     if !passwordIsEmpty {
-                                        Image(systemName: "eye")
+                                        Image(hi: "eye")
                                             .foregroundStyle(Color.accentColor.opacity(showPassword ? 0.5 : 1))
                                             .simultaneousGesture(
                                                 DragGesture(minimumDistance: 0)
@@ -219,7 +219,7 @@ struct SignUpSheetView: View {
                                     }
 
                                     if !confirmPasswordIsEmpty {
-                                        Image(systemName: "eye")
+                                        Image(hi: "eye")
                                             .foregroundStyle(Color.accentColor.opacity(showConfirmPassword ? 0.5 : 1))
                                             .simultaneousGesture(
                                                 DragGesture(minimumDistance: 0)

@@ -74,7 +74,7 @@ struct FitVerdictView: View {
     private func content(_ verdict: FitVerdict) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             HStack(spacing: 6) {
-                Image(systemName: symbol(verdict.level))
+                Image(hi: symbol(verdict.level))
                     .font(.system(size: 12, weight: .bold))
                 Text(verbatim: levelText(verdict.level))
                     .font(KP.font(13, .bold))

@@ -79,7 +79,6 @@ struct KPPrimaryButtonStyle: ButtonStyle {
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
                 .background(Capsule().fill(hover ? Color.white : KP.fg))
-                .shadow(color: .white.opacity(hover ? 0.2 : 0), radius: 16)
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)

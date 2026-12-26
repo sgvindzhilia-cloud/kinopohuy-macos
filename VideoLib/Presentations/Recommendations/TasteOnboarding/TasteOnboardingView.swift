@@ -288,7 +288,7 @@ struct TasteOnboardingView: View {
                 // A title known only from a list card may have no picture: its name on a quiet tile instead.
                 LinearGradient(colors: [KP.surfaceHigh, KP.surface], startPoint: .top, endPoint: .bottom)
                 VStack(spacing: 10) {
-                    Image(systemName: "film")
+                    Image(hi: "film")
                         .font(.system(size: 28, weight: .medium))
                         .foregroundStyle(KP.fg38)
                     Text(verbatim: title.name)
@@ -310,7 +310,7 @@ struct TasteOnboardingView: View {
                         Label {
                             Text(verbatim: "Было: \(previous.title.lowercased())")
                         } icon: {
-                            Image(systemName: previous.activeSymbol)
+                            Image(hi: previous.activeSymbol)
                         }
                         .font(KP.font(11.5, .semibold))
                         .foregroundStyle(KP.fg)
@@ -320,7 +320,6 @@ struct TasteOnboardingView: View {
                         .padding(8)
                     }
                 }
-                .shadow(color: .black.opacity(0.55), radius: 24, y: 14)
 
             VStack(spacing: 4) {
                 Text(verbatim: title.name)
@@ -456,7 +455,7 @@ struct TasteOnboardingView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 8)
 
-            Image(systemName: "eye.slash")
+            Image(hi: "eye.slash")
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(KP.sun)
                 .frame(width: 58, height: 58)
@@ -517,7 +516,7 @@ struct TasteOnboardingView: View {
         VStack(spacing: 0) {
             Spacer()
 
-            Image(systemName: "checkmark")
+            Image(hi: "checkmark")
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(KP.ink)
                 .frame(width: 64, height: 64)
@@ -634,11 +633,11 @@ private struct TasteBubble: View {
         Button(action: toggle) {
             HStack(spacing: 6) {
                 if bubble.state == .liked {
-                    Image(systemName: "checkmark")
+                    Image(hi: "checkmark")
                         .font(.system(size: size - 4, weight: .heavy))
                         .transition(.scale.combined(with: .opacity))
                 } else if bubble.state == .notForMe {
-                    Image(systemName: "nosign")
+                    Image(hi: "nosign")
                         .font(.system(size: size - 3, weight: .semibold))
                         .transition(.scale.combined(with: .opacity))
                 }
@@ -685,10 +684,9 @@ private struct InterestPoster: View {
                     }
                     .overlay(alignment: .topTrailing) {
                         if picked {
-                            Image(systemName: "checkmark.circle.fill")
+                            Image(hi: "checkmark.circle.fill")
                                 .font(.system(size: 20, weight: .semibold))
-                                .symbolRenderingMode(.palette)
-                                .foregroundStyle(KP.ink, KP.fg)
+                                .foregroundStyle(KP.fg)
                                 .padding(5)
                                 .transition(.scale.combined(with: .opacity))
                         }
@@ -748,7 +746,7 @@ private struct ChoiceButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                Image(systemName: highlighted ? symbol + ".fill" : symbol)
+                Image(hi: highlighted ? symbol + ".fill" : symbol)
                     .font(.system(size: 18, weight: .semibold))
                     .contentTransition(.symbolEffect(.replace))
                 Text(verbatim: title)
@@ -784,7 +782,7 @@ private struct ExclusionChipButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Image(systemName: selected ? "nosign" : "plus")
+                Image(hi: selected ? "nosign" : "plus")
                     .font(.system(size: 11, weight: .bold))
                     .contentTransition(.symbolEffect(.replace))
                 Text(verbatim: title)
@@ -815,7 +813,7 @@ private struct QuietButton: View {
         Button(action: action) {
             HStack(spacing: 4) {
                 if let symbol {
-                    Image(systemName: symbol).font(.system(size: 11, weight: .bold))
+                    Image(hi: symbol).font(.system(size: 11, weight: .bold))
                 }
                 Text(verbatim: title)
             }

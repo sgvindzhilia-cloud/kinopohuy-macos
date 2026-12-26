@@ -44,7 +44,7 @@ struct CommentView: View {
                         Button {
                             store.send(.reportTapped(comment))
                         } label: {
-                            Image(systemName: "exclamationmark.bubble.fill")
+                            Image(hi: "exclamationmark.bubble.fill")
                                 .foregroundStyle(KP.fg55)
                                 .font(.system(size: 13, weight: .semibold))
                                 .frame(height: 30)
@@ -61,7 +61,7 @@ struct CommentView: View {
                         Button {
                             store.send(.deleteTapped(comment))
                         } label: {
-                            Image(systemName: "trash")
+                            Image(hi: "trash")
                                 .foregroundStyle(KP.fg55)
                                 .font(.system(size: 13, weight: .semibold))
                                 .frame(height: 30)
@@ -125,12 +125,12 @@ private struct CommentLikeButton: View {
         } label: {
             HStack(alignment: .center, spacing: 8) {
                 if comment.isLiked {
-                    Image(systemName: "hand.thumbsup.fill")
+                    Image(hi: "hand.thumbsup.fill")
                         .foregroundStyle(KP.sun)
                         .font(.system(size: 13, weight: .semibold))
                         .transition(.movingParts.pop(KP.sun))
                 } else {
-                    Image(systemName: "hand.thumbsup")
+                    Image(hi: "hand.thumbsup")
                         .foregroundStyle(KP.fg55)
                         .font(.system(size: 13, weight: .semibold))
                 }
@@ -206,7 +206,7 @@ private struct CommentReplyButton: View {
         } label: {
             Group {
                 if store.reply == commentId {
-                    Image(systemName: "chevron.up")
+                    Image(hi: "chevron.up")
                 } else {
                     Text(verbatim: "Ответить")
                 }

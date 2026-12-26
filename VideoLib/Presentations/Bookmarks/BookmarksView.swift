@@ -15,7 +15,7 @@ struct BookmarksView: View {
                     Button {
                         store.send(.createTapped)
                     } label: {
-                        Label("Новая папка", systemImage: "plus")
+                        Label("Новая папка", image: "hi.plus")
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .keyboardShortcut("n", modifiers: .command)
@@ -131,7 +131,7 @@ struct BookmarksView: View {
             }
             .pickerStyle(.inline)
         } label: {
-            Label("Фильтры", systemImage: "line.3.horizontal.decrease")
+            Label("Фильтры", image: "hi.line.3.horizontal.decrease")
         }
         .menuStyle(.button)
         .buttonStyle(KPSecondaryButtonStyle(size: 13))

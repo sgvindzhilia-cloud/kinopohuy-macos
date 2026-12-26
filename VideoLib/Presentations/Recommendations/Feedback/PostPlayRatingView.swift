@@ -79,7 +79,7 @@ struct PostPlayRatingView: View {
                     rate(level, titleId: titleId)
                 } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: level.symbol)
+                        Image(hi: level.symbol)
                         Text(verbatim: level.title)
                     }
                 }
@@ -132,7 +132,7 @@ struct PostPlayRatingView: View {
 
     private func thanked(_ level: TasteLevel) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: level.activeSymbol)
+            Image(hi: level.activeSymbol)
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(KP.sun)
             Text(verbatim: "Спасибо — учтём")

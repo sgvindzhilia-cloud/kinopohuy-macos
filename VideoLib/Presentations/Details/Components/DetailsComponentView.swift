@@ -317,7 +317,7 @@ struct DetailsComponentView: View {
                     if pendingPlay, !pendingStartOver {
                         ProgressView().controlSize(.small).tint(KP.ink)
                     } else {
-                        Image(systemName: "play.fill")
+                        Image(hi: "play.fill")
                     }
                     Text(verbatim: playTitle)
                         .truncationMode(.middle)
@@ -336,7 +336,7 @@ struct DetailsComponentView: View {
                 } label: {
                     HStack(spacing: 8) {
                         ZStack {
-                            Image(systemName: "arrow.counterclockwise").opacity(pendingPlay && pendingStartOver ? 0 : 1)
+                            Image(hi: "arrow.counterclockwise").opacity(pendingPlay && pendingStartOver ? 0 : 1)
                             if pendingPlay, pendingStartOver {
                                 ProgressView().controlSize(.mini)
                             }
@@ -354,7 +354,7 @@ struct DetailsComponentView: View {
             Label {
                 Text(verbatim: details.comingSoon ? soon : "Пока недоступно")
             } icon: {
-                Image(systemName: details.comingSoon ? "clock" : "network.slash")
+                Image(hi: details.comingSoon ? "clock" : "network.slash")
             }
             .font(KP.font(metrics.controlFont, .semibold))
             .foregroundStyle(KP.fg55)
@@ -369,7 +369,7 @@ struct DetailsComponentView: View {
             } label: {
                 HStack(spacing: 8) {
                     ZStack {
-                        Image(systemName: "film").opacity(store.trailer == nil ? 0 : 1)
+                        Image(hi: "film").opacity(store.trailer == nil ? 0 : 1)
                         if store.trailer == nil {
                             ProgressView().controlSize(.mini)
                         }
@@ -393,7 +393,7 @@ struct DetailsComponentView: View {
                 Label {
                     Text(verbatim: bookmarked ? "В закладках" : "В закладки")
                 } icon: {
-                    Image(systemName: bookmarked ? "bookmark.fill" : "bookmark")
+                    Image(hi: bookmarked ? "bookmark.fill" : "bookmark")
                 }
                 .contentTransition(.opacity)
             }
@@ -405,7 +405,7 @@ struct DetailsComponentView: View {
             Button {
                 store.send(.downloadTapped)
             } label: {
-                Image(systemName: "arrow.down.circle")
+                Image(hi: "arrow.down.circle")
             }
             .buttonStyle(KPIconButtonStyle())
             .help("Скачать")
@@ -415,7 +415,7 @@ struct DetailsComponentView: View {
             Button {
                 store.send(.openExternalPlayerTapped)
             } label: {
-                Image(systemName: "arrow.up.forward.app")
+                Image(hi: "arrow.up.forward.app")
             }
             .buttonStyle(KPIconButtonStyle())
             .help("Открыть во внешнем плеере")
@@ -425,7 +425,7 @@ struct DetailsComponentView: View {
             store.send(.push(.comments(details)))
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "bubble.left.and.bubble.right")
+                Image(hi: "bubble.left.and.bubble.right")
                 if details.commentsCount > 0 {
                     Text(verbatim: "\(details.commentsCount)")
                         .font(KP.font(metrics.controlFont, .semibold))
@@ -444,7 +444,7 @@ struct DetailsComponentView: View {
         #endif
 
         ShareLink(item: mirror.appending(path: store.id, directoryHint: .notDirectory)) {
-            Image(systemName: "square.and.arrow.up")
+            Image(hi: "square.and.arrow.up")
         }
         .buttonStyle(KPIconButtonStyle())
         .help("Поделиться")
@@ -634,7 +634,7 @@ private struct PersonCircle: View {
                             .font(KP.font(metrics.personPhoto * 0.3, .bold))
                             .foregroundStyle(KP.fg38)
                     } else {
-                        Image(systemName: "person.fill")
+                        Image(hi: "person.fill")
                             .font(.system(size: 30))
                             .foregroundStyle(KP.fg38)
                     }
@@ -804,7 +804,7 @@ private struct SiteRating: View {
             HStack(spacing: 2) {
                 ForEach(1 ... 10, id: \.self) { star in
                     let lit = hover.map { star <= $0 } ?? (Float(star) <= rating.rounded())
-                    Image(systemName: "star.fill")
+                    Image(hi: "star.fill")
                         .font(.system(size: 13))
                         .foregroundStyle(lit ? (hover != nil ? KP.sun : KP.fg80) : KP.fg.opacity(0.18))
                         .onHover { inside in
@@ -872,7 +872,7 @@ private struct FranchiseRow: View {
                 KPBadge(text: KP.ratingText(rating), color: KP.ratingColor(rating))
             }
             if !part.current, part.franchiseId != nil {
-                Image(systemName: "chevron.right")
+                Image(hi: "chevron.right")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(KP.fg38)
             }

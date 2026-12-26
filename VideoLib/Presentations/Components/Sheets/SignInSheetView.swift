@@ -22,7 +22,7 @@ struct SignInSheetView: View {
             if store.status.isLoading {
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.circle")
+                        Image(hi: "person.circle")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -51,7 +51,7 @@ struct SignInSheetView: View {
             } else {
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.circle")
+                        Image(hi: "person.circle")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -119,7 +119,7 @@ struct SignInSheetView: View {
                                 }
 
                                 if !passwordIsEmpty {
-                                    Image(systemName: "eye")
+                                    Image(hi: "eye")
                                         .foregroundStyle(Color.accentColor.opacity(showPassword ? 0.5 : 1))
                                         .simultaneousGesture(
                                             DragGesture(minimumDistance: 0)

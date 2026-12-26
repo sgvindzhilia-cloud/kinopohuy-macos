@@ -112,7 +112,7 @@ struct PlayerOverlayView: View {
             Button {
                 Windows.player.window?.performClose(nil)
             } label: {
-                Image(systemName: "xmark")
+                Image(hi: "xmark")
             }
             .buttonStyle(KPGlassIconButtonStyle())
             .help("Закрыть плеер")
@@ -122,7 +122,7 @@ struct PlayerOverlayView: View {
                     Button {
                         store.send(.pictureInPictureTapped)
                     } label: {
-                        Image(systemName: "pip.enter")
+                        Image(hi: "pip.enter")
                     }
                     .buttonStyle(PlainIconStyle())
                     .disabled(store.isPictureInPictureActive || !store.isPictureInPicturePossible)
@@ -140,7 +140,7 @@ struct PlayerOverlayView: View {
                     store.send(.userActivity)
                     Windows.player.window?.toggleFullScreen(nil)
                 } label: {
-                    Image(systemName: isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                    Image(hi: isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
                 }
                 .buttonStyle(PlainIconStyle())
                 .keyboardShortcut("f", modifiers: [])
@@ -163,7 +163,7 @@ struct PlayerOverlayView: View {
                 Button {
                     store.send(.toggleMuteTapped)
                 } label: {
-                    Image(systemName: store.isMuted ? "speaker.slash.fill" : "speaker.wave.3.fill", variableValue: Double(store.volume))
+                    Image(hi: store.isMuted || store.volume <= 0 ? "speaker.slash.fill" : store.volume < 0.5 ? "speaker.wave.1.fill" : "speaker.wave.3.fill")
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .buttonStyle(PlainIconStyle())
@@ -187,7 +187,7 @@ struct PlayerOverlayView: View {
             Button {
                 store.send(.skip(-10), animation: .easeInOut(duration: 0.15))
             } label: {
-                Image(systemName: "gobackward.10")
+                Image(hi: "gobackward.10")
             }
             .buttonStyle(KPGlassIconButtonStyle(diameter: metrics.playerSkip, symbolScale: 0.42))
             .help("Назад на 10 секунд (←)")
@@ -203,7 +203,7 @@ struct PlayerOverlayView: View {
                     } label: {
                         // The triangle's weight sits left of its box: nudged right by ~7% of the glyph so it looks
                         // centred in the circle (a fixed 3 pt was too much at the smaller sizes).
-                        Image(systemName: store.isPlaying ? "pause.fill" : "play.fill")
+                        Image(hi: store.isPlaying ? "pause.fill" : "play.fill")
                             .contentTransition(.symbolEffect(.replace.downUp))
                             .offset(x: store.isPlaying ? 0 : metrics.playerMain * 0.38 * 0.07)
                     }
@@ -217,7 +217,7 @@ struct PlayerOverlayView: View {
             Button {
                 store.send(.skip(10), animation: .easeInOut(duration: 0.15))
             } label: {
-                Image(systemName: "goforward.10")
+                Image(hi: "goforward.10")
             }
             .buttonStyle(KPGlassIconButtonStyle(diameter: metrics.playerSkip, symbolScale: 0.42))
             .help("Вперёд на 10 секунд (→)")
@@ -241,7 +241,6 @@ struct PlayerOverlayView: View {
                         .tracking(-0.5)
                         .foregroundStyle(KP.fg)
                         .lineLimit(1)
-                        .shadow(color: .black.opacity(0.4), radius: 14)
                         .help(store.name)
                 }
 
@@ -284,7 +283,7 @@ struct PlayerOverlayView: View {
                             Button {
                                 store.send(.previousTrackTapped, animation: .easeInOut(duration: 0.15))
                             } label: {
-                                Image(systemName: "backward.end.fill")
+                                Image(hi: "backward.end.fill")
                             }
                             .buttonStyle(KPGlassIconButtonStyle(onPress: lockWhilePressed))
                             .disabled(!store.hasPreviousEpisode)
@@ -294,7 +293,7 @@ struct PlayerOverlayView: View {
                             Button {
                                 store.send(.nextTrackTapped, animation: .easeInOut(duration: 0.15))
                             } label: {
-                                Image(systemName: "forward.end.fill")
+                                Image(hi: "forward.end.fill")
                             }
                             .buttonStyle(KPGlassIconButtonStyle(onPress: lockWhilePressed))
                             .disabled(!store.hasNextEpisode)
@@ -345,7 +344,7 @@ struct PlayerOverlayView: View {
             }
             .pickerStyle(.inline)
         } label: {
-            Image(systemName: store.subtitles == nil ? "captions.bubble" : "captions.bubble.fill")
+            Image(hi: store.subtitles == nil ? "captions.bubble" : "captions.bubble.fill")
         }
         .menuStyle(.button)
         .menuIndicator(.hidden)
@@ -368,7 +367,7 @@ struct PlayerOverlayView: View {
             }
             .pickerStyle(.inline)
         } label: {
-            Image(systemName: "waveform")
+            Image(hi: "waveform")
         }
         .menuStyle(.button)
         .menuIndicator(.hidden)
@@ -380,7 +379,7 @@ struct PlayerOverlayView: View {
     private var settingsMenu: some View {
         Menu {
             if !store.movie.getAvailableQualities().isEmpty {
-                Picker("Качество", systemImage: "4k.tv", selection: Binding {
+                Picker(selection: Binding {
                     store.quality
                 } set: {
                     store.send(.qualitySelected($0))
@@ -388,18 +387,22 @@ struct PlayerOverlayView: View {
                     ForEach(store.movie.getAvailableQualities(), id: \.self) { value in
                         Text(value).tag(value)
                     }
+                } label: {
+                    Label("Качество", image: "hi.4k.tv")
                 }
                 .pickerStyle(.menu)
             }
 
-            Picker("Скорость", systemImage: "gauge.with.needle", selection: $rate) {
+            Picker(selection: $rate) {
                 ForEach(PlayerEngine.rates, id: \.self) { value in
                     Text(verbatim: value == 1 ? "Обычная" : "\(value)×").tag(value)
                 }
+            } label: {
+                Label("Скорость", image: "hi.gauge.with.needle")
             }
             .pickerStyle(.menu)
 
-            Picker("Таймер сна", systemImage: "moon.zzz", selection: Binding {
+            Picker(selection: Binding {
                 store.timer
             } set: {
                 store.send(.timerSelected($0))
@@ -409,21 +412,25 @@ struct PlayerOverlayView: View {
                 ForEach(store.times, id: \.self) { time in
                     Text(verbatim: time == -1 ? "До конца серии" : time >= 3600 ? "1 час" : "\(time / 60) минут").tag(time as Int?)
                 }
+            } label: {
+                Label("Таймер сна", image: "hi.moon.zzz")
             }
             .pickerStyle(.menu)
 
-            Picker("Картинка", systemImage: "arrow.up.left.and.arrow.down.right.rectangle", selection: $videoGravity) {
+            Picker(selection: $videoGravity) {
                 ForEach(VideoGravity.allCases) { videoGravity in
                     Text(videoGravity.localizedKey).tag(videoGravity)
                 }
+            } label: {
+                Label("Картинка", image: "hi.arrow.up.left.and.arrow.down.right.rectangle")
             }
             .pickerStyle(.menu)
 
             Toggle(isOn: $ambientLight) {
-                Label("Подсветка вокруг видео", systemImage: "light.panel")
+                Label("Подсветка вокруг видео", image: "hi.light.panel")
             }
         } label: {
-            Image(systemName: "gauge.with.needle")
+            Image(hi: "gauge.with.needle")
         }
         .menuStyle(.button)
         .menuIndicator(.hidden)
@@ -472,7 +479,7 @@ struct PlayerOverlayView: View {
                 Button {
                     closePanel()
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(hi: "xmark")
                 }
                 .buttonStyle(KPGlassIconButtonStyle(diameter: 28))
                 .keyboardShortcut(.cancelAction)
@@ -513,7 +520,7 @@ struct PlayerOverlayView: View {
                 Button {
                     closePanel()
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(hi: "xmark")
                 }
                 .buttonStyle(KPGlassIconButtonStyle(diameter: 28))
                 .keyboardShortcut(.cancelAction)

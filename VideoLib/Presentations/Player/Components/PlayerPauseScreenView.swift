@@ -76,7 +76,6 @@ struct PlayerPauseScreenView: View {
                 .foregroundStyle(KP.fg)
                 .lineLimit(2)
                 .minimumScaleFactor(0.75)
-                .shadow(color: .black.opacity(0.35), radius: 24)
                 .padding(.top, 10 * s)
 
             if let episode = episodeLabel {

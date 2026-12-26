@@ -40,7 +40,7 @@ private struct ScheduleSection: View {
                         .font(KP.font(13, .semibold))
                         .foregroundStyle(KP.fg38)
                     Spacer()
-                    Image(systemName: "chevron.down")
+                    Image(hi: "chevron.down")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(KP.fg55)
                         .rotationEffect(.degrees(isExpanded ? 0 : -90))

@@ -88,13 +88,12 @@ struct WatchingLaterCardView: View {
 
     /// A click plays: the white disc says so under the pointer.
     private var playDisc: some View {
-        Image(systemName: "play.fill")
+        Image(hi: "play.fill")
             .font(.system(size: 15, weight: .bold))
             .foregroundStyle(KP.ink)
             .offset(x: 1)
             .frame(width: 42, height: 42)
             .background(Circle().fill(KP.fg))
-            .shadow(color: .black.opacity(0.45), radius: 14, y: 4)
             .opacity(hover ? 1 : 0)
             .scaleEffect(hover || reduceMotion ? 1 : 0.8)
             .animation(.smooth(duration: 0.22), value: hover)
@@ -194,13 +193,13 @@ private struct WatchingMenu: ViewModifier {
                 Button {
                     navigate(.watch(movie.simple))
                 } label: {
-                    Label { Text(verbatim: "Продолжить просмотр") } icon: { Image(systemName: "play.fill") }
+                    Label { Text(verbatim: "Продолжить просмотр") } icon: { Image(hi: "play.fill") }
                 }
             }
             Button {
                 navigate(.details(movie.simple))
             } label: {
-                Label { Text(verbatim: "Подробнее") } icon: { Image(systemName: "info.circle") }
+                Label { Text(verbatim: "Подробнее") } icon: { Image(hi: "info.circle") }
             }
             if let titleId = movie.watchLaterId.id {
                 Divider()
@@ -220,13 +219,13 @@ private struct WatchingMenu: ViewModifier {
                 Label {
                     Text(verbatim: movie.watched ? "Отметить как непросмотренное" : "Отметить как просмотренное")
                 } icon: {
-                    Image(systemName: movie.watched ? "eye.slash" : "checkmark.circle")
+                    Image(hi: movie.watched ? "eye.slash" : "checkmark.circle")
                 }
             }
             Button(role: .destructive) {
                 remove()
             } label: {
-                Label { Text(verbatim: "Убрать из списка") } icon: { Image(systemName: "trash") }
+                Label { Text(verbatim: "Убрать из списка") } icon: { Image(hi: "trash") }
             }
         }
     }

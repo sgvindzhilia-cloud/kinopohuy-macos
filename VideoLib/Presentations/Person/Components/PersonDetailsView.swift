@@ -55,7 +55,6 @@ struct PersonDetailsView: View {
                     KPRemoteImage(url: details.hphoto, fallback: details.photo)
                         .frame(width: photo.width, height: photo.height)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .shadow(color: .black.opacity(0.5), radius: 24, y: 12)
                 }
                 .buttonStyle(.plain)
 
@@ -90,7 +89,7 @@ struct PersonDetailsView: View {
                     }
 
                     ShareLink(item: mirror.appending(path: shareId, directoryHint: .notDirectory)) {
-                        Label("Поделиться", systemImage: "square.and.arrow.up")
+                        Label("Поделиться", image: "hi.square.and.arrow.up")
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                 }

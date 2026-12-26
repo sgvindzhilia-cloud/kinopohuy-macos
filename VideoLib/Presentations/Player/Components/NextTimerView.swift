@@ -85,7 +85,7 @@ struct NextTimerView: View {
                         .trim(from: 0, to: nextTimer)
                         .stroke(KP.sunGradient, style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
                         .rotationEffect(.degrees(-90))
-                    Image(systemName: "play.fill")
+                    Image(hi: "play.fill")
                         .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(KP.fg)
                         .offset(x: 1.5)

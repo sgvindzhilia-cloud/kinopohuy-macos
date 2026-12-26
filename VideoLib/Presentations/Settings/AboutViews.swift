@@ -85,7 +85,7 @@ struct AboutLinks: View {
                     Label {
                         Text(verbatim: item.id)
                     } icon: {
-                        Image(systemName: item.symbol)
+                        Image(hi: item.symbol)
                     }
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 13))
@@ -161,7 +161,7 @@ struct SupportProjectCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "heart.fill")
+                Image(hi: "heart.fill")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(KP.sun)
                     .frame(width: 34, height: 34)
@@ -187,7 +187,7 @@ struct SupportProjectCard: View {
                             Label {
                                 Text(verbatim: option.id)
                             } icon: {
-                                Image(systemName: option.symbol)
+                                Image(hi: option.symbol)
                             }
                         }
                         .buttonStyle(KPSecondaryButtonStyle(size: 13))
@@ -267,7 +267,7 @@ private struct WalletRow: View {
                     }
                 }
             } label: {
-                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                Image(hi: copied ? "checkmark" : "doc.on.doc")
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(KPIconButtonStyle(diameter: 28))
@@ -277,7 +277,7 @@ private struct WalletRow: View {
                 Button {
                     showQR.toggle()
                 } label: {
-                    Image(systemName: "qrcode")
+                    Image(hi: "qrcode")
                 }
                 .buttonStyle(KPIconButtonStyle(diameter: 28))
                 .help("Показать QR-код")
@@ -404,7 +404,7 @@ struct AboutView: View {
                             Label {
                                 Text(verbatim: "Поддержать проект")
                             } icon: {
-                                Image(systemName: "heart.fill")
+                                Image(hi: "heart.fill")
                             }
                         }
                         .buttonStyle(KPPrimaryButtonStyle(size: 13))

@@ -134,7 +134,7 @@ struct WatchSheetView: View {
                                     Button {
                                         showRating = true
                                     } label: {
-                                        Image(systemName: "questionmark.circle")
+                                        Image(hi: "questionmark.circle")
                                             .foregroundStyle(Color.accentColor)
                                             .font(.subheadline)
                                     }
@@ -179,7 +179,7 @@ struct WatchSheetView: View {
                                                     Label {
                                                         Text(acting.name)
                                                     } icon: {
-                                                        Image(systemName: "crown.fill")
+                                                        Image(hi: "crown.fill")
                                                     }
                                                 }
                                             }
@@ -212,7 +212,7 @@ struct WatchSheetView: View {
                                         String(localized: "key.acting.select")
                                     }
 
-                                    Label(name, systemImage: "chevron.up.chevron.down")
+                                    Label(name, image: "hi.chevron.up.chevron.down")
                                 }
                                 .menuStyle(.button)
                                 .menuIndicator(.hidden)
@@ -261,7 +261,7 @@ struct WatchSheetView: View {
                                         String(localized: "key.season.select")
                                     }
 
-                                    Label(name, systemImage: "chevron.up.chevron.down")
+                                    Label(name, image: "hi.chevron.up.chevron.down")
                                 }
                                 .menuStyle(.button)
                                 .menuIndicator(.hidden)
@@ -306,7 +306,7 @@ struct WatchSheetView: View {
                                         String(localized: "key.episode.select")
                                     }
 
-                                    Label(name, systemImage: "chevron.up.chevron.down")
+                                    Label(name, image: "hi.chevron.up.chevron.down")
                                 }
                                 .menuStyle(.button)
                                 .menuIndicator(.hidden)
@@ -335,7 +335,7 @@ struct WatchSheetView: View {
                         if let selectedQuality, let movie, let links = movie.getClosestTo(quality: selectedQuality) {
                             ForEach(links, id: \.self) { link in
                                 ShareLink(item: link) {
-                                    Image(systemName: "square.and.arrow.up")
+                                    Image(hi: "square.and.arrow.up")
                                         .foregroundStyle(.secondary)
                                         .font(.subheadline)
                                 }
@@ -438,7 +438,7 @@ struct WatchSheetView: View {
                                 String(localized: "key.quality.select")
                             }
 
-                            Label(name, systemImage: "chevron.up.chevron.down")
+                            Label(name, image: "hi.chevron.up.chevron.down")
                         }
                         .menuStyle(.button)
                         .menuIndicator(.hidden)
@@ -467,7 +467,7 @@ struct WatchSheetView: View {
             Button {
                 startWatching()
             } label: {
-                Label("Смотреть", systemImage: "play.fill")
+                Label("Смотреть", image: "hi.play.fill")
                     .frame(width: 220)
             }
             .buttonStyle(KPPrimaryButtonStyle(size: 15))

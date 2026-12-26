@@ -95,7 +95,7 @@ struct UpdatesSettings: View {
                 Label {
                     Text(verbatim: "Все версии и что в них нового")
                 } icon: {
-                    Image(systemName: "arrow.up.right")
+                    Image(hi: "arrow.up.right")
                 }
             }
             .buttonStyle(KPSecondaryButtonStyle(size: 13))

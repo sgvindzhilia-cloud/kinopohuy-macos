@@ -39,7 +39,7 @@ struct BookmarksSheetView: View {
                 Button {
                     store.send(.createTapped)
                 } label: {
-                    Label("Новая папка", systemImage: "plus")
+                    Label("Новая папка", image: "hi.plus")
                 }
                 .buttonStyle(KPSecondaryButtonStyle(size: 14))
                 Spacer()
@@ -70,7 +70,7 @@ private struct FolderRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Image(systemName: checked ? "checkmark.circle.fill" : "circle")
+                Image(hi: checked ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 19, weight: .semibold))
                     .foregroundStyle(checked ? KP.sun : KP.fg38)
                     .contentTransition(.symbolEffect(.replace))

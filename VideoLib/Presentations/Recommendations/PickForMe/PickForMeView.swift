@@ -72,7 +72,7 @@ struct PickForMeView: View {
 
     private var field: some View {
         HStack(spacing: 10) {
-            Image(systemName: "text.bubble")
+            Image(hi: "text.bubble")
                 .foregroundStyle(KP.fg38)
             TextField(
                 "",
@@ -101,7 +101,7 @@ struct PickForMeView: View {
                 HStack(spacing: 6) {
                     Text(verbatim: "Вы: \(turn.you)")
                         .foregroundStyle(KP.fg55)
-                    Image(systemName: "arrow.right")
+                    Image(hi: "arrow.right")
                         .font(.system(size: 9, weight: .bold))
                         .foregroundStyle(KP.fg38)
                     Text(verbatim: turn.reply)
@@ -114,7 +114,7 @@ struct PickForMeView: View {
                 Label {
                     Text(verbatim: note)
                 } icon: {
-                    Image(systemName: "info.circle")
+                    Image(hi: "info.circle")
                 }
                 .font(KP.font(12.5, .semibold))
                 .foregroundStyle(KP.sun)
@@ -139,7 +139,7 @@ struct PickForMeView: View {
                         } label: {
                             HStack(spacing: 5) {
                                 Text(verbatim: chip.label)
-                                Image(systemName: "xmark")
+                                Image(hi: "xmark")
                                     .font(.system(size: 8.5, weight: .heavy))
                                     .opacity(0.55)
                             }
@@ -192,7 +192,7 @@ struct PickForMeView: View {
                 Button("С друзьями") { store.send(.setCompany(.friends)) }
             }
         } label: {
-            Image(systemName: "plus")
+            Image(hi: "plus")
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(KP.fg80)
                 .frame(width: 26, height: 26)
@@ -319,7 +319,7 @@ struct PickForMeView: View {
                     Button {
                         store.send(.watch(main.titleId))
                     } label: {
-                        Label("Смотреть", systemImage: "play.fill")
+                        Label("Смотреть", image: "hi.play.fill")
                     }
                     .buttonStyle(KPPrimaryButtonStyle(size: 13))
                     .keyboardShortcut(.defaultAction)
@@ -327,7 +327,7 @@ struct PickForMeView: View {
                     Button {
                         store.send(.other)
                     } label: {
-                        Label("Другое", systemImage: "arrow.triangle.2.circlepath")
+                        Label("Другое", image: "hi.arrow.triangle.2.circlepath")
                     }
                     .buttonStyle(KPSecondaryButtonStyle(size: 13))
                     .help("Пробел")
@@ -339,7 +339,7 @@ struct PickForMeView: View {
                         Divider()
                         Button("Подробнее") { store.send(.open(main.titleId)) }
                     } label: {
-                        Image(systemName: "ellipsis")
+                        Image(hi: "ellipsis")
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(KP.fg80)
                             .frame(width: 30, height: 30)

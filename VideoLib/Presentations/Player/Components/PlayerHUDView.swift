@@ -32,7 +32,7 @@ struct PlayerHUDView: View {
         switch hud {
         case let .skip(seconds):
             HStack(spacing: 9) {
-                Image(systemName: seconds < 0 ? "gobackward" : "goforward")
+                Image(hi: seconds < 0 ? "gobackward" : "goforward")
                     .font(.system(size: 15, weight: .semibold))
                 Text(verbatim: "\(seconds < 0 ? "−" : "+")\(Self.format(abs(seconds)))")
                     .font(KP.font(textSize, .bold).monospacedDigit())
@@ -40,7 +40,7 @@ struct PlayerHUDView: View {
             }
         case let .volume(volume):
             HStack(spacing: 11) {
-                Image(systemName: volume <= 0 ? "speaker.slash.fill" : volume < 0.34 ? "speaker.wave.1.fill" : volume < 0.67 ? "speaker.wave.2.fill" : "speaker.wave.3.fill")
+                Image(hi: volume <= 0 ? "speaker.slash.fill" : volume < 0.34 ? "speaker.wave.1.fill" : volume < 0.67 ? "speaker.wave.2.fill" : "speaker.wave.3.fill")
                     .font(.system(size: 15, weight: .semibold))
                     .frame(width: 23, alignment: .leading)
                     .contentTransition(.symbolEffect(.replace))
@@ -53,7 +53,7 @@ struct PlayerHUDView: View {
             }
         case let .notice(icon, text):
             HStack(spacing: 9) {
-                Image(systemName: icon)
+                Image(hi: icon)
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(KP.fg80)
                     .contentTransition(.symbolEffect(.replace))

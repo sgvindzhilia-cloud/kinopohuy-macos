@@ -78,7 +78,7 @@ struct ImageView: View {
             .overlay(alignment: .topTrailing) {
                 HStack(spacing: 10) {
                     ShareLink(item: url) {
-                        Image(systemName: "square.and.arrow.up")
+                        Image(hi: "square.and.arrow.up")
                     }
                     .buttonStyle(KPIconButtonStyle(diameter: 38))
                     .help("Поделиться")
@@ -86,7 +86,7 @@ struct ImageView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(hi: "xmark")
                     }
                     .buttonStyle(KPIconButtonStyle(diameter: 38))
                     .help("Закрыть (Esc)")

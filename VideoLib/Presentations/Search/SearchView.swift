@@ -58,7 +58,7 @@ struct SearchView: View {
         let compact = metrics.compact
         let radius: CGFloat = compact ? 12 : 14
         return HStack(spacing: compact ? 10 : 12) {
-            Image(systemName: "magnifyingglass")
+            Image(hi: "magnifyingglass")
                 .font(.system(size: compact ? 16 : 18, weight: .semibold))
                 .foregroundStyle(KP.fg55)
             TextField(text: $store.query) {
@@ -74,7 +74,7 @@ struct SearchView: View {
                     store.query = ""
                     fieldFocused = true
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(hi: "xmark")
                 }
                 .buttonStyle(KPIconButtonStyle(diameter: 26))
             }

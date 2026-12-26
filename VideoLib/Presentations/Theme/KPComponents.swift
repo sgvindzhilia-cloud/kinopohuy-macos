@@ -2,8 +2,8 @@ import SwiftUI
 
 // MARK: - Poster card
 
-/// A title's poster (2:3) with its name and facts under it. Under the pointer it lifts off the page with
-/// a shadow and a thin lit edge. The caller wraps it in a link or a button.
+/// A title's poster (2:3) with its name and facts under it. Under the pointer it grows a little and gets
+/// a thin lit edge. The caller wraps it in a link or a button.
 struct KPPosterCard<Poster: View>: View {
     var title: String?
     var subtitle: String?
@@ -67,8 +67,6 @@ struct KPPosterCard<Poster: View>: View {
                         .strokeBorder(.white.opacity(0.35), lineWidth: 1)
                         .opacity(lifted ? 1 : 0)
                 }
-                // A shadow only under the pointer: a hundred soft shadows make scrolling slow.
-                .shadow(color: .black.opacity(lifted ? 0.6 : 0), radius: lifted ? 22 : 0, y: lifted ? 12 : 0)
                 .scaleEffect(lifted ? 1.05 : 1, anchor: .bottom)
 
             if title != nil || subtitle != nil {
@@ -179,7 +177,7 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
                     }
                 }
                 .scrollTargetLayout()
-                .padding(.vertical, 12) // room for the lifted card and its shadow
+                .padding(.vertical, 12) // room for the lifted card
             }
             .scrollIndicators(.never)
             .kpReportsScrolling()
@@ -223,7 +221,7 @@ struct KPRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable {
             let target = left ? max(0, current - perPage) : min(ids.count - 1, current + perPage)
             withAnimation(.smooth(duration: 0.45)) { position = ids[target] }
         } label: {
-            Image(systemName: left ? "chevron.left" : "chevron.right")
+            Image(hi: left ? "chevron.left" : "chevron.right")
         }
         .buttonStyle(KPIconButtonStyle(diameter: metrics.rowArrow))
     }
@@ -239,7 +237,7 @@ struct KPLinkButton: View {
         Button(action: action) {
             HStack(spacing: 4) {
                 Text(verbatim: title)
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold))
+                Image(hi: "chevron.right").font(.system(size: 11, weight: .bold))
             }
             .font(KP.font(13, .semibold))
             .foregroundStyle(hover ? KP.fg : KP.fg55)
@@ -374,7 +372,6 @@ struct KPHero<Art: View, Actions: View>: View {
                         .foregroundStyle(KP.fg)
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
-                        .shadow(color: .black.opacity(0.4), radius: 20)
                     if isPlaceholder || original?.isEmpty == false {
                         ZStack(alignment: .leading) {
                             if isPlaceholder {
@@ -549,7 +546,7 @@ struct KPErrorView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Image(systemName: "wifi.exclamationmark")
+            Image(hi: "wifi.exclamationmark")
                 .font(.system(size: 28, weight: .medium))
                 .foregroundStyle(KP.fg38)
             Text(verbatim: message)
@@ -574,7 +571,7 @@ struct KPEmptyView: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Image(systemName: symbol)
+            Image(hi: symbol)
                 .font(.system(size: 28, weight: .medium))
                 .foregroundStyle(KP.fg38)
             Text(verbatim: message)
@@ -689,7 +686,7 @@ struct KPSheet<Content: View>: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 12) {
                 if let symbol {
-                    Image(systemName: symbol)
+                    Image(hi: symbol)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(KP.sun)
                         .frame(width: 34, height: 34)
@@ -709,7 +706,7 @@ struct KPSheet<Content: View>: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(hi: "xmark")
                 }
                 .buttonStyle(KPIconButtonStyle(diameter: 26))
                 .keyboardShortcut(.cancelAction)

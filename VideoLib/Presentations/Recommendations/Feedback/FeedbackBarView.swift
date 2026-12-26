@@ -60,13 +60,13 @@ struct FeedbackBarView: View {
                     Label {
                         Text(verbatim: action.title)
                     } icon: {
-                        Image(systemName: action.symbol)
+                        Image(hi: action.symbol)
                     }
                 }
                 .help(action.help)
             }
         } label: {
-            Image(systemName: "ellipsis")
+            Image(hi: "ellipsis")
         }
         .menuStyle(.button)
         .buttonStyle(KPIconButtonStyle(diameter: 28))
@@ -90,7 +90,7 @@ private struct TasteToggleButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 5) {
-                Image(systemName: selected ? level.activeSymbol : level.symbol)
+                Image(hi: selected ? level.activeSymbol : level.symbol)
                     .font(.system(size: 11.5, weight: .semibold))
                     .symbolEffect(.bounce, options: .speed(1.4), value: selected && !reduceMotion)
                     .contentTransition(.symbolEffect(.replace))
@@ -131,11 +131,11 @@ private struct MarkChip: View {
     var body: some View {
         Button(action: remove) {
             HStack(spacing: 5) {
-                Image(systemName: action.symbol)
+                Image(hi: action.symbol)
                     .font(.system(size: 10.5, weight: .semibold))
                 Text(verbatim: action.activeLabel)
                     .font(KP.font(12, .medium))
-                Image(systemName: "xmark")
+                Image(hi: "xmark")
                     .font(.system(size: 9, weight: .bold))
                     .foregroundStyle(hover ? KP.fg : KP.fg38)
             }

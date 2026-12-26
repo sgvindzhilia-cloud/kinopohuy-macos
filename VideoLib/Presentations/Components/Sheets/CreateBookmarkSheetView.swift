@@ -18,7 +18,7 @@ struct CreateBookmarkSheetView: View {
             case .data:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "folder.badge.plus")
+                        Image(hi: "folder.badge.plus")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -70,7 +70,7 @@ struct CreateBookmarkSheetView: View {
             case .loading:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "folder.badge.plus")
+                        Image(hi: "folder.badge.plus")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -99,7 +99,7 @@ struct CreateBookmarkSheetView: View {
             case .error:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "folder.badge.plus")
+                        Image(hi: "folder.badge.plus")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 

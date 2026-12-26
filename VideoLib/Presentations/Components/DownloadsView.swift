@@ -22,7 +22,7 @@ struct DownloadsView: View {
                                         downloader.pause(download.gid)
                                     }
                                 } label: {
-                                    Image(systemName: status.status == .paused ? "play.circle.fill" : "pause.circle.fill")
+                                    Image(hi: status.status == .paused ? "play.circle.fill" : "pause.circle.fill")
                                         .font(.title3)
                                         .contentTransition(.symbolEffect(.replace))
                                 }
@@ -32,7 +32,7 @@ struct DownloadsView: View {
                             Button {
                                 downloader.remove(download.gid)
                             } label: {
-                                Image(systemName: "xmark.circle.fill")
+                                Image(hi: "xmark.circle.fill")
                                     .foregroundStyle(Color.accentColor)
                                     .font(.title3)
                             }

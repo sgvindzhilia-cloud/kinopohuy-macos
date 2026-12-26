@@ -138,7 +138,7 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 12)
 
-            Image(systemName: "globe")
+            Image(hi: "globe")
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(KP.sun)
                 .frame(width: 54, height: 54)
@@ -212,7 +212,7 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 12)
 
-            Image(systemName: "checkmark")
+            Image(hi: "checkmark")
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(KP.good)
                 .frame(width: 58, height: 58)

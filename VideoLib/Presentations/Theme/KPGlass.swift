@@ -1,5 +1,13 @@
 import SwiftUI
 
+extension Image {
+    /// An icon from Hugeicons (hugeicons.com, the free MIT set), kept in the asset catalog as «hi.» and the name of the
+    /// SF Symbol it stands for. It's a custom symbol, so it follows the font's size and the symbol transitions.
+    init(hi name: String) {
+        self.init("hi.\(name)")
+    }
+}
+
 // Liquid Glass (macOS 26 and later) for everything that floats: the top bar's capsules, buttons over pictures, the
 // player's controls. Before macOS 26, a dark material in the same shape.
 

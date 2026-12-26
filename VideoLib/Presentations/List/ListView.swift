@@ -91,7 +91,7 @@ struct ListView: View {
                 .pickerStyle(.inline)
             }
         } label: {
-            Label("Фильтры", systemImage: "line.3.horizontal.decrease")
+            Label("Фильтры", image: "hi.line.3.horizontal.decrease")
         }
         .menuStyle(.button)
         .buttonStyle(KPSecondaryButtonStyle(size: 13))

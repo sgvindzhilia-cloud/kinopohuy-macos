@@ -12,6 +12,5 @@ struct SeekBarView: View {
             store.send(.seek(time))
         }, inRange: 0 ... store.duration, buffers: store.loadedTimeRanges, activeFillColor: KP.fg, fillColor: KP.fg.opacity(0.92), emptyColor: .white.opacity(0.28), height: 6, thumbnails: store.thumbnails) { _ in }
             .frame(height: 25)
-            .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
     }
 }

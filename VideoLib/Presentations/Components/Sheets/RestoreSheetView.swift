@@ -20,7 +20,7 @@ struct RestoreSheetView: View {
             case .data:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.crop.circle.badge.questionmark")
+                        Image(hi: "person.crop.circle.badge.questionmark")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -81,7 +81,7 @@ struct RestoreSheetView: View {
             case .loading:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.crop.circle.badge.questionmark")
+                        Image(hi: "person.crop.circle.badge.questionmark")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -110,7 +110,7 @@ struct RestoreSheetView: View {
             case .error:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "person.crop.circle.badge.questionmark")
+                        Image(hi: "person.crop.circle.badge.questionmark")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 

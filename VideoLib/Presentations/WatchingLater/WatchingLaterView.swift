@@ -155,7 +155,7 @@ struct WatchingLaterView: View {
     /// Under the pills in «Похоже, бросили?»: what it means and what to do.
     private var abandonedNote: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Image(systemName: "hourglass")
+            Image(hi: "hourglass")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(KP.sun)
             Text(verbatim: "Больше двух месяцев без прогресса и почти не начато. Нажмите на постер, чтобы вернуться; «Бросил» учтётся во вкусе, «Убрать из ряда» просто спрячет.")
@@ -211,7 +211,7 @@ private struct SmallAction: View {
         Button(action: action) {
             HStack(spacing: 4) {
                 if let symbol {
-                    Image(systemName: symbol).font(.system(size: 9.5, weight: .bold))
+                    Image(hi: symbol).font(.system(size: 9.5, weight: .bold))
                 }
                 Text(verbatim: title)
             }

@@ -18,7 +18,7 @@ struct RenameBookmarkSheetView: View {
             case .data:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "pencil.circle")
+                        Image(hi: "pencil.circle")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -70,7 +70,7 @@ struct RenameBookmarkSheetView: View {
             case .loading:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "pencil.circle")
+                        Image(hi: "pencil.circle")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -99,7 +99,7 @@ struct RenameBookmarkSheetView: View {
             case .error:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "pencil.circle")
+                        Image(hi: "pencil.circle")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 

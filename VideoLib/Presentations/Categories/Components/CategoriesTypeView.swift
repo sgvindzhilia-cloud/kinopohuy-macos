@@ -25,7 +25,7 @@ struct CategoriesTypeView: View {
                 KPRouteLink(route: .genre(.init(name: type.name, genreId: type.typeId))) {
                     HStack(spacing: 4) {
                         Text(verbatim: "Все")
-                        Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold))
+                        Image(hi: "chevron.right").font(.system(size: 11, weight: .bold))
                     }
                     .font(KP.font(13, .semibold))
                     .foregroundStyle(KP.fg55)
@@ -40,7 +40,7 @@ struct CategoriesTypeView: View {
             }
 
             HStack(spacing: 10) {
-                Image(systemName: "trophy.fill")
+                Image(hi: "trophy.fill")
                     .foregroundStyle(KP.sun)
                 Text(verbatim: type.best.name)
                     .font(KP.font(14, .semibold))

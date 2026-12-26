@@ -113,7 +113,7 @@ private struct SettingsSidebarItem: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Image(systemName: section.symbol)
+                Image(hi: section.symbol)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(selected ? KP.ink : KP.fg80)
                     .frame(width: 24, height: 24)
@@ -255,7 +255,7 @@ struct SettingsStatusLine: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             if let symbol {
-                Image(systemName: symbol)
+                Image(hi: symbol)
                     .font(.system(size: 11.5, weight: .semibold))
             }
 

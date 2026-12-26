@@ -12,7 +12,7 @@ struct CommentReportSheetView: View {
             case .data:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "exclamationmark.bubble.fill")
+                        Image(hi: "exclamationmark.bubble.fill")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -48,7 +48,7 @@ struct CommentReportSheetView: View {
             case .loading:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "exclamationmark.bubble.fill")
+                        Image(hi: "exclamationmark.bubble.fill")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 
@@ -77,7 +77,7 @@ struct CommentReportSheetView: View {
             case .error:
                 VStack(alignment: .center, spacing: 25) {
                     VStack(alignment: .center, spacing: 5) {
-                        Image(systemName: "exclamationmark.bubble.fill")
+                        Image(hi: "exclamationmark.bubble.fill")
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(KP.sun)
 

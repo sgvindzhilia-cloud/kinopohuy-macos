@@ -12,7 +12,7 @@ struct RecLearningCard: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            Image(systemName: "sparkles")
+            Image(hi: "sparkles")
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(KP.sun)
                 .frame(width: 40, height: 40)
@@ -32,13 +32,13 @@ struct RecLearningCard: View {
             Spacer(minLength: 12)
 
             Button(action: tune) {
-                Label("Уточнить вкус", systemImage: "hand.thumbsup")
+                Label("Уточнить вкус", image: "hi.hand.thumbsup")
             }
             .buttonStyle(KPPrimaryButtonStyle(size: 13))
 
             if let dismiss {
                 Button(action: dismiss) {
-                    Image(systemName: "xmark")
+                    Image(hi: "xmark")
                 }
                 .buttonStyle(KPIconButtonStyle(diameter: 26, filled: false))
                 .help("Скрыть до завтра")

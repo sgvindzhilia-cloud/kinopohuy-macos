@@ -81,7 +81,7 @@ struct SiteAddressEditor: View {
 
     private var field: some View {
         HStack(spacing: 8) {
-            Image(systemName: "globe")
+            Image(hi: "globe")
                 .font(.system(size: prominent ? 15 : 13, weight: .medium))
                 .foregroundStyle(focused ? KP.fg70 : KP.fg38)
 

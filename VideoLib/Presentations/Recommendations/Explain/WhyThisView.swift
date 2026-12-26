@@ -18,7 +18,7 @@ struct WhyThisView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Image(systemName: "sparkles")
+                Image(hi: "sparkles")
                     .foregroundStyle(KP.sun)
                 Text(verbatim: "Почему «\(name)»")
                     .font(KP.font(15, .bold))

@@ -204,7 +204,7 @@ struct HomeView: View {
                     if let id = slide.recId { store.send(.recOpened(id)) }
                     store.send(.delegate(.push(.watch(simple))))
                 } label: {
-                    Label("Смотреть", systemImage: "play.fill")
+                    Label("Смотреть", image: "hi.play.fill")
                 }
                 .buttonStyle(KPPrimaryButtonStyle())
 
@@ -212,7 +212,7 @@ struct HomeView: View {
                     if let id = slide.recId { store.send(.recOpened(id)) }
                     store.send(.delegate(.push(.details(simple))))
                 } label: {
-                    Label("Подробнее", systemImage: "info.circle")
+                    Label("Подробнее", image: "hi.info.circle")
                 }
                 .buttonStyle(KPSecondaryButtonStyle())
 
@@ -255,7 +255,7 @@ struct HomeView: View {
             Button("Не моё") { store.send(.tonightFeedback(id, .notMe), animation: .easeInOut(duration: 0.5)) }
             Button("Уже смотрел") { store.send(.tonightFeedback(id, .seen), animation: .easeInOut(duration: 0.5)) }
         } label: {
-            Image(systemName: "ellipsis")
+            Image(hi: "ellipsis")
                 .font(.system(size: metrics.control * 0.36, weight: .bold))
                 .foregroundStyle(KP.fg80)
                 .frame(width: metrics.control, height: metrics.control)
@@ -336,14 +336,6 @@ private struct HeroDots: View {
                 .buttonStyle(.plain)
             }
         }
-        // A soft shade under them (no edge): the dots stay readable over a poster's own lettering.
-        .background {
-            Capsule()
-                .fill(.black.opacity(0.45))
-                .padding(.horizontal, -10)
-                .padding(.vertical, -6)
-                .blur(radius: 9)
-        }
         .task(id: "\(index)-\(held)") {
             var reset = Transaction()
             reset.disablesAnimations = true
@@ -366,7 +358,7 @@ private struct NewEpisodeCardView: View {
             KPPosterCard(title: episode.name, subtitle: episode.detail, kind: "Новая", note: episode.place) {
                 ZStack {
                     KP.surface
-                    Image(systemName: "sparkles.tv")
+                    Image(hi: "sparkles.tv")
                         .font(.system(size: 28, weight: .medium))
                         .foregroundStyle(KP.fg38)
                     if let poster = episode.poster {

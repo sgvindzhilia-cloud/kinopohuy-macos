@@ -52,7 +52,7 @@ struct OpenExternalPlayerSheetView: View {
     var body: some View {
         VStack(alignment: .center, spacing: 25) {
             VStack(alignment: .center, spacing: 5) {
-                Image(systemName: "arrow.up.forward.app")
+                Image(hi: "arrow.up.forward.app")
                     .font(.system(size: 30, weight: .semibold))
                     .foregroundStyle(KP.sun)
 
@@ -130,7 +130,7 @@ struct OpenExternalPlayerSheetView: View {
                                     Button {
                                         showRating = true
                                     } label: {
-                                        Image(systemName: "questionmark.circle")
+                                        Image(hi: "questionmark.circle")
                                             .foregroundStyle(KP.sun)
                                             .font(KP.font(13, .medium))
                                     }
@@ -175,7 +175,7 @@ struct OpenExternalPlayerSheetView: View {
                                                     Label {
                                                         Text(acting.name)
                                                     } icon: {
-                                                        Image(systemName: "crown.fill")
+                                                        Image(hi: "crown.fill")
                                                     }
                                                 }
                                             }
@@ -208,7 +208,7 @@ struct OpenExternalPlayerSheetView: View {
                                         String(localized: "key.acting.select")
                                     }
 
-                                    Label(name, systemImage: "chevron.up.chevron.down")
+                                    Label(name, image: "hi.chevron.up.chevron.down")
                                 }
                                 .menuStyle(.button)
                                 .menuIndicator(.hidden)
@@ -257,7 +257,7 @@ struct OpenExternalPlayerSheetView: View {
                                         String(localized: "key.season.select")
                                     }
 
-                                    Label(name, systemImage: "chevron.up.chevron.down")
+                                    Label(name, image: "hi.chevron.up.chevron.down")
                                 }
                                 .menuStyle(.button)
                                 .menuIndicator(.hidden)
@@ -302,7 +302,7 @@ struct OpenExternalPlayerSheetView: View {
                                         String(localized: "key.episode.select")
                                     }
 
-                                    Label(name, systemImage: "chevron.up.chevron.down")
+                                    Label(name, image: "hi.chevron.up.chevron.down")
                                 }
                                 .menuStyle(.button)
                                 .menuIndicator(.hidden)
@@ -330,7 +330,7 @@ struct OpenExternalPlayerSheetView: View {
                         if let selectedQuality, let movie, let links = movie.getClosestTo(quality: selectedQuality) {
                             ForEach(links, id: \.self) { link in
                                 ShareLink(item: link) {
-                                    Image(systemName: "square.and.arrow.up")
+                                    Image(hi: "square.and.arrow.up")
                                         .foregroundStyle(.secondary)
                                         .font(KP.font(13, .medium))
                                 }
@@ -433,7 +433,7 @@ struct OpenExternalPlayerSheetView: View {
                                 String(localized: "key.quality.select")
                             }
 
-                            Label(name, systemImage: "chevron.up.chevron.down")
+                            Label(name, image: "hi.chevron.up.chevron.down")
                         }
                         .menuStyle(.button)
                         .menuIndicator(.hidden)
@@ -457,7 +457,7 @@ struct OpenExternalPlayerSheetView: View {
 
                         if let selectedSubtitles, let subtitles = movie.subtitles.first(where: { $0 == selectedSubtitles }), let url = URL(string: subtitles.link) {
                             ShareLink(item: url) {
-                                Image(systemName: "square.and.arrow.up")
+                                Image(hi: "square.and.arrow.up")
                                     .foregroundStyle(.secondary)
                                     .font(KP.font(13, .medium))
                             }
@@ -497,7 +497,7 @@ struct OpenExternalPlayerSheetView: View {
                                 String(localized: "key.subtitles.select")
                             }
 
-                            Label(name, systemImage: "chevron.up.chevron.down")
+                            Label(name, image: "hi.chevron.up.chevron.down")
                         }
                         .menuStyle(.button)
                         .menuIndicator(.hidden)

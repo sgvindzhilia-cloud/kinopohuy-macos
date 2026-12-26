@@ -84,7 +84,7 @@ struct WatchOptionsView: View {
                     Label {
                         Text(verbatim: next)
                     } icon: {
-                        Image(systemName: "calendar").foregroundStyle(KP.sun)
+                        Image(hi: "calendar").foregroundStyle(KP.sun)
                     }
                     .font(KP.font(12.5, .semibold))
                     .foregroundStyle(KP.fg70)
@@ -225,7 +225,7 @@ private struct EpisodeTile: View {
                             .frame(width: 32, height: 4)
                             .padding(.top, 2)
                     } else if watched {
-                        Image(systemName: "checkmark.circle.fill")
+                        Image(hi: "checkmark.circle.fill")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(KP.fg55)
                     }
@@ -237,7 +237,7 @@ private struct EpisodeTile: View {
                     if loading, hover {
                         ProgressView().controlSize(.small)
                     } else {
-                        Image(systemName: "play.fill")
+                        Image(hi: "play.fill")
                             .font(.system(size: metrics.compact ? 12 : 13, weight: .bold))
                             .foregroundStyle(KP.ink)
                             .offset(x: 1)

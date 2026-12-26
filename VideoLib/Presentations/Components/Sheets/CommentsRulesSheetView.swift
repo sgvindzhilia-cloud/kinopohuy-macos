@@ -9,7 +9,7 @@ struct CommentsRulesSheetView: View {
     var body: some View {
         VStack(alignment: .center, spacing: 25) {
             VStack(alignment: .center, spacing: 5) {
-                Image(systemName: "exclamationmark.triangle.fill")
+                Image(hi: "exclamationmark.triangle.fill")
                     .font(.system(size: 30, weight: .semibold))
                     .foregroundStyle(KP.sun)
 
@@ -29,7 +29,7 @@ struct CommentsRulesSheetView: View {
                     Text("key.rules.prohibited")
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -38,7 +38,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -47,7 +47,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -56,7 +56,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -65,7 +65,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -74,7 +74,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -83,7 +83,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -92,7 +92,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)
@@ -101,7 +101,7 @@ struct CommentsRulesSheetView: View {
                     }
 
                     HStack(alignment: .top, spacing: 5) {
-                        Image(systemName: "seal.fill")
+                        Image(hi: "seal.fill")
                             .padding(.top, 3)
                             .font(KP.font(12, .medium))
                             .foregroundStyle(KP.sun)

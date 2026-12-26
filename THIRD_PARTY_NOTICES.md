@@ -12,6 +12,12 @@
 
 ## Встроено в приложение
 
+### Hugeicons (бесплатный набор)
+
+- Что это: иконки интерфейса, пакет `@hugeicons/core-free-icons` 4.5.1. Переведены в формат символов Apple, часть залита.
+- Файлы: `VideoLib/Resources/Assets.xcassets/Hugeicons`.
+- Лицензия: MIT, Copyright (c) 2025 Hugeicons. Полный текст: [`VideoLib/Resources/Licenses/Hugeicons-MIT.txt`](VideoLib/Resources/Licenses/Hugeicons-MIT.txt).
+
 ### aria2 1.37.0
 
 - Что это: загрузчик файлов. Приложение запускает его как отдельную программу (`aria2c`) для раздела «Загрузки».

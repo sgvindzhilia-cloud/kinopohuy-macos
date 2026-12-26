@@ -50,7 +50,7 @@ struct KPSidebar<Tab: Hashable & Identifiable, Header: View, Tools: View>: View 
                 Button {
                     select(tab)
                 } label: {
-                    Label(title(tab), systemImage: symbol(tab))
+                    Label(title(tab), image: "hi." + (symbol(tab)))
                 }
                 .buttonStyle(KPSidebarRowStyle(selected: tab == selected))
             }
@@ -143,7 +143,7 @@ struct KPBackButton: View {
         ZStack {
             if shown {
                 Button(action: back) {
-                    Image(systemName: "chevron.left")
+                    Image(hi: "chevron.left")
                 }
                 .buttonStyle(KPGlassIconButtonStyle(diameter: 34))
                 .keyboardShortcut("[", modifiers: .command)

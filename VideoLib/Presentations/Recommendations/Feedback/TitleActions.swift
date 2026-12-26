@@ -175,7 +175,7 @@ struct RecCardMarkOverlay: View {
                     .allowsHitTesting(false)
 
                 VStack(spacing: 9) {
-                    Image(systemName: mark.rated.map(\.activeSymbol) ?? mark.action.symbol)
+                    Image(hi: mark.rated.map(\.activeSymbol) ?? mark.action.symbol)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(KP.fg)
                         .frame(width: 38, height: 38)
@@ -202,7 +202,7 @@ struct RecCardMarkOverlay: View {
                                     Button {
                                         marks.rate(level, titleId)
                                     } label: {
-                                        Image(systemName: mark.rated == level ? level.activeSymbol : level.symbol)
+                                        Image(hi: mark.rated == level ? level.activeSymbol : level.symbol)
                                     }
                                     .buttonStyle(KPIconButtonStyle(diameter: 28))
                                     .help(level.title)
@@ -268,7 +268,7 @@ struct TitleFeedbackMenuItems: View {
                 Label {
                     Text(verbatim: "Вернуть («\(mark.action.title)»)")
                 } icon: {
-                    Image(systemName: "arrow.uturn.backward")
+                    Image(hi: "arrow.uturn.backward")
                 }
             }
             Divider()
@@ -284,7 +284,7 @@ struct TitleFeedbackMenuItems: View {
                 Label {
                     Text(verbatim: action.title)
                 } icon: {
-                    Image(systemName: action.symbol)
+                    Image(hi: action.symbol)
                 }
             }
             .help(action.help)

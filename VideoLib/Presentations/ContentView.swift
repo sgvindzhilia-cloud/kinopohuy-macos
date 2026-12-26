@@ -115,7 +115,7 @@ struct ContentView: View {
                             store.isSignOutPresented = true
                         }
                     } label: {
-                        Label("Профиль", systemImage: "person.fill")
+                        Label("Профиль", image: "hi.person.fill")
                     }
                     .menuStyle(.button)
                     .menuIndicator(.hidden)
@@ -125,7 +125,7 @@ struct ContentView: View {
                     Button {
                         store.send(.signInTapped)
                     } label: {
-                        Label("Войти", systemImage: "person.fill")
+                        Label("Войти", image: "hi.person.fill")
                     }
                     .buttonStyle(KPSidebarRowStyle())
                 }
@@ -139,7 +139,7 @@ struct ContentView: View {
                     Label {
                         Text(verbatim: "Премиум · \(isUserPremium) дн.")
                     } icon: {
-                        Image(systemName: "crown.fill")
+                        Image(hi: "crown.fill")
                     }
                     .font(KP.font(12, .semibold))
                     .foregroundStyle(Const.premiumGradient)
@@ -156,7 +156,7 @@ struct ContentView: View {
         Button {
             store.send(.pickForMeTapped(focusText: false))
         } label: {
-            Label("Выбери за меня", systemImage: "die.face.5")
+            Label("Выбери за меня", image: "hi.die.face.5")
         }
         .buttonStyle(KPSidebarRowStyle())
         .help("Выбери за меня (⌘J)")
@@ -164,12 +164,12 @@ struct ContentView: View {
         Button {
             store.send(.home(.seriesUpdatesTapped))
         } label: {
-            Label("Новые серии", systemImage: "bell")
+            Label("Новые серии", image: "hi.bell")
         }
         .buttonStyle(KPSidebarRowStyle())
 
         SettingsLink {
-            Label("Настройки", systemImage: "gearshape")
+            Label("Настройки", image: "hi.gearshape")
         }
         .buttonStyle(KPSidebarRowStyle())
     }
