@@ -167,7 +167,8 @@ private struct FolderPill: View {
             .foregroundStyle(selected ? KP.ink : KP.fg)
             .padding(.horizontal, metrics.pillPaddingH)
             .padding(.vertical, metrics.pillPaddingV)
-            .background(Capsule().fill(selected ? KP.fg : dropTarget ? KP.sun.opacity(0.5) : hover ? KP.chipStrong : KP.chip))
+            .kpPillGround(selected: selected)
+            .overlay(Capsule().strokeBorder(KP.fg, lineWidth: dropTarget ? 1.5 : 0)) // a title is held over it
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

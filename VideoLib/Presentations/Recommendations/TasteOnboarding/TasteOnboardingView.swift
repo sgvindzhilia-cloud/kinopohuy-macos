@@ -614,7 +614,7 @@ private struct TasteChip: View {
             .foregroundStyle(KP.fg)
             .padding(.horizontal, 13)
             .padding(.vertical, 7)
-            .background(Capsule().fill(KP.chip))
+            .kpPillGround()
             .overlay(Capsule().strokeBorder(KP.sun.opacity(0.25), lineWidth: 1))
     }
 }
@@ -648,7 +648,7 @@ private struct TasteBubble: View {
             .foregroundStyle(bubble.state == .liked ? KP.ink : bubble.state == .notForMe ? KP.fg38 : KP.fg)
             .padding(.horizontal, 12 + 4 * bubble.strength)
             .padding(.vertical, 7 + 2 * bubble.strength)
-            .background(Capsule().fill(bubble.state == .liked ? KP.fg : hover ? KP.chipStrong : KP.chip))
+            .kpPillGround(selected: bubble.state == .liked)
             .scaleEffect(hover ? 1.04 : 1)
             .contentShape(Capsule())
         }
@@ -791,7 +791,7 @@ private struct ExclusionChipButton: View {
             .foregroundStyle(selected ? KP.ink : KP.fg80)
             .padding(.horizontal, 14)
             .frame(height: 34)
-            .background(Capsule().fill(selected ? KP.fg : hover ? KP.chipStrong : KP.chip))
+            .kpPillGround(selected: selected)
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

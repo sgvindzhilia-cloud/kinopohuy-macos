@@ -1,5 +1,46 @@
 import SwiftUI
 
+extension View {
+    /// The glass of Apple's own player: next to no fill, what's behind it only softened, a hairline of light all round.
+    /// Every button and pill that isn't the white one.
+    func kpClearGlass<S: InsettableShape>(in shape: S, interactive: Bool = false) -> some View {
+        modifier(KPClearGlass(shape: shape, interactive: interactive))
+    }
+
+    /// A pill's ground: solid white for the chosen one, clear glass for the rest.
+    @ViewBuilder
+    func kpPillGround(selected: Bool = false) -> some View {
+        if selected {
+            background(Capsule().fill(KP.fg))
+        } else {
+            kpClearGlass(in: Capsule())
+        }
+    }
+}
+
+private struct KPClearGlass<S: InsettableShape>: ViewModifier {
+    let shape: S
+    let interactive: Bool
+
+    func body(content: Content) -> some View {
+        Group {
+            if #available(macOS 26.0, *) {
+                content.glassEffect(interactive ? Glass.clear.interactive() : Glass.clear, in: shape)
+            } else {
+                content.background {
+                    shape.fill(.ultraThinMaterial)
+                        .opacity(0.5)
+                        .environment(\.colorScheme, .dark)
+                }
+            }
+        }
+        .overlay {
+            shape.strokeBorder(.white.opacity(0.2), lineWidth: 0.75)
+                .allowsHitTesting(false)
+        }
+    }
+}
+
 extension Image {
     /// An icon from Hugeicons (hugeicons.com, the free MIT set), kept in the asset catalog as «hi.» and the name of the
     /// SF Symbol it stands for. It's a custom symbol, so it follows the font's size and the symbol transitions.
@@ -37,7 +78,7 @@ extension View {
     @ViewBuilder
     func kpIconSurface(filled: Bool, hover: Bool) -> some View {
         if filled {
-            kpGlass(in: Circle(), interactive: true)
+            kpClearGlass(in: Circle(), interactive: true)
         } else {
             background(Circle().fill(hover ? KP.chip : Color.clear))
         }
@@ -76,7 +117,7 @@ struct KPGlassIconButtonStyle: ButtonStyle {
                 .foregroundStyle(KP.fg)
                 .frame(width: diameter, height: diameter)
                 .contentShape(Circle())
-                .kpGlass(in: Circle(), interactive: true)
+                .kpClearGlass(in: Circle(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.9 : hover ? 1.06 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -106,7 +147,7 @@ struct KPGlassButtonStyle: ButtonStyle {
                 .padding(.horizontal, metrics.compact ? 12 : 14)
                 .frame(height: height ?? metrics.playerTransport)
                 .contentShape(Capsule())
-                .kpGlass(in: Capsule(), interactive: true)
+                .kpClearGlass(in: Capsule(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.95 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)

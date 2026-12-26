@@ -147,7 +147,7 @@ struct PickForMeView: View {
                             .foregroundStyle(KP.fg)
                             .padding(.horizontal, 10)
                             .frame(height: 26)
-                            .background(Capsule().fill(KP.chip))
+                            .kpPillGround()
                             .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
@@ -497,7 +497,7 @@ struct PickForMeView: View {
                         .foregroundStyle(KP.fg80)
                         .padding(.horizontal, 10)
                         .frame(height: 26)
-                        .background(Capsule().fill(KP.chip))
+                        .kpPillGround()
                 }
                 .menuStyle(.button)
                 .buttonStyle(.plain)

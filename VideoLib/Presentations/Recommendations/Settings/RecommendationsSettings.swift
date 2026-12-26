@@ -97,7 +97,7 @@ struct RecommendationsSettings: View {
                                 .foregroundStyle(KP.fg)
                                 .padding(.horizontal, 11)
                                 .padding(.vertical, 5)
-                                .background(Capsule().fill(KP.chip))
+                                .kpPillGround()
                         }
                     }
                     .transition(.opacity)

@@ -95,7 +95,7 @@ private struct GenreChip: View {
                 .foregroundStyle(hover ? KP.ink : KP.fg80)
                 .padding(.horizontal, metrics.pillPaddingH)
                 .padding(.vertical, metrics.pillPaddingV)
-                .background(Capsule().fill(hover ? KP.fg : KP.chip))
+                .kpPillGround(selected: hover)
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

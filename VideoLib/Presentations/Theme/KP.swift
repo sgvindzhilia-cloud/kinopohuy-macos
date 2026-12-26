@@ -102,7 +102,7 @@ struct KPSheetButtonStyle: ButtonStyle {
                 .foregroundStyle(primary ? KP.ink : KP.fg)
                 .lineLimit(1)
                 .frame(width: width, height: 34)
-                .background(Capsule().fill(primary ? (hover && on ? Color.white : KP.fg) : (hover && on ? KP.chipStrong : KP.chip)))
+                .kpPillGround(selected: primary)
                 .contentShape(Capsule())
                 .opacity(on ? 1 : 0.38)
                 .scaleEffect(configuration.isPressed && on ? 0.97 : 1)
@@ -138,7 +138,7 @@ struct KPSecondaryButtonStyle: ButtonStyle {
                 .padding(.horizontal, small ? 12 : metrics.controlPadding)
                 .frame(height: small ? metrics.controlSmall : metrics.control)
                 .contentShape(Capsule())
-                .kpGlass(in: Capsule(), interactive: true)
+                .kpClearGlass(in: Capsule(), interactive: true)
                 .scaleEffect(configuration.isPressed ? 0.96 : hover ? 1.03 : 1)
                 .animation(.spring(response: 0.3, dampingFraction: 0.62), value: hover)
                 .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -198,9 +198,7 @@ struct KPPill: View {
                 .foregroundStyle(selected ? KP.ink : dimmed ? KP.fg38 : KP.fg)
                 .padding(.horizontal, metrics.pillPaddingH)
                 .padding(.vertical, metrics.pillPaddingV)
-                .background {
-                    Capsule().fill(selected ? KP.fg : hover ? KP.chipStrong : KP.chip)
-                }
+                .kpPillGround(selected: selected)
                 .overlay(alignment: .bottom) {
                     if let progress, progress > 0, !selected {
                         GeometryReader { proxy in

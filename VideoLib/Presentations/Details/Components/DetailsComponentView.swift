@@ -360,7 +360,7 @@ struct DetailsComponentView: View {
             .foregroundStyle(KP.fg55)
             .padding(.horizontal, metrics.controlPadding)
             .frame(height: metrics.control)
-            .background(Capsule().fill(KP.chip))
+            .kpPillGround()
         }
 
         if store.trailer != nil || store.trailerSearching {
@@ -399,6 +399,10 @@ struct DetailsComponentView: View {
             }
             .buttonStyle(KPSecondaryButtonStyle())
             .help(bookmarked ? "Уже в закладках: изменить папки" : "Добавить в закладки")
+        }
+
+        if store.feedback.titleId != nil {
+            LikeButtons(store: store.scope(state: \.feedback, action: \.feedback))
         }
 
         if details.available, downloader.isRunning {
@@ -479,21 +483,6 @@ struct DetailsComponentView: View {
                 .frame(maxWidth: 640, alignment: .leading)
 
                 VStack(alignment: .leading, spacing: metrics.compact ? 10 : 12) {
-                    if let rating = details.rating {
-                        FactRow(label: "Рейтинг сайта") {
-                            SiteRating(rating: rating, rated: details.rated, votes: details.votes, canRate: isLoggedIn) { value in
-                                store.send(.rate(value))
-                            }
-                        }
-                    }
-                    // Right under the site's stars: what you think, for the recommendations (kept on this Mac).
-                    if let titleId = store.feedback.titleId {
-                        FactRow(label: "Ваша оценка") {
-                            FeedbackBarView(store: store.scope(state: \.feedback, action: \.feedback))
-                        }
-                        // «Вам подойдёт?»: only once the recommender knows enough to say (the row stays out otherwise).
-                        .kpFitVerdictRow(titleId: titleId, label: "Вам подойдёт?", spacing: metrics.compact ? 10 : 12)
-                    }
                     if details.imdbRating != nil || details.kpRating != nil || details.waRating != nil {
                         FactRow(label: "Оценки") {
                             HStack(spacing: 8) {
@@ -512,6 +501,12 @@ struct DetailsComponentView: View {
                     }
                     if let collections = details.collections, !collections.isEmpty {
                         FactRow(label: "Подборки") { ChipLinks(items: collections) }
+                    }
+                    // «Вам подойдёт?»: only once the recommender knows enough to say (nothing is drawn otherwise).
+                    if let titleId = store.feedback.titleId {
+                        Color.clear
+                            .frame(height: 0)
+                            .kpFitVerdictRow(titleId: titleId, label: "Вам подойдёт?", spacing: 0)
                     }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
@@ -719,7 +714,7 @@ private struct ChipLink<T: Named>: View {
                 .lineLimit(1)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .background(Capsule().fill(hover ? KP.chipStrong : KP.chip))
+                .kpPillGround()
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -743,7 +738,7 @@ private struct RatingLink: View {
             .font(KP.font(metrics.compact ? 12.5 : 13, .semibold))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(Capsule().fill(KP.chip))
+            .kpPillGround()
         }
         .buttonStyle(.plain)
         .help("Голосов: \(rating.votesCount)")
@@ -785,54 +780,7 @@ private struct CriticChips: View {
         .font(KP.font(metrics.compact ? 12.5 : 13, .semibold))
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
-        .background(Capsule().fill(KP.chip))
-    }
-}
-
-/// The site's ten stars: filled to its rating; under the pointer, the one you'd give (once, when signed in).
-private struct SiteRating: View {
-    let rating: Float
-    let rated: Bool
-    let votes: String?
-    let canRate: Bool
-    let rate: (Int) -> Void
-
-    @State private var hover: Int?
-
-    var body: some View {
-        HStack(spacing: 10) {
-            HStack(spacing: 2) {
-                ForEach(1 ... 10, id: \.self) { star in
-                    let lit = hover.map { star <= $0 } ?? (Float(star) <= rating.rounded())
-                    Image(hi: "star.fill")
-                        .font(.system(size: 13))
-                        .foregroundStyle(lit ? (hover != nil ? KP.sun : KP.fg80) : KP.fg.opacity(0.18))
-                        .onHover { inside in
-                            guard canRate, !rated else { return }
-                            hover = inside ? star : (hover == star ? nil : hover)
-                        }
-                        .onTapGesture {
-                            guard canRate, !rated else { return }
-                            rate(star)
-                        }
-                }
-            }
-            Text(verbatim: hover.map { "\($0)" } ?? KP.ratingText(rating))
-                .font(KP.font(14, .semibold).monospacedDigit())
-                .foregroundStyle(KP.fg)
-                .contentTransition(.numericText())
-            if let votes, hover == nil {
-                Text(verbatim: "(\(votes))")
-                    .font(KP.font(12.5))
-                    .foregroundStyle(KP.fg38)
-            }
-            if rated {
-                Text(verbatim: "вы оценили")
-                    .font(KP.font(12.5))
-                    .foregroundStyle(KP.fg38)
-            }
-        }
-        .animation(.snappy(duration: 0.12), value: hover)
+        .kpPillGround()
     }
 }
 

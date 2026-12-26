@@ -148,7 +148,7 @@ struct PlayerOverlayView: View {
             }
             .padding(.horizontal, 8)
             .frame(height: metrics.playerTransport)
-            .kpGlass()
+            .kpClearGlass(in: Capsule())
 
             Spacer()
 
@@ -173,7 +173,7 @@ struct PlayerOverlayView: View {
             .padding(.leading, 16)
             .padding(.trailing, 8)
             .frame(height: metrics.playerTransport)
-            .kpGlass()
+            .kpClearGlass(in: Capsule())
         }
         .padding(.top, 20)
         .padding(.leading, isFullScreen ? KP.gutter : 92) // the traffic lights (in a window)
@@ -259,7 +259,7 @@ struct PlayerOverlayView: View {
                 }
                 .padding(.horizontal, 8)
                 .frame(height: metrics.playerTransport)
-                .kpGlass()
+                .kpClearGlass(in: Capsule())
             }
 
             SeekBarView()

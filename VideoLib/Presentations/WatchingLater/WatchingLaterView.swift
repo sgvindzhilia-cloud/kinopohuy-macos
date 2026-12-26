@@ -220,7 +220,7 @@ private struct SmallAction: View {
             .lineLimit(1)
             .padding(.horizontal, 9)
             .frame(height: 24)
-            .background(Capsule().fill(hover ? KP.chipStrong : KP.chip))
+            .kpPillGround()
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
