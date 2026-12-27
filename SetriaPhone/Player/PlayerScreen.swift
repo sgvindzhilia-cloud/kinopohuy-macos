@@ -187,10 +187,8 @@ struct GlassIcon: View {
 
     var body: some View {
         Button(action: action) {
-            Image(hi: icon)
-                .font(.system(size: size * 0.44))
+            Picto(name: icon, size: size * 0.44 * 1.2)
                 .foregroundStyle(.white)
-                .contentTransition(.symbolEffect(.replace))
                 .frame(width: size, height: size)
                 .contentShape(Circle())
         }
@@ -391,7 +389,7 @@ private struct PlayerControls: View {
         Picker(selection: Binding { store.quality } set: { store.send(.qualitySelected($0)) }) {
             ForEach(store.movie.getAvailableQualities(), id: \.self) { Text(verbatim: $0).tag($0) }
         } label: {
-            Label(L("Качество"), image: "hi.4k.tv")
+            Label(L("Качество"), image: "bar.4k.tv")
         }
         .pickerStyle(.menu)
         Picker(selection: $rate) {
@@ -399,7 +397,7 @@ private struct PlayerControls: View {
                 Text(verbatim: value == 1 ? L("Обычная") : "\(value)×").tag(value)
             }
         } label: {
-            Label(L("Скорость"), image: "hi.gauge.with.needle")
+            Label(L("Скорость"), image: "bar.gauge.with.needle")
         }
         .pickerStyle(.menu)
         Picker(selection: Binding { store.timer } set: { store.send(.timerSelected($0)) }) {
@@ -408,13 +406,13 @@ private struct PlayerControls: View {
                 Text(verbatim: time == -1 ? L("До конца серии") : time >= 3600 ? L("1 час") : L("\(time / 60) минут")).tag(Int?.some(time))
             }
         } label: {
-            Label(L("Таймер сна"), image: "hi.moon.zzz")
+            Label(L("Таймер сна"), image: "bar.moon.zzz")
         }
         .pickerStyle(.menu)
         Picker(selection: $videoGravity) {
             ForEach(VideoGravity.allCases) { Text($0.localizedKey).tag($0) }
         } label: {
-            Label(L("Картинка"), image: "hi.arrow.up.left.and.arrow.down.right.rectangle")
+            Label(L("Картинка"), image: "bar.arrow.up.left.and.arrow.down.right.rectangle")
         }
         .pickerStyle(.menu)
     }
@@ -426,8 +424,7 @@ private struct PlayerControls: View {
                 .onAppear { store.send(.lockMask(true)) }
                 .onDisappear { store.send(.unlockMask(true)) }
         } label: {
-            Image(hi: icon)
-                .font(.system(size: 20))
+            Picto(name: icon, size: 20 * 1.2)
                 .foregroundStyle(.white)
                 .frame(width: 46, height: 44)
                 .contentShape(Rectangle())
@@ -438,8 +435,7 @@ private struct PlayerControls: View {
 
     private func plain(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(hi: icon)
-                .font(.system(size: 20))
+            Picto(name: icon, size: 20 * 1.2)
                 .foregroundStyle(.white)
                 .frame(width: 46, height: 44)
                 .contentShape(Rectangle())

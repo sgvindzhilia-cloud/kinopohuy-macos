@@ -224,8 +224,9 @@ struct SignInView: View {
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L("Закрыть"), image: .hi("xmark")) { dismiss() }
+                    BarButton("xmark", L("Закрыть")) { dismiss() }
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .presentationDetents([.medium, .large])

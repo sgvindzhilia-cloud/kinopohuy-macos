@@ -57,12 +57,13 @@ struct CatalogScreen: View {
         .toolbarTitleDisplayMode(.inlineLarge)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Menu(L("Списки"), image: .hi("line.3.horizontal.decrease")) {
+                BarMenu("line.3.horizontal.decrease", L("Списки")) {
                     ForEach(Categories.allCases, id: \.self) { category in
                         Button(category.localized) { push(.category(category)) }
                     }
                 }
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .onAppear { store.send(.onAppear) }
     }
@@ -148,8 +149,9 @@ struct ListScreen: View {
         .toolbar {
             if hasFilter {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu(L("Фильтры"), image: .hi("line.3.horizontal.decrease")) { filters }
+                    BarMenu("line.3.horizontal.decrease", L("Фильтры")) { filters }
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .onAppear { store.send(.onAppear) }
@@ -214,16 +216,15 @@ struct SearchScreen: View {
         .kpPage()
         .navigationTitle(L("Поиск"))
         .toolbarTitleDisplayMode(.inlineLarge)
-        .searchable(text: $store.query, prompt: Text(verbatim: L("Фильмы и сериалы")))
-        .autocorrectionDisabled()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Menu(L("Фильтры"), image: .hi("line.3.horizontal.decrease")) {
+                BarMenu("line.3.horizontal.decrease", L("Фильтры")) {
                     Picker(L("Фильтры"), selection: $kind) {
                         ForEach(SearchKind.allCases, id: \.self) { Text(verbatim: $0.title).tag($0) }
                     }
                 }
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .onAppear { store.send(.onAppear) }
     }

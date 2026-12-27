@@ -39,6 +39,18 @@ struct PhoneFeature {
         var watchingLater = WatchingLaterFeature.State()
         var search = SearchFeature.State()
 
+        /// A title's page is on top: it has the whole screen, without the bar.
+        var isFilmOpen: Bool {
+            let path = switch tab {
+            case .home: homePath
+            case .catalog: catalogPath
+            case .mine: minePath
+            case .search: searchPath
+            }
+            if case .details = path.last { return true }
+            return false
+        }
+
         var isPremiumPresented = false
         var isSignOutPresented = false
 
@@ -64,6 +76,8 @@ struct PhoneFeature {
         /// Opens a title, list or person in the tab on screen.
         case push(Destinations)
         case openMine(MinePage)
+        /// The open section pressed again: its first page.
+        case backToRoot
         case signInTapped
         case pickForMeTapped
         case signOutConfirmed
@@ -178,6 +192,15 @@ struct PhoneFeature {
 
             case let .home(.delegate(.push(route))):
                 push(Path.State(route), &state)
+                return .none
+
+            case .backToRoot:
+                switch state.tab {
+                case .home: state.homePath = StackState()
+                case .catalog: state.catalogPath = StackState()
+                case .mine: state.minePath = StackState()
+                case .search: state.searchPath = StackState()
+                }
                 return .none
 
             case .home(.delegate(.showWatchingLater)):

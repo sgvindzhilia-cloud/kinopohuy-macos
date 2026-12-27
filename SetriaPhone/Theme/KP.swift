@@ -25,7 +25,9 @@ extension Image {
 extension View {
     /// A tab's or page's ground, darkening towards the bottom so the tab bar's glass reads over posters.
     func kpPage(fade: Bool = true) -> some View {
-        frame(maxWidth: .infinity, maxHeight: .infinity)
+        // The last rows come to rest above the bar.
+        safeAreaPadding(.bottom, fade ? BottomBar.height - 4 : 0)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(KP.bg.ignoresSafeArea())
             .overlay(alignment: .bottom) {
                 if fade {
@@ -213,8 +215,7 @@ struct SectionHeader: View {
             Button(action: action) {
                 HStack(spacing: 6) {
                     text
-                    Image(hi: "chevron.right")
-                        .font(.system(size: 14, weight: .semibold))
+                    Picto(name: "chevron.right", size: 14 * 1.2)
                         .foregroundStyle(.secondary)
                 }
                 .contentShape(Rectangle())
@@ -323,7 +324,7 @@ struct PrimaryLabel: View {
             if loading {
                 ProgressView().tint(KP.ink)
             } else if let icon {
-                Image(hi: icon).font(.system(size: 16))
+                Picto(name: icon, size: 16 * 1.2)
             }
             Text(verbatim: title)
                 .font(.system(size: 17, weight: .semibold))
@@ -368,16 +369,14 @@ struct NavigationRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 14) {
-                Image(hi: icon)
-                    .font(.system(size: 20))
+                Picto(name: icon, size: 20 * 1.2)
                     .frame(width: 23)
                 Text(verbatim: title).font(.system(size: 17))
                 Spacer(minLength: 8)
                 if let detail {
                     Text(verbatim: detail).font(.system(size: 17)).foregroundStyle(.secondary)
                 }
-                Image(hi: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
+                Picto(name: "chevron.right", size: 13 * 1.2)
                     .foregroundStyle(.tertiary)
             }
             .foregroundStyle(.white)
@@ -396,7 +395,7 @@ struct ErrorNote: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Image(hi: "wifi.exclamationmark").font(.system(size: 34)).foregroundStyle(.secondary)
+            Picto(name: "wifi.exclamationmark", size: 34 * 1.2).foregroundStyle(.secondary)
             Text(verbatim: error.kpMessage)
                 .font(.system(size: 15))
                 .foregroundStyle(.secondary)
@@ -416,7 +415,7 @@ struct EmptyNote: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Image(hi: icon).font(.system(size: 34)).foregroundStyle(.secondary)
+            Picto(name: icon, size: 34 * 1.2).foregroundStyle(.secondary)
             Text(verbatim: text)
                 .font(.system(size: 15))
                 .foregroundStyle(.secondary)

@@ -63,8 +63,9 @@ struct MineScreen: View {
         .toolbarTitleDisplayMode(.inlineLarge)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Настройки"), image: .hi("gearshape")) { store.send(.openMine(.settings)) }
+                BarButton("gearshape", L("Настройки")) { store.send(.openMine(.settings)) }
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .onAppear { if isLoggedIn { watching.send(.onAppear) } }
     }
@@ -149,8 +150,9 @@ struct BookmarksScreen: View {
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Новая папка"), image: .hi("folder.badge.plus")) { store.send(.createTapped) }
+                BarButton("folder.badge.plus", L("Новая папка")) { store.send(.createTapped) }
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .onAppear { store.send(.onAppear) }
         .onChange(of: store.bookmarks.data?.map(\.bookmarkId), initial: true) { _, ids in
@@ -259,8 +261,9 @@ struct UpdatesView: View {
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L("Закрыть"), image: .hi("xmark")) { dismiss() }
+                    BarButton("xmark", L("Закрыть")) { dismiss() }
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .onAppear { store.send(.reload) }
@@ -384,8 +387,9 @@ struct PickView: View {
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L("Закрыть"), image: .hi("xmark")) { dismiss() }
+                    BarButton("xmark", L("Закрыть")) { dismiss() }
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .onAppear { store.send(.onAppear) }

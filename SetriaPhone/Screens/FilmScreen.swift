@@ -68,9 +68,13 @@ struct FilmScreen: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ShareLink(item: mirror.appending(path: store.id, directoryHint: .notDirectory)) {
-                    Image(hi: "square.and.arrow.up")
+                    BarIcon(name: "square.and.arrow.up")
                 }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(L("Поделиться"))
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .onAppear {
             store.send(.onAppear)
@@ -178,7 +182,7 @@ struct FilmScreen: View {
 
     private func glassLabel(_ title: String, icon: String) -> some View {
         HStack(spacing: 8) {
-            Image(hi: icon).font(.system(size: 17))
+            Picto(name: icon, size: 17 * 1.2)
             Text(verbatim: title).font(.system(size: 16, weight: .semibold)).lineLimit(1)
         }
         .foregroundStyle(.white)
@@ -204,12 +208,12 @@ struct FilmScreen: View {
             }
         } label: {
             HStack(spacing: 8) {
-                Image(hi: "waveform").font(.system(size: 17))
+                Picto(name: "waveform", size: 17 * 1.2)
                 Text(verbatim: selected?.name ?? L("Озвучка"))
                     .font(.system(size: 16, weight: .semibold))
                     .lineLimit(1)
                 Spacer(minLength: 2)
-                Image(hi: "chevron.down").font(.system(size: 12, weight: .semibold))
+                Picto(name: "chevron.down", size: 12 * 1.2)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
@@ -222,35 +226,39 @@ struct FilmScreen: View {
         .disabled(store.selection?.details == nil)
     }
 
-    /// Bookmark, like, dislike and the reviews in one glass capsule.
+    /// Like and dislike together in one capsule; the bookmark and the reviews in circles of their own.
     private func tools(_ details: MovieDetailed) -> some View {
-        let liked = store.feedback.level == .like || store.feedback.level == .love
-        let disliked = store.feedback.level == .notForMe
-        return HStack(spacing: 0) {
-            tool(store.isBookmarked == true ? "bookmark.fill" : "bookmark", L("Закладки")) {
-                store.send(.bookmarksTapped)
+        let level: TasteLevel? = store.feedback.level
+        let liked: Bool = level == .like || level == .love
+        let disliked: Bool = level == .notForMe
+        let saved: Bool = store.isBookmarked == true
+        return HStack(spacing: 10) {
+            HStack(spacing: 0) {
+                tool(liked ? "hand.thumbsup.fill" : "hand.thumbsup", L("Нравится")) {
+                    store.send(.feedback(.levelTapped(level == .love ? .love : .like)), animation: .snappy)
+                }
+                tool(disliked ? "hand.thumbsdown.fill" : "hand.thumbsdown", L("Не нравится")) {
+                    store.send(.feedback(.levelTapped(.notForMe)), animation: .snappy)
+                }
             }
-            .disabled(!isLoggedIn)
-            .opacity(isLoggedIn ? 1 : 0.4)
-            tool(liked ? "hand.thumbsup.fill" : "hand.thumbsup", L("Нравится")) {
-                store.send(.feedback(.levelTapped(store.feedback.level == .love ? .love : .like)), animation: .snappy)
-            }
-            tool(disliked ? "hand.thumbsdown.fill" : "hand.thumbsdown", L("Не нравится")) {
-                store.send(.feedback(.levelTapped(.notForMe)), animation: .snappy)
+            .glassEffect(.regular.interactive(), in: .capsule)
+
+            if isLoggedIn {
+                tool(saved ? "bookmark.fill" : "bookmark", L("Закладки")) { store.send(.bookmarksTapped) }
+                    .frame(width: 50)
+                    .glassEffect(.regular.interactive(), in: .circle)
             }
             tool("bubble.left.and.bubble.right", L("Отзывы")) { store.send(.push(.comments(details))) }
+                .frame(width: 50)
+                .glassEffect(.regular.interactive(), in: .circle)
         }
         .frame(height: 50)
-        .padding(.horizontal, 8)
-        .glassEffect(.regular, in: .capsule)
     }
 
     private func tool(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(hi: icon)
-                .font(.system(size: 21))
+            Picto(name: icon, size: 24)
                 .foregroundStyle(.white)
-                .contentTransition(.symbolEffect(.replace))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
         }
@@ -404,7 +412,7 @@ struct FilmScreen: View {
                             HStack(spacing: 6) {
                                 Text(verbatim: selection.selectedSeason.map(Self.seasonName) ?? L("Сезон"))
                                     .font(.system(size: 15, weight: .semibold))
-                                Image(hi: "chevron.down").font(.system(size: 11, weight: .semibold))
+                                Picto(name: "chevron.down", size: 11 * 1.2)
                             }
                             .foregroundStyle(.white)
                             .padding(.horizontal, 14)
@@ -443,7 +451,7 @@ struct FilmScreen: View {
                     .id(season.id)
 
                     if let next = schedule.nextRelease(season: season) {
-                        Label { Text(verbatim: next) } icon: { Image(hi: "calendar") }
+                        Label { Text(verbatim: next) } icon: { Picto(name: "calendar", size: 16) }
                             .font(.system(size: 13))
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, KP.gutter)
@@ -548,7 +556,7 @@ private struct EpisodeTile: View {
                     Text(verbatim: isNumber ? number : "")
                         .font(.system(size: 26, weight: .bold))
                     Spacer()
-                    if watched { Image(hi: "checkmark.circle.fill").font(.system(size: 15)) }
+                    if watched { Picto(name: "checkmark.circle.fill", size: 15 * 1.2) }
                 }
                 Spacer(minLength: 0)
                 Text(verbatim: isNumber ? name ?? L("серия") : number)
@@ -622,7 +630,7 @@ private struct FoldersView: View {
                                 Text(verbatim: folder.name)
                                 Spacer()
                                 if folder.isChecked == true {
-                                    Image(hi: "checkmark").foregroundStyle(.blue)
+                                    Picto(name: "checkmark", size: 20).foregroundStyle(.blue)
                                 }
                             }
                             .foregroundStyle(.white)
@@ -632,7 +640,7 @@ private struct FoldersView: View {
                     .listRowBackground(KP.surface)
 
                     Button { store.send(.createTapped) } label: {
-                        Label(L("Новая папка"), image: "hi.folder.badge.plus").foregroundStyle(.white)
+                        Label(L("Новая папка"), image: "bar.folder.badge.plus").foregroundStyle(.white)
                     }
                     .listRowBackground(KP.surface)
                 } else if let error = store.bookmarks.error {
@@ -793,7 +801,7 @@ private struct CommentRow: View {
                 .foregroundStyle(.white.opacity(0.88))
             Button { like(comment) } label: {
                 HStack(spacing: 5) {
-                    Image(hi: comment.isLiked ? "hand.thumbsup.fill" : "hand.thumbsup")
+                    Picto(name: comment.isLiked ? "hand.thumbsup.fill" : "hand.thumbsup", size: 18)
                     if comment.likesCount > 0 { Text(verbatim: "\(comment.likesCount)") }
                 }
                 .font(.system(size: 14))

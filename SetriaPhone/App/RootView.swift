@@ -57,34 +57,44 @@ struct RootView: View {
             .onChange(of: mirror) { store.send(.siteAddressChanged) }
     }
 
-    /// The system's own glass tab bar, the search in a circle of its own.
+    /// Four stacks of pages; the bar under them is our own (see BottomBar), away on a title's page.
     private var tabs: some View {
         TabView(selection: $store.tab) {
-            SwiftUI.Tab(L("Главная"), image: "hi.house", value: PhoneFeature.Tab.home) {
+            SwiftUI.Tab(L("Главная"), image: "bar.house", value: PhoneFeature.Tab.home) {
                 NavigationStack(path: $store.scope(state: \.homePath, action: \.homePath)) {
                     HomeScreen(store: store.scope(state: \.home, action: \.home))
                 } destination: { PageView(store: $0) }
+                    .toolbarVisibility(.hidden, for: .tabBar)
             }
 
-            SwiftUI.Tab(L("Каталог"), image: "hi.square.grid.2x2", value: PhoneFeature.Tab.catalog) {
+            SwiftUI.Tab(L("Каталог"), image: "bar.square.grid.2x2", value: PhoneFeature.Tab.catalog) {
                 NavigationStack(path: $store.scope(state: \.catalogPath, action: \.catalogPath)) {
                     CatalogScreen(store: store.scope(state: \.catalog, action: \.catalog))
                 } destination: { PageView(store: $0) }
+                    .toolbarVisibility(.hidden, for: .tabBar)
             }
 
-            SwiftUI.Tab(L("Моё"), image: "hi.person.fill", value: PhoneFeature.Tab.mine) {
+            SwiftUI.Tab(L("Моё"), image: "bar.person.fill", value: PhoneFeature.Tab.mine) {
                 NavigationStack(path: $store.scope(state: \.minePath, action: \.minePath)) {
                     MineScreen(store: store)
                 } destination: { PageView(store: $0) }
+                    .toolbarVisibility(.hidden, for: .tabBar)
             }
 
-            SwiftUI.Tab(L("Поиск"), image: "hi.magnifyingglass", value: PhoneFeature.Tab.search, role: .search) {
+            SwiftUI.Tab(L("Поиск"), image: "bar.magnifyingglass", value: PhoneFeature.Tab.search) {
                 NavigationStack(path: $store.scope(state: \.searchPath, action: \.searchPath)) {
                     SearchScreen(store: store.scope(state: \.search, action: \.search))
                 } destination: { PageView(store: $0) }
+                    .toolbarVisibility(.hidden, for: .tabBar)
             }
         }
-        .tint(.blue)
+        .overlay(alignment: .bottom) {
+            if !store.isFilmOpen {
+                BottomBar(store: store)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.smooth(duration: 0.3), value: store.isFilmOpen)
     }
 }
 
@@ -93,6 +103,11 @@ private struct PageView: View {
     let store: StoreOf<PhoneFeature.Path>
 
     var body: some View {
+        page.toolbarVisibility(.hidden, for: .tabBar)
+    }
+
+    @ViewBuilder
+    private var page: some View {
         switch store.case {
         case let .details(store): FilmScreen(store: store)
         case let .list(store): ListScreen(store: store)

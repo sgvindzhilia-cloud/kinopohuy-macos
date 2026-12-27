@@ -94,8 +94,9 @@ struct HomeScreen: View {
             .sharedBackgroundVisibility(.hidden)
 
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Новые серии"), image: .hi("bell")) { store.send(.seriesUpdatesTapped) }
+                BarButton("bell", L("Новые серии")) { store.send(.seriesUpdatesTapped) }
             }
+            .sharedBackgroundVisibility(.hidden)
         }
         .toolbarTitleDisplayMode(.inline)
         .onAppear { store.send(.onAppear) }
@@ -142,8 +143,7 @@ struct HomeScreen: View {
                                 opened(slide)
                                 push(.details(simple))
                             } label: {
-                                Image(hi: "info.circle")
-                                    .font(.system(size: 20))
+                                Picto(name: "info.circle", size: 20 * 1.2)
                                     .foregroundStyle(.white)
                                     .frame(width: 50, height: 50)
                                     .contentShape(Circle())
