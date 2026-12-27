@@ -74,10 +74,7 @@ struct HomeScreen: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
-        .onScrollGeometryChange(for: Double.self) { geometry in
-            // In steps, so the page isn't redrawn at every point.
-            (min(1, max(0, (geometry.contentOffset.y + geometry.contentInsets.top) / 80)) * 20).rounded() / 20
-        } action: { _, value in
+        .onScrollGeometryChange(for: Double.self, of: Self.shade) { _, value in
             scrolled = value
         }
         .refreshable { store.send(.reload) }
@@ -105,6 +102,14 @@ struct HomeScreen: View {
         .toolbarVisibility(.hidden, for: .navigationBar)
         .onAppear { store.send(.onAppear) }
         .alert($store.scope(state: \.alert, action: \.alert))
+    }
+
+    /// How far the page has moved up, 0…1 over its first 80 points. In steps, so it isn't redrawn at every point.
+    private nonisolated static func shade(_ geometry: ScrollGeometry) -> Double {
+        let moved: CGFloat = geometry.contentOffset.y + geometry.contentInsets.top
+        let part: Double = min(1.0, max(0.0, Double(moved) / 80.0))
+        let steps: Double = (part * 20.0).rounded()
+        return steps / 20.0
     }
 
     private func rank(_ movie: MovieSimple, in movies: [MovieSimple]) -> Int? {
