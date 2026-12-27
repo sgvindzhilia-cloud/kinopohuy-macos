@@ -1,8 +1,8 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The bar at the foot of the tabs: the three sections together in one glass capsule, the search apart in a circle. In
-/// the search the capsule folds into a circle with the section you came from, and the circle opens into the field.
+/// The bar at the foot of the tabs: the three sections together in one glass capsule, the search apart in an
+/// oval. In the search the capsule folds into an oval with the section you came from, and the other opens into the field.
 /// Our own, since the system's bar changed its shape from iOS 26 to 27.
 struct BottomBar: View {
     @Bindable var store: StoreOf<PhoneFeature>
@@ -19,7 +19,7 @@ struct BottomBar: View {
         GlassEffectContainer(spacing: 4) {
             HStack(spacing: 10) {
                 if store.tab == .search {
-                    circle(Self.icon(section), Self.title(section)) { open(section) }
+                    oval(section)
                         .glassEffectID("sections", in: glass)
                     field
                         .glassEffectID("search", in: glass)
@@ -33,7 +33,7 @@ struct BottomBar: View {
                     .glassEffect(.regular.interactive(), in: .capsule)
                     .glassEffectID("sections", in: glass)
 
-                    circle("magnifyingglass", L("Поиск")) { open(.search) }
+                    oval(.search)
                         .glassEffectID("search", in: glass)
                 }
             }
@@ -67,16 +67,23 @@ struct BottomBar: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func circle(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Picto(name: icon, size: 25)
-                .foregroundStyle(.white)
-                .frame(width: Self.height, height: Self.height)
-                .contentShape(Circle())
+    /// A section on its own: an oval with its icon and name, like those in the capsule.
+    private func oval(_ tab: PhoneFeature.Tab) -> some View {
+        Button { open(tab) } label: {
+            VStack(spacing: 3) {
+                Picto(name: Self.icon(tab), size: 23)
+                Text(verbatim: Self.title(tab))
+                    .font(.system(size: 10, weight: .semibold))
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+            .foregroundStyle(.white)
+            .frame(width: 84, height: Self.height)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .circle)
-        .accessibilityLabel(title)
+        .glassEffect(.regular.interactive(), in: .capsule)
+        .accessibilityLabel(Self.title(tab))
     }
 
     /// Through the search's own action, so it searches as you type.
