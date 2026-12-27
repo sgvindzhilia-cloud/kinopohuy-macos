@@ -8,8 +8,6 @@ struct HomeScreen: View {
 
     @Environment(\.push) private var push
     @Environment(\.kpWatchHistory) private var history
-    /// 0 at the very top, 1 once the film has moved up under the logo.
-    @State private var scrolled = 0.0
 
     var body: some View {
         ScrollView {
@@ -74,9 +72,7 @@ struct HomeScreen: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
-        .onScrollGeometryChange(for: Double.self, of: Self.shade) { _, value in
-            scrolled = value
-        }
+        .kpTopShade()
         .refreshable { store.send(.reload) }
         .overlay {
             if let error = store.categories.error {
@@ -84,7 +80,6 @@ struct HomeScreen: View {
             }
         }
         .kpPage()
-        .overlay(alignment: .top) { TopGround(strength: scrolled) }
         .overlay(alignment: .top) {
             HStack(spacing: 7) {
                 Image(.appLogo)
@@ -102,14 +97,6 @@ struct HomeScreen: View {
         .toolbarVisibility(.hidden, for: .navigationBar)
         .onAppear { store.send(.onAppear) }
         .alert($store.scope(state: \.alert, action: \.alert))
-    }
-
-    /// How far the page has moved up, 0…1 over its first 80 points. In steps, so it isn't redrawn at every point.
-    private nonisolated static func shade(_ geometry: ScrollGeometry) -> Double {
-        let moved: CGFloat = geometry.contentOffset.y + geometry.contentInsets.top
-        let part: Double = min(1.0, max(0.0, Double(moved) / 80.0))
-        let steps: Double = (part * 20.0).rounded()
-        return steps / 20.0
     }
 
     private func rank(_ movie: MovieSimple, in movies: [MovieSimple]) -> Int? {
@@ -203,36 +190,6 @@ struct HomeScreen: View {
 
     private func opened(_ slide: HomeFeature.HeroSlide) {
         if let id = slide.recId { store.send(.recOpened(id)) }
-    }
-}
-
-/// Behind the logo and the bell: nothing while the film is at the top, and as the page moves up under them, a soft
-/// blur, as under the system's own bars.
-private struct TopGround: View {
-    let strength: Double
-
-    var body: some View {
-        ZStack {
-            Rectangle()
-                .fill(.ultraThinMaterial)
-                .opacity(strength)
-            LinearGradient(colors: [KP.bg.opacity(0.7), KP.bg.opacity(0.4)], startPoint: .top, endPoint: .bottom)
-                .opacity(strength)
-        }
-        // Melts away downwards, without an edge.
-        .mask {
-            LinearGradient(
-                stops: [
-                    .init(color: .black, location: 0),
-                    .init(color: .black, location: 0.5),
-                    .init(color: .clear, location: 1),
-                ],
-                startPoint: .top, endPoint: .bottom
-            )
-        }
-        .frame(height: 84)
-        .ignoresSafeArea(edges: .top)
-        .allowsHitTesting(false)
     }
 }
 

@@ -9,6 +9,7 @@ struct FilmScreen: View {
     @Bindable var store: StoreOf<DetailsFeature>
 
     @Environment(\.push) private var push
+    @Environment(\.dismiss) private var dismiss
     @Default(.isLoggedIn) private var isLoggedIn
     @Default(.mirror) private var mirror
 
@@ -57,30 +58,39 @@ struct FilmScreen: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .kpTopShade()
         .overlay {
             if let error = store.details.error {
                 ErrorNote(error: error) { store.send(.reload) }
             }
         }
         .kpPage(fade: false)
-        .toolbarTitleDisplayMode(.inline)
         .toolbarVisibility(.hidden, for: .tabBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(item: mirror.appending(path: store.id, directoryHint: .notDirectory)) {
-                    BarIcon(name: "square.and.arrow.up")
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(L("Поделиться"))
-            }
-            .sharedBackgroundVisibility(.hidden)
-        }
+        .overlay(alignment: .top) { buttons }
+        // No bar of any kind over the picture: only the two circles.
+        .toolbarVisibility(.hidden, for: .navigationBar)
+        .background { SwipeBack() }
         .onAppear {
             store.send(.onAppear)
             store.send(.feedback(.onAppear))
             refreshPositions()
         }
         .onChange(of: readiness, initial: true) { startIfReady() }
+    }
+
+    /// Back and share, on the picture itself.
+    private var buttons: some View {
+        HStack {
+            BarButton("chevron.left", L("Назад")) { dismiss() }
+            Spacer()
+            ShareLink(item: mirror.appending(path: store.id, directoryHint: .notDirectory)) {
+                BarIcon(name: "square.and.arrow.up")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("Поделиться"))
+        }
+        .padding(.horizontal, KP.gutter)
+        .frame(height: 56)
     }
 
     // MARK: - Heading
