@@ -8,6 +8,8 @@ struct HomeScreen: View {
 
     @Environment(\.push) private var push
     @Environment(\.kpWatchHistory) private var history
+    /// 0 at the very top, 1 once the film has moved up under the logo.
+    @State private var scrolled = 0.0
 
     var body: some View {
         ScrollView {
@@ -72,6 +74,12 @@ struct HomeScreen: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .onScrollGeometryChange(for: Double.self) { geometry in
+            // In steps, so the page isn't redrawn at every point.
+            (min(1, max(0, geometry.contentOffset.y / 80)) * 20).rounded() / 20
+        } action: { _, value in
+            scrolled = value
+        }
         .refreshable { store.send(.reload) }
         .overlay {
             if let error = store.categories.error {
@@ -79,6 +87,7 @@ struct HomeScreen: View {
             }
         }
         .kpPage()
+        .overlay(alignment: .top) { TopGround(strength: scrolled) }
         .overlay(alignment: .top) {
             HStack(spacing: 7) {
                 Image(.appLogo)
@@ -189,6 +198,34 @@ struct HomeScreen: View {
 
     private func opened(_ slide: HomeFeature.HeroSlide) {
         if let id = slide.recId { store.send(.recOpened(id)) }
+    }
+}
+
+/// Behind the logo and the bell: a soft shade over the film, and as the page moves up, the blur of the system's bars.
+private struct TopGround: View {
+    let strength: Double
+
+    var body: some View {
+        ZStack {
+            Rectangle()
+                .fill(.ultraThinMaterial)
+                .opacity(strength)
+            LinearGradient(colors: [KP.bg.opacity(0.55 + 0.35 * strength), KP.bg.opacity(0.35 + 0.35 * strength)], startPoint: .top, endPoint: .bottom)
+        }
+        // Melts away downwards, without an edge.
+        .mask {
+            LinearGradient(
+                stops: [
+                    .init(color: .black, location: 0),
+                    .init(color: .black, location: 0.5),
+                    .init(color: .clear, location: 1),
+                ],
+                startPoint: .top, endPoint: .bottom
+            )
+        }
+        .frame(height: 84)
+        .ignoresSafeArea(edges: .top)
+        .allowsHitTesting(false)
     }
 }
 
