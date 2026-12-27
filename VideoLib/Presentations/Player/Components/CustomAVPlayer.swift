@@ -24,7 +24,9 @@ class CustomAVPlayer: AVPlayer {
 
         allowsExternalPlayback = true
         preventsDisplaySleepDuringVideoPlayback = true
-        audiovisualBackgroundPlaybackPolicy = .pauses
+        #if os(macOS)
+            audiovisualBackgroundPlaybackPolicy = .pauses
+        #endif
 
         replaceCurrentItem(with: playerItem)
     }

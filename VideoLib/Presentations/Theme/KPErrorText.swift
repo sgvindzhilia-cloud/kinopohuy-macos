@@ -12,10 +12,18 @@ extension Error {
         if let urlError = underlying as? URLError {
             switch urlError.code {
             case .cannotFindHost, .dnsLookupFailed, .cannotConnectToHost, .secureConnectionFailed, .badServerResponse:
-                return L("Сайт не открывается по этому адресу. Проверьте адрес в настройках (⌘,).")
+                #if os(macOS)
+                    return L("Сайт не открывается по этому адресу. Проверьте адрес в настройках (⌘,).")
+                #else
+                    return L("Сайт не открывается по этому адресу. Проверьте адрес в настройках.")
+                #endif
             case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed:
                 // An unreachable address shows up this way too, not only a dead network.
-                return L("Не удалось соединиться с сайтом. Проверьте интернет или адрес сайта в настройках (⌘,).")
+                #if os(macOS)
+                    return L("Не удалось соединиться с сайтом. Проверьте интернет или адрес сайта в настройках (⌘,).")
+                #else
+                    return L("Не удалось соединиться с сайтом. Проверьте интернет или адрес сайта в настройках.")
+                #endif
             case .timedOut:
                 return L("Сайт долго не отвечает. Попробуйте ещё раз.")
             default:

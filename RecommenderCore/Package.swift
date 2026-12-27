@@ -12,6 +12,7 @@ let package = Package(
     name: "RecommenderCore",
     platforms: [
         .macOS(.v15),
+        .iOS(.v18),
     ],
     products: [
         .library(name: "RecommenderCore", targets: ["RecommenderCore"]),

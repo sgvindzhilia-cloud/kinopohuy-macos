@@ -117,8 +117,3 @@ struct FitVerdictView: View {
         }
     }
 }
-
-extension Notification.Name {
-    /// A title was rated or marked seen on its page (the object is its id): what asks «подойдёт?» steps aside.
-    static let recRatingChanged = Notification.Name("recRatingChanged")
-}

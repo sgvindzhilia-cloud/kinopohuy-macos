@@ -22,12 +22,24 @@
 		DEE64D0B2C8869D0002C2F2F /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = DEE64D0A2C8869D0002C2F2F /* Sparkle */; };
 		DEEDFD71304B26490074D4F4 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = DEEDFD70304B26490074D4F4 /* Dependencies */; };
 		DEEDFD74304B26490074D4F4 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = DEEDFD73304B26490074D4F4 /* ComposableArchitecture */; };
+		5E781A000000000000000020 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000040 /* SwiftSoup */; };
+		5E781A000000000000000021 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000041 /* Algorithms */; };
+		5E781A000000000000000022 /* OrderedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000042 /* OrderedCollections */; };
+		5E781A000000000000000023 /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000043 /* Defaults */; };
+		5E781A000000000000000024 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000044 /* Alamofire */; };
+		5E781A000000000000000025 /* RecommenderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000045 /* RecommenderCore */; };
+		5E781A000000000000000026 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000046 /* Kingfisher */; };
+		5E781A000000000000000027 /* LRUCache in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000047 /* LRUCache */; };
+		5E781A000000000000000028 /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000048 /* SQLiteData */; };
+		5E781A000000000000000029 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A000000000000000049 /* Dependencies */; };
+		5E781A00000000000000002A /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 5E781A00000000000000004A /* ComposableArchitecture */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		04B3CA742BA06C9C0039F76E /* VideoLib.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VideoLib.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE2D67352DC3D13700A9187C /* LicensesList */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = LicensesList; sourceTree = "<group>"; };
 		AA51EC0012E0B0A100C0FFEE /* RecommenderCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = RecommenderCore; sourceTree = "<group>"; };
+		5E781A000000000000000002 /* Setria.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Setria.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -38,6 +50,112 @@
 			);
 			target = 04B3CA732BA06C9C0039F76E /* VideoLib */;
 		};
+		5E781A00000000000000000A /* Exceptions for "VideoLib" folder in "SetriaPhone" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Core/AppUI.swift,
+				Core/AppUpdates.swift,
+				Core/Downloader.swift,
+				Core/Windows.swift,
+				Domain/Entities/ExternalPlayers.swift,
+				Presentations/AppFeature.swift,
+				Presentations/Bookmarks/BookmarksView.swift,
+				Presentations/Categories/CategoriesView.swift,
+				Presentations/Categories/Components/CategoriesTypeView.swift,
+				Presentations/Collections/CollectionsView.swift,
+				Presentations/Comments/CommentsView.swift,
+				Presentations/Comments/Components/CommentTextAreaView.swift,
+				Presentations/Comments/Components/CommentTextView.swift,
+				Presentations/Comments/Components/CommentView.swift,
+				Presentations/Comments/Components/FormatButtonView.swift,
+				Presentations/Comments/Components/SpoilerTextRenderer.swift,
+				Presentations/Components/Cards/CardView.swift,
+				Presentations/Components/Cards/CollectionCardView.swift,
+				Presentations/Components/Cards/WatchingLaterCardView.swift,
+				Presentations/Components/DownloadsView.swift,
+				Presentations/Components/ImageView.swift,
+				Presentations/Components/LicensesView.swift,
+				Presentations/Components/Sheets/BookmarksSheetView.swift,
+				Presentations/Components/Sheets/CommentReportSheetView.swift,
+				Presentations/Components/Sheets/CommentsRulesSheetView.swift,
+				Presentations/Components/Sheets/CreateBookmarkSheetView.swift,
+				Presentations/Components/Sheets/DownloadSheetView.swift,
+				Presentations/Components/Sheets/OpenExternalPlayerSheetView.swift,
+				Presentations/Components/Sheets/RenameBookmarkSheetView.swift,
+				Presentations/Components/Sheets/RestoreSheetView.swift,
+				Presentations/Components/Sheets/ScheduleSheetView.swift,
+				Presentations/Components/Sheets/SeriesUpdatesSheetView.swift,
+				Presentations/Components/Sheets/SignInSheetView.swift,
+				Presentations/Components/Sheets/SignUpSheetView.swift,
+				Presentations/Components/Sheets/WatchSheetView.swift,
+				Presentations/Components/SnowfallView.swift,
+				Presentations/Components/UpdateButton.swift,
+				Presentations/ContentView.swift,
+				Presentations/Details/Components/DetailsComponentView.swift,
+				Presentations/Details/Components/WatchOptionsView.swift,
+				Presentations/Details/DetailsView.swift,
+				Presentations/Home/HomeView.swift,
+				Presentations/List/ListView.swift,
+				Presentations/Person/Components/PersonDetailsView.swift,
+				Presentations/Person/Components/PersonMoviesRowView.swift,
+				Presentations/Person/PersonView.swift,
+				Presentations/Player/Components/AirPlayButtonView.swift,
+				Presentations/Player/Components/CustomAVPlayerView.swift,
+				Presentations/Player/Components/GlowImageView.swift,
+				Presentations/Player/Components/NextTimerView.swift,
+				Presentations/Player/Components/PlayerHUDView.swift,
+				Presentations/Player/Components/PlayerOverlayView.swift,
+				Presentations/Player/Components/PlayerPauseScreenView.swift,
+				Presentations/Player/Components/SeekBarView.swift,
+				Presentations/Player/Components/SliderWithTextView.swift,
+				Presentations/Player/Components/SliderWithoutTextView.swift,
+				Presentations/Player/PlayerView.swift,
+				Presentations/Recommendations/Explain/FitVerdictView.swift,
+				Presentations/Recommendations/Explain/WhyThisView.swift,
+				Presentations/Recommendations/Feedback/LikeButtons.swift,
+				Presentations/Recommendations/Feedback/PostPlayRatingView.swift,
+				Presentations/Recommendations/Feedback/TitleActions.swift,
+				Presentations/Recommendations/Home/RecCardView.swift,
+				Presentations/Recommendations/Home/RecLearningCard.swift,
+				Presentations/Recommendations/PickForMe/PickForMeView.swift,
+				Presentations/Recommendations/Settings/RecommendationsSettings.swift,
+				Presentations/Recommendations/TasteOnboarding/TasteOnboardingView.swift,
+				Presentations/Search/SearchView.swift,
+				Presentations/Settings/AboutViews.swift,
+				Presentations/Settings/OnboardingView.swift,
+				Presentations/Settings/SettingsComponents.swift,
+				Presentations/Settings/SettingsSections.swift,
+				Presentations/Settings/SettingsView.swift,
+				Presentations/Settings/SiteAddressEditor.swift,
+				Presentations/Settings/UpdatesSettings.swift,
+				Presentations/Theme/KP.swift,
+				Presentations/Theme/KPComponents.swift,
+				Presentations/Theme/KPDemo.swift,
+				Presentations/Theme/KPGlass.swift,
+				Presentations/Theme/KPMetrics.swift,
+				Presentations/Theme/KPNavigation.swift,
+				Presentations/Theme/KPPosterCard.swift,
+				Presentations/Theme/KPRemoteImage.swift,
+				Presentations/Theme/KPScrollState.swift,
+				Presentations/Theme/KPSidebar.swift,
+				Presentations/WatchingLater/WatchingLaterView.swift,
+				Resources/Info.plist,
+				Resources/VideoLib.entitlements,
+				"Resources/aria2c-arm64",
+				"Resources/aria2c-x86_64",
+				Utils/NSImage.swift,
+				Utils/RemoveBackgroundImageProcessor.swift,
+				VideoLibApp.swift,
+			);
+			target = 5E781A000000000000000001 /* SetriaPhone */;
+		};
+		5E781A00000000000000000B /* Exceptions for "SetriaPhone" folder in "SetriaPhone" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5E781A000000000000000001 /* SetriaPhone */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -45,8 +163,17 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				DEF82E2E2FEAB284007591E8 /* Exceptions for "VideoLib" folder in "VideoLib" target */,
+				5E781A00000000000000000A /* Exceptions for "VideoLib" folder in "SetriaPhone" target */,
 			);
 			path = VideoLib;
+			sourceTree = "<group>";
+		};
+		5E781A000000000000000009 /* SetriaPhone */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5E781A00000000000000000B /* Exceptions for "SetriaPhone" folder in "SetriaPhone" target */,
+			);
+			path = SetriaPhone;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -74,6 +201,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5E781A000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E781A000000000000000020 /* SwiftSoup in Frameworks */,
+				5E781A000000000000000021 /* Algorithms in Frameworks */,
+				5E781A000000000000000022 /* OrderedCollections in Frameworks */,
+				5E781A000000000000000023 /* Defaults in Frameworks */,
+				5E781A000000000000000024 /* Alamofire in Frameworks */,
+				5E781A000000000000000025 /* RecommenderCore in Frameworks */,
+				5E781A000000000000000026 /* Kingfisher in Frameworks */,
+				5E781A000000000000000027 /* LRUCache in Frameworks */,
+				5E781A000000000000000028 /* SQLiteData in Frameworks */,
+				5E781A000000000000000029 /* Dependencies in Frameworks */,
+				5E781A00000000000000002A /* ComposableArchitecture in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -83,6 +228,7 @@
 				DE2D67352DC3D13700A9187C /* LicensesList */,
 				AA51EC0012E0B0A100C0FFEE /* RecommenderCore */,
 				DE92A9F62E9D275B00252B87 /* VideoLib */,
+				5E781A000000000000000009 /* SetriaPhone */,
 				04B3CA752BA06C9C0039F76E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -91,6 +237,7 @@
 			isa = PBXGroup;
 			children = (
 				04B3CA742BA06C9C0039F76E /* VideoLib.app */,
+				5E781A000000000000000002 /* Setria.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -133,6 +280,40 @@
 			);
 			productName = VideoLib;
 			productReference = 04B3CA742BA06C9C0039F76E /* VideoLib.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5E781A000000000000000001 /* SetriaPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E781A000000000000000006 /* Build configuration list for PBXNativeTarget "SetriaPhone" */;
+			buildPhases = (
+				5E781A000000000000000003 /* Sources */,
+				5E781A000000000000000004 /* Frameworks */,
+				5E781A000000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DE92A9F62E9D275B00252B87 /* VideoLib */,
+				5E781A000000000000000009 /* SetriaPhone */,
+			);
+			name = SetriaPhone;
+			packageProductDependencies = (
+				5E781A000000000000000040 /* SwiftSoup */,
+				5E781A000000000000000041 /* Algorithms */,
+				5E781A000000000000000042 /* OrderedCollections */,
+				5E781A000000000000000043 /* Defaults */,
+				5E781A000000000000000044 /* Alamofire */,
+				5E781A000000000000000045 /* RecommenderCore */,
+				5E781A000000000000000046 /* Kingfisher */,
+				5E781A000000000000000047 /* LRUCache */,
+				5E781A000000000000000048 /* SQLiteData */,
+				5E781A000000000000000049 /* Dependencies */,
+				5E781A00000000000000004A /* ComposableArchitecture */,
+			);
+			productName = SetriaPhone;
+			productReference = 5E781A000000000000000002 /* Setria.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -181,6 +362,7 @@
 			projectRoot = "";
 			targets = (
 				04B3CA732BA06C9C0039F76E /* VideoLib */,
+				5E781A000000000000000001 /* SetriaPhone */,
 			);
 		};
 /* End PBXProject section */
@@ -193,10 +375,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5E781A000000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		04B3CA702BA06C9C0039F76E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E781A000000000000000003 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -462,6 +658,72 @@
 			};
 			name = Release;
 		};
+		5E781A000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = KinoPohuy;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SetriaPhone/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Setria;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.setria.phone;
+				PRODUCT_NAME = Setria;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5E781A000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = KinoPohuy;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SetriaPhone/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Setria;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.setria.phone;
+				PRODUCT_NAME = Setria;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -479,6 +741,15 @@
 			buildConfigurations = (
 				04B3CA862BA06C9D0039F76E /* Debug */,
 				04B3CA872BA06C9D0039F76E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E781A000000000000000006 /* Build configuration list for PBXNativeTarget "SetriaPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E781A000000000000000007 /* Debug */,
+				5E781A000000000000000008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -675,6 +946,60 @@
 			productName = Dependencies;
 		};
 		DEEDFD73304B26490074D4F4 /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEEDFD72304B26490074D4F4 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+		5E781A000000000000000040 /* SwiftSoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04B3CA882BA06CAC0039F76E /* XCRemoteSwiftPackageReference "SwiftSoup" */;
+			productName = SwiftSoup;
+		};
+		5E781A000000000000000041 /* Algorithms */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04B25FD62BA46F9C00200341 /* XCRemoteSwiftPackageReference "swift-algorithms" */;
+			productName = Algorithms;
+		};
+		5E781A000000000000000042 /* OrderedCollections */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 043A2B702C036C7C0057721E /* XCRemoteSwiftPackageReference "swift-collections" */;
+			productName = OrderedCollections;
+		};
+		5E781A000000000000000043 /* Defaults */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB035B82C89E57A004ABFA1 /* XCRemoteSwiftPackageReference "Defaults" */;
+			productName = Defaults;
+		};
+		5E781A000000000000000044 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE3EF0372CFF04CA0022C311 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		5E781A000000000000000045 /* RecommenderCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecommenderCore;
+		};
+		5E781A000000000000000046 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE4AD63C2EAA4A7200CE7AB3 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		5E781A000000000000000047 /* LRUCache */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE7608D82EB4231600C4A23E /* XCRemoteSwiftPackageReference "LRUCache" */;
+			productName = LRUCache;
+		};
+		5E781A000000000000000048 /* SQLiteData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE99F0C630471C6C0072416C /* XCRemoteSwiftPackageReference "sqlite-data" */;
+			productName = SQLiteData;
+		};
+		5E781A000000000000000049 /* Dependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEEDFD6F304B26490074D4F4 /* XCRemoteSwiftPackageReference "swift-dependencies" */;
+			productName = Dependencies;
+		};
+		5E781A00000000000000004A /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DEEDFD72304B26490074D4F4 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
 			productName = ComposableArchitecture;

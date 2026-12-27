@@ -1,4 +1,6 @@
-import AppKit
+#if os(macOS)
+    import AppKit
+#endif
 import Foundation
 
 /// The interface's language, chosen in Settings → «Основное»; it takes effect at the next launch. What comes from the
@@ -33,6 +35,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         UserDefaults.standard.set([language.rawValue], forKey: "AppleLanguages")
     }
 
+    #if os(macOS)
     @MainActor
     static func relaunch() {
         let configuration = NSWorkspace.OpenConfiguration()
@@ -42,6 +45,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
             Task { @MainActor in NSApp.terminateClosingSheets() }
         }
     }
+    #endif
 }
 
 /// An interface text, written in Russian where it's used: `L("Осталось \(minutes) мин")`. In English it's looked up in

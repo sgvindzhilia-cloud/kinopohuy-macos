@@ -106,7 +106,18 @@ final class PlayerEngine {
 
         rate = configuration.rate
 
+        #if os(iOS)
+            // Sound with the ring switch off, and picture in picture.
+            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+            try? AVAudioSession.sharedInstance().setActive(true)
+        #endif
+
         let pipController = AVPictureInPictureController(playerLayer: playerLayer)
+
+        #if os(iOS)
+            // Leaving the app goes on in a small window (Settings → «Картинка в картинке»).
+            pipController?.canStartPictureInPictureAutomaticallyFromInline = Defaults[.automaticPictureInPicture]
+        #endif
 
         setAmbientLight(configuration.ambientLight, item: currentItem)
 
@@ -163,9 +174,11 @@ final class PlayerEngine {
 
         if let pipController {
             observe(pipController.publisher(for: \.isPictureInPictureActive)) { continuation, isActive in
-                if !isActive, let window = Windows.player.window {
-                    window.makeKeyAndOrderFront(nil)
-                }
+                #if os(macOS)
+                    if !isActive, let window = Windows.player.window {
+                        window.makeKeyAndOrderFront(nil)
+                    }
+                #endif
 
                 continuation.yield(.pictureInPictureActive(isActive))
             }
@@ -389,11 +402,13 @@ final class PlayerEngine {
     }
 
     func showCursor(_ isShowed: Bool = true) {
-        if isShowed {
-            NSCursor.unhide()
-        } else {
-            NSCursor.setHiddenUntilMouseMoves(true)
-        }
+        #if os(macOS)
+            if isShowed {
+                NSCursor.unhide()
+            } else {
+                NSCursor.setHiddenUntilMouseMoves(true)
+            }
+        #endif
     }
 
     private func observe<P: Publisher>(_ publisher: P, _ handler: @escaping (AsyncStream<PlayerEvent>.Continuation, P.Output) -> Void) where P.Failure == Never {
@@ -558,7 +573,7 @@ final class PlayerEngine {
         nowPlayingInfoCenter.nowPlayingInfo = info
     }
 
-    private nonisolated static func artwork(_ image: NSImage) -> MPMediaItemArtwork {
+    private nonisolated static func artwork(_ image: KFCrossPlatformImage) -> MPMediaItemArtwork {
         MPMediaItemArtwork(boundsSize: image.size) { _ in image }
     }
 }

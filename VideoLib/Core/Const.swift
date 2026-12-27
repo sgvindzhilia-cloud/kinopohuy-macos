@@ -25,7 +25,11 @@ class Const {
         let appName = "VideoLib"
         let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
         let appBundle = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
-        let osName = "macOS"
+        #if os(macOS)
+            let osName = "macOS"
+        #else
+            let osName = "iOS"
+        #endif
         let osVersion = ProcessInfo.processInfo.operatingSystemVersion
 
         var size = 0

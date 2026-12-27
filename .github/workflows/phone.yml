@@ -1,0 +1,55 @@
+name: Phone
+# Macs are scarce: a try that got none is followed by the next one.
+on:
+  push:
+    branches: [apple-glass]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p1:
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-26 }
+  p2:
+    needs: p1
+    if: always() && !cancelled() && needs.p1.result != 'success' && needs.p1.result != 'skipped' && needs.p1.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-26 }
+  p3:
+    needs: p2
+    if: always() && !cancelled() && needs.p2.result != 'success' && needs.p2.result != 'skipped' && needs.p2.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-26 }
+  p4:
+    needs: p3
+    if: always() && !cancelled() && needs.p3.result != 'success' && needs.p3.result != 'skipped' && needs.p3.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-26 }
+  p5:
+    needs: p4
+    if: always() && !cancelled() && needs.p4.result != 'success' && needs.p4.result != 'skipped' && needs.p4.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-26 }
+  q1:
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-15 }
+  q2:
+    needs: q1
+    if: always() && !cancelled() && needs.q1.result != 'success' && needs.q1.result != 'skipped' && needs.q1.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-15 }
+  q3:
+    needs: q2
+    if: always() && !cancelled() && needs.q2.result != 'success' && needs.q2.result != 'skipped' && needs.q2.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-15 }
+  q4:
+    needs: q3
+    if: always() && !cancelled() && needs.q3.result != 'success' && needs.q3.result != 'skipped' && needs.q3.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-15 }
+  q5:
+    needs: q4
+    if: always() && !cancelled() && needs.q4.result != 'success' && needs.q4.result != 'skipped' && needs.q4.outputs.ran != 'true'
+    uses: ./.github/workflows/phone-mac.yml
+    with: { os: macos-15 }

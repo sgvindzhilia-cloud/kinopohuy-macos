@@ -1,0 +1,48 @@
+name: Phone build
+# One try at building the iPhone app; `ran` stays empty when GitHub had no Mac free.
+on:
+  workflow_call:
+    inputs:
+      os: { type: string, required: true }
+    outputs:
+      ran: { value: "${{ jobs.phone.outputs.ran }}" }
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ${{ inputs.os }}
+    outputs:
+      ran: ${{ steps.ran.outputs.ran }}
+    timeout-minutes: 75
+    steps:
+      - id: ran
+        run: echo "ran=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - name: Pick Xcode 26 or later
+        run: |
+          app=$(ls -d /Applications/Xcode_2[67]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          app=${app:-/Applications/Xcode.app}
+          echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR=$app/Contents/Developer xcodebuild -version
+      - name: Build
+        run: DERIVED="$RUNNER_TEMP/phone" ./build-phone.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Setria-iPhone-${{ inputs.os }}
+          path: Setria.ipa
+      - name: Pictures of the app
+        continue-on-error: true
+        run: |
+          xcodebuild -project VideoLib.xcodeproj -scheme SetriaPhone -configuration Debug -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/sim" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO -skipMacroValidation -skipPackagePluginValidation \
+            build > "$RUNNER_TEMP/sim.log" 2>&1 || { grep error: "$RUNNER_TEMP/sim.log" | sort -u | head -20; exit 1; }
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS-26' in r or 'iOS-27' in r for x in d[r] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
+          xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Setria.app"
+          shot() { xcrun simctl io "$id" screenshot "$RUNNER_TEMP/$1.png" >/dev/null 2>&1; sips -Z 1300 -s format jpeg -s formatOptions 75 "$RUNNER_TEMP/$1.png" --out "$RUNNER_TEMP/$1.jpg" >/dev/null; echo "@@BEGIN$1"; base64 -i "$RUNNER_TEMP/$1.jpg" -b 2000; echo "@@END$1"; }
+          xcrun simctl launch "$id" com.setria.phone; sleep 12; shot welcome
+          for page in home catalog mine search film settings player; do
+            xcrun simctl terminate "$id" com.setria.phone || true
+            SIMCTL_CHILD_SETRIA_DEMO=$page xcrun simctl launch "$id" com.setria.phone -mirror '"\"https://example.com/\""'
+            sleep 9; shot $page
+          done

@@ -24,6 +24,8 @@ extension Defaults.Keys {
     static let siteAppVersion = Key<String>("site_app_version", default: Const.siteAppVersion)
     /// Soft snow over the main window's pages (Settings → «Основное»).
     static let snowfall = Key<Bool>("snowfall", default: true)
+    /// iPhone: leaving the app while a film plays goes on in a small window.
+    static let automaticPictureInPicture = Key<Bool>("automatic_picture_in_picture", default: true)
     static let isUserPremium = Key<Int?>("is_user_premium", default: nil)
     static let isLoggedIn = Key<Bool>("is_logged_in", default: false)
     static let allowedComments = Key<Bool>("allowed_comments", default: false)
