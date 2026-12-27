@@ -76,7 +76,7 @@ struct HomeScreen: View {
         .ignoresSafeArea(edges: .top)
         .onScrollGeometryChange(for: Double.self) { geometry in
             // In steps, so the page isn't redrawn at every point.
-            (min(1, max(0, geometry.contentOffset.y / 80)) * 20).rounded() / 20
+            (min(1, max(0, (geometry.contentOffset.y + geometry.contentInsets.top) / 80)) * 20).rounded() / 20
         } action: { _, value in
             scrolled = value
         }
