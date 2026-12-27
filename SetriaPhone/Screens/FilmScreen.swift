@@ -21,6 +21,22 @@ struct FilmScreen: View {
     private var details: MovieDetailed? { store.details.data }
 
     var body: some View {
+        page
+            .fullScreenCover(item: $playing, onDismiss: refreshPositions) { PlayerScreen(data: $0) }
+            .sheet(item: $store.scope(state: \.destination?.bookmarks, action: \.destination.bookmarks)) { FoldersView(store: $0) }
+            .sheet(item: $store.scope(state: \.destination?.createBookmark, action: \.destination.createBookmark)) { NewFolderView(store: $0) }
+            .sheet(isPresented: Binding { store.trailerStream != nil } set: { if !$0 { store.trailerStream = nil } }) {
+                if let url = store.trailerStream { TrailerView(url: url) }
+            }
+            .alert($store.scope(state: \.alert, action: \.alert))
+            .alert(L("Нужен премиум на сайте"), isPresented: $isPremiumOnly) {
+                Button(L("Понятно"), role: .cancel) {}
+            } message: {
+                Text(verbatim: L("Эта озвучка или качество открыты только с премиумом. Выберите другую."))
+            }
+    }
+
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(spacing: 0) {
@@ -62,18 +78,6 @@ struct FilmScreen: View {
             refreshPositions()
         }
         .onChange(of: readiness, initial: true) { startIfReady() }
-        .fullScreenCover(item: $playing, onDismiss: refreshPositions) { PlayerScreen(data: $0) }
-        .sheet(item: $store.scope(state: \.destination?.bookmarks, action: \.destination.bookmarks)) { FoldersView(store: $0) }
-        .sheet(item: $store.scope(state: \.destination?.createBookmark, action: \.destination.createBookmark)) { NewFolderView(store: $0) }
-        .sheet(isPresented: Binding { store.trailerStream != nil } set: { if !$0 { store.trailerStream = nil } }) {
-            if let url = store.trailerStream { TrailerView(url: url) }
-        }
-        .alert($store.scope(state: \.alert, action: \.alert))
-        .alert(L("Нужен премиум на сайте"), isPresented: $isPremiumOnly) {
-            Button(L("Понятно"), role: .cancel) {}
-        } message: {
-            Text(verbatim: L("Эта озвучка или качество открыты только с премиумом. Выберите другую."))
-        }
     }
 
     // MARK: - Heading

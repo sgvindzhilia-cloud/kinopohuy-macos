@@ -22,12 +22,6 @@ extension Image {
     }
 }
 
-extension ImageResource {
-    static func hi(_ name: String) -> ImageResource {
-        ImageResource(name: "hi.\(name)", bundle: .main)
-    }
-}
-
 extension View {
     /// A tab's or page's ground, darkening towards the bottom so the tab bar's glass reads over posters.
     func kpPage(fade: Bool = true) -> some View {

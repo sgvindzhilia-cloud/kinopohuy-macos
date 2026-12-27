@@ -13,6 +13,31 @@ struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        sheets
+            .alert($store.scope(state: \.alert, action: \.alert))
+            .alert(L("Нужен премиум на сайте"), isPresented: $store.isPremiumPresented) {
+                Button(L("Понятно"), role: .cancel) {}
+            } message: {
+                Text(verbatim: L("Эта озвучка или качество открыты только с премиумом. Выберите другую."))
+            }
+            .confirmationDialog(L("Выйти из аккаунта?"), isPresented: $store.isSignOutPresented, titleVisibility: .visible) {
+                Button(L("Выйти"), role: .destructive) { store.send(.signOutConfirmed) }
+            }
+    }
+
+    private var sheets: some View {
+        live
+            .sheet(item: $store.scope(state: \.signIn, action: \.signIn)) { SignInView(store: $0) }
+            .sheet(item: $store.scope(state: \.pickForMe, action: \.pickForMe)) { PickView(store: $0) }
+            .sheet(item: $store.scope(state: \.home.seriesUpdates, action: \.home.seriesUpdates)) { UpdatesView(store: $0) }
+            .fullScreenCover(isPresented: .constant(!SiteAddress.isConfigured(mirror))) { WelcomeView() }
+    }
+
+    private var history: KPWatchHistory {
+        KPWatchHistory(byId: Dictionary(watchHistory.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last }))
+    }
+
+    private var live: some View {
         tabs
             .overlay {
                 if snowfall, !reduceMotion {
@@ -23,26 +48,13 @@ struct RootView: View {
                 }
             }
             .environment(\.push, PushAction { [store] in store.send(.push($0)) })
-            .environment(\.kpWatchHistory, KPWatchHistory(byId: Dictionary(watchHistory.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })))
+            .environment(\.kpWatchHistory, history)
             .task { store.send(.appLaunched) }
             #if DEBUG
             .fullScreenCover(item: .constant(PhoneDemo.player)) { PlayerScreen(data: $0) }
             #endif
             .onChange(of: isLoggedIn) { store.send(.loggedInChanged(isLoggedIn)) }
             .onChange(of: mirror) { store.send(.siteAddressChanged) }
-            .sheet(item: $store.scope(state: \.signIn, action: \.signIn)) { SignInView(store: $0) }
-            .sheet(item: $store.scope(state: \.pickForMe, action: \.pickForMe)) { PickView(store: $0) }
-            .sheet(item: $store.scope(state: \.home.seriesUpdates, action: \.home.seriesUpdates)) { UpdatesView(store: $0) }
-            .fullScreenCover(isPresented: .constant(!SiteAddress.isConfigured(mirror))) { WelcomeView() }
-            .alert($store.scope(state: \.alert, action: \.alert))
-            .alert(L("Нужен премиум на сайте"), isPresented: $store.isPremiumPresented) {
-                Button(L("Понятно"), role: .cancel) {}
-            } message: {
-                Text(verbatim: L("Эта озвучка или качество открыты только с премиумом. Выберите другую."))
-            }
-            .confirmationDialog(L("Выйти из аккаунта?"), isPresented: $store.isSignOutPresented, titleVisibility: .visible) {
-                Button(L("Выйти"), role: .destructive) { store.send(.signOutConfirmed) }
-            }
     }
 
     /// The system's own glass tab bar, the search in a circle of its own.

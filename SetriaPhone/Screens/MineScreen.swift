@@ -132,14 +132,7 @@ struct BookmarksScreen: View {
                         EmptyNote(text: L("Папок пока нет — создайте первую"), icon: "bookmark")
                     } else {
                         ChipRow {
-                            ForEach(folders) { folder in
-                                Chip(title: "\(folder.name)  \(folder.count)", selected: folder.bookmarkId == store.selectedBookmark) {
-                                    store.selectedBookmark = folder.bookmarkId
-                                }
-                                .contextMenu {
-                                    Button(L("Удалить папку"), image: .hi("trash"), role: .destructive) { store.send(.deleteBookmark(folder)) }
-                                }
-                            }
+                            ForEach(folders) { chip($0) }
                         }
                         titles
                     }
@@ -165,6 +158,17 @@ struct BookmarksScreen: View {
         }
         .sheet(item: $store.scope(state: \.destination?.createBookmark, action: \.destination.createBookmark)) { NewFolderView(store: $0) }
         .alert($store.scope(state: \.alert, action: \.alert))
+    }
+
+    private func chip(_ folder: Bookmark) -> some View {
+        let title: String = "\(folder.name)  \(folder.count)"
+        let selected: Bool = folder.bookmarkId == store.selectedBookmark
+        return Chip(title: title, selected: selected) {
+            store.selectedBookmark = folder.bookmarkId
+        }
+        .contextMenu {
+            Button(L("Удалить папку"), image: .hi("trash"), role: .destructive) { store.send(.deleteBookmark(folder)) }
+        }
     }
 
     @ViewBuilder
@@ -236,7 +240,7 @@ struct UpdatesView: View {
                         List {
                             ForEach(groups) { group in
                                 Section(group.date) {
-                                    ForEach(group.releasedEpisodes.filter(\.tracked) + group.releasedEpisodes.filter { !$0.tracked }) { row($0) }
+                                    ForEach(Self.sorted(group)) { row($0) }
                                 }
                             }
                             .listRowBackground(KP.surface)
@@ -262,6 +266,20 @@ struct UpdatesView: View {
         .onAppear { store.send(.reload) }
     }
 
+    /// «5 сезон · 8 серия».
+    private static func place(_ item: SeriesUpdateItem) -> String {
+        let season: String = item.season.trimmingCharacters(in: CharacterSet(charactersIn: "() "))
+        let parts: [String] = [season, item.releasedEpisode]
+        return parts.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// The followed series first.
+    private static func sorted(_ group: SeriesUpdateGroup) -> [SeriesUpdateItem] {
+        let followed: [SeriesUpdateItem] = group.releasedEpisodes.filter { $0.tracked }
+        let others: [SeriesUpdateItem] = group.releasedEpisodes.filter { !$0.tracked }
+        return followed + others
+    }
+
     private func row(_ item: SeriesUpdateItem) -> some View {
         Button {
             store.send(.movieTapped(MovieSimple(movieId: item.seriesId, name: item.seriesName)))
@@ -269,7 +287,7 @@ struct UpdatesView: View {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: item.seriesName).fontWeight(item.tracked ? .semibold : .regular)
-                    Text(verbatim: [item.season.trimmingCharacters(in: CharacterSet(charactersIn: "() ")), item.releasedEpisode].filter { !$0.isEmpty }.joined(separator: " · "))
+                    Text(verbatim: Self.place(item))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
-struct Comment: Identifiable, Hashable {
+// A plain value; said outright, since on iOS the compiler doesn't work it out for its attributed text.
+struct Comment: Identifiable, Hashable, @unchecked Sendable {
     let commentId: String
     let date: String
     let author: String

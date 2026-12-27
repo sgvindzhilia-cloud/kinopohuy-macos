@@ -164,7 +164,7 @@ struct ListScreen: View {
                 ForEach(Genres.allCases) { Text(verbatim: CatalogScreen.title($0)).tag($0) }
             }
         }
-        if store.isCategory(.newest) {
+        if store.state.isCategory(.newest) {
             Picker(L("Порядок"), selection: $store.newFilter) {
                 ForEach(NewFilters.allCases, id: \.self) { Text($0.rawValue).tag($0) }
             }

@@ -11,7 +11,7 @@ xcodebuild -project VideoLib.xcodeproj -scheme SetriaPhone -configuration Releas
   -destination "generic/platform=iOS" -derivedDataPath "$DERIVED" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
   -skipMacroValidation -skipPackagePluginValidation build > "$DERIVED.log" 2>&1 \
-  || { grep -E "error:" "$DERIVED.log" | sort -u | head -60; tail -5 "$DERIVED.log"; exit 1; }
+  || { echo "===== ERRORS ====="; grep -E "^(/|error:|ld:|xcodebuild: error).*" "$DERIVED.log" | grep -E "error|ld:" | grep -v "SwiftCompile" | sed "s|$PWD/||" | cut -c1-260 | sort -u | head -80; exit 1; }
 
 rm -rf "$DERIVED/pack" Setria.ipa
 mkdir -p "$DERIVED/pack/Payload"
