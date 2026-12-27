@@ -11,8 +11,8 @@ struct BottomBar: View {
 
     static let height: CGFloat = 62
     static let fieldHeight: CGFloat = 52
-    /// A section's place in the bar: just wider than «Главная», so the bar is as wide as it needs, not as the screen.
-    private static let itemWidth: CGFloat = 74
+    /// A section's place in the bar: a little air around «Главная», so the bar is as wide as it needs, not as the screen.
+    private static let itemWidth: CGFloat = 80
     private static var width: CGFloat { itemWidth * CGFloat(sections.count) + 8 }
     private static let sections: [PhoneFeature.Tab] = [.home, .catalog, .mine, .search]
 
