@@ -22,15 +22,19 @@ struct Picto: View {
     }
 }
 
-/// The picture in a round glass button of the top bar.
+/// The face of a round button of the top bar, its glass included: the same circle in a button, a menu and a link.
 struct BarIcon: View {
     let name: String
+
+    static let size: CGFloat = 44
 
     var body: some View {
         Picto(name: name, size: 23)
             .foregroundStyle(.white)
-            .frame(width: 44, height: 44)
+            .frame(width: Self.size, height: Self.size)
             .contentShape(Circle())
+            .glassEffect(.regular.interactive(), in: .circle)
+            .fixedSize()
     }
 }
 
@@ -49,7 +53,6 @@ struct BarButton: View {
     var body: some View {
         Button(action: action) { BarIcon(name: icon) }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
             .accessibilityLabel(title)
     }
 }
@@ -69,7 +72,26 @@ struct BarMenu<Content: View>: View {
     var body: some View {
         Menu { content } label: { BarIcon(name: icon) }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
             .accessibilityLabel(title)
+    }
+}
+
+extension View {
+    /// A section's first page: its name large, its button at the right, always in the same place and size.
+    func kpHeader(_ title: String, @ViewBuilder button: () -> some View) -> some View {
+        let trailing = button()
+        return safeAreaBar(edge: .top, spacing: 0) {
+            HStack(spacing: 12) {
+                Text(verbatim: title)
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                trailing
+            }
+            .padding(.horizontal, KP.gutter)
+            .frame(height: 56)
+        }
+        .toolbarVisibility(.hidden, for: .navigationBar)
     }
 }

@@ -28,6 +28,7 @@ struct SetriaPhoneApp: App {
         ImageCache.default.memoryStorage.config.totalCostLimit = 150 * 1024 * 1024
 
         _ = CookiesManager.shared // follows signing in and out
+        _ = PhoneDownloads.shared // takes up what was being downloaded
     }
 
     var body: some Scene {
@@ -44,6 +45,10 @@ final class PhoneAppDelegate: NSObject, UIApplicationDelegate {
 
     func application(_: UIApplication, supportedInterfaceOrientationsFor _: UIWindow?) -> UIInterfaceOrientationMask {
         Self.orientations
+    }
+
+    func application(_: UIApplication, handleEventsForBackgroundURLSession _: String, completionHandler: @escaping () -> Void) {
+        PhoneDownloads.shared.backgroundDone = completionHandler
     }
 
     /// Turns the screen to `orientations` and keeps it there.

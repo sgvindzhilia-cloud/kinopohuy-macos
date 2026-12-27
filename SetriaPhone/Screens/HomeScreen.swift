@@ -79,26 +79,21 @@ struct HomeScreen: View {
             }
         }
         .kpPage()
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                HStack(spacing: 7) {
-                    Image(.appLogo)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 20)
-                    Text(verbatim: "Setria").font(.system(size: 19, weight: .bold))
-                }
-                .foregroundStyle(.white)
-                .fixedSize()
-            }
-            .sharedBackgroundVisibility(.hidden)
-
-            ToolbarItem(placement: .topBarTrailing) {
+        .overlay(alignment: .top) {
+            HStack(spacing: 7) {
+                Image(.appLogo)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 20)
+                Text(verbatim: "Setria").font(.system(size: 19, weight: .bold))
+                Spacer(minLength: 0)
                 BarButton("bell", L("Новые серии")) { store.send(.seriesUpdatesTapped) }
             }
-            .sharedBackgroundVisibility(.hidden)
+            .foregroundStyle(.white)
+            .padding(.horizontal, KP.gutter)
+            .frame(height: 56)
         }
-        .toolbarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .navigationBar)
         .onAppear { store.send(.onAppear) }
         .alert($store.scope(state: \.alert, action: \.alert))
     }

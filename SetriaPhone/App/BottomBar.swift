@@ -1,50 +1,43 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The bar at the foot of the tabs: the three sections together in one glass capsule, the search apart in an
-/// oval. In the search the capsule folds into an oval with the section you came from, and the other opens into the field.
-/// Our own, since the system's bar changed its shape from iOS 26 to 27.
+/// The bar at the foot of the tabs: the three sections and the search together in one glass capsule. In the search its
+/// field stands over the bar, and alone over the keyboard while you type. Our own, since the system's bar changed its
+/// shape from iOS 26 to 27.
 struct BottomBar: View {
     @Bindable var store: StoreOf<PhoneFeature>
 
     @FocusState private var isTyping: Bool
-    @Namespace private var glass
-    /// The section to go back to from the search.
-    @State private var section = PhoneFeature.Tab.home
 
     static let height: CGFloat = 62
-    private static let sections: [PhoneFeature.Tab] = [.home, .catalog, .mine]
+    static let fieldHeight: CGFloat = 52
+    private static let sections: [PhoneFeature.Tab] = [.home, .catalog, .mine, .search]
+
+    /// On the search's own page, not on what was opened from it.
+    private var hasField: Bool { store.tab == .search && store.searchPath.isEmpty }
 
     var body: some View {
-        GlassEffectContainer(spacing: 4) {
-            HStack(spacing: 10) {
-                if store.tab == .search {
-                    oval(section)
-                        .glassEffectID("sections", in: glass)
-                    field
-                        .glassEffectID("search", in: glass)
-                } else {
-                    HStack(spacing: 0) {
-                        ForEach(Self.sections, id: \.self) { item($0) }
-                    }
-                    .padding(4)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: Self.height)
-                    .glassEffect(.regular.interactive(), in: .capsule)
-                    .glassEffectID("sections", in: glass)
-
-                    oval(.search)
-                        .glassEffectID("search", in: glass)
+        VStack(spacing: 10) {
+            if hasField {
+                field.transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
+            if !isTyping {
+                HStack(spacing: 0) {
+                    ForEach(Self.sections, id: \.self) { item($0) }
                 }
+                .padding(4)
+                .frame(height: Self.height)
+                .glassEffect(.regular.interactive(), in: .capsule)
+                .transition(.opacity)
             }
         }
         .padding(.horizontal, 16)
         // Close to the screen's edge, as the system's; clear of the keyboard while typing.
         .padding(.bottom, isTyping ? 8 : -12)
-        .onChange(of: store.tab, initial: true) { _, tab in
-            if tab == .search { return }
-            section = tab
-            isTyping = false
+        .animation(.smooth(duration: 0.3), value: hasField)
+        .animation(.smooth(duration: 0.25), value: isTyping)
+        .onChange(of: hasField) { _, shown in
+            if !shown { isTyping = false }
         }
     }
 
@@ -65,25 +58,6 @@ struct BottomBar: View {
         .buttonStyle(.plain)
         .accessibilityLabel(Self.title(tab))
         .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    /// A section on its own: an oval with its icon and name, like those in the capsule.
-    private func oval(_ tab: PhoneFeature.Tab) -> some View {
-        Button { open(tab) } label: {
-            VStack(spacing: 3) {
-                Picto(name: Self.icon(tab), size: 23)
-                Text(verbatim: Self.title(tab))
-                    .font(.system(size: 10, weight: .semibold))
-                    .lineLimit(1)
-                    .fixedSize()
-            }
-            .foregroundStyle(.white)
-            .frame(width: 84, height: Self.height)
-            .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .capsule)
-        .accessibilityLabel(Self.title(tab))
     }
 
     /// Through the search's own action, so it searches as you type.
@@ -116,7 +90,7 @@ struct BottomBar: View {
         .padding(.leading, 20)
         .padding(.trailing, 10)
         .frame(maxWidth: .infinity)
-        .frame(height: Self.height)
+        .frame(height: Self.fieldHeight)
         .contentShape(Capsule())
         .onTapGesture { isTyping = true }
         .glassEffect(.regular.interactive(), in: .capsule)

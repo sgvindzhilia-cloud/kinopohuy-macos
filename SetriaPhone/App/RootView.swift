@@ -116,6 +116,7 @@ private struct PageView: View {
         case let .bookmarks(store): BookmarksScreen(store: store)
         case let .watchingLater(store): WatchingLaterScreen(store: store)
         case .settings: SettingsScreen()
+        case .downloads: DownloadsScreen()
         }
     }
 }

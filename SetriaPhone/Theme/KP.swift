@@ -24,9 +24,9 @@ extension Image {
 
 extension View {
     /// A tab's or page's ground, darkening towards the bottom so the tab bar's glass reads over posters.
-    func kpPage(fade: Bool = true) -> some View {
+    func kpPage(fade: Bool = true, bar: CGFloat = BottomBar.height) -> some View {
         // The last rows come to rest above the bar.
-        safeAreaPadding(.bottom, fade ? BottomBar.height - 4 : 0)
+        safeAreaPadding(.bottom, fade ? bar - 4 : 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(KP.bg.ignoresSafeArea())
             .overlay(alignment: .bottom) {
@@ -39,7 +39,7 @@ extension View {
                         ],
                         startPoint: .top, endPoint: .bottom
                     )
-                    .frame(height: 190)
+                    .frame(height: bar + 128)
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
                 }

@@ -71,7 +71,6 @@ struct FilmScreen: View {
                     BarIcon(name: "square.and.arrow.up")
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
                 .accessibilityLabel(L("Поделиться"))
             }
             .sharedBackgroundVisibility(.hidden)
@@ -243,6 +242,8 @@ struct FilmScreen: View {
             }
             .glassEffect(.regular.interactive(), in: .capsule)
 
+            if details.available, store.selection != nil { downloadButton(details) }
+
             if isLoggedIn {
                 tool(saved ? "bookmark.fill" : "bookmark", L("Закладки")) { store.send(.bookmarksTapped) }
                     .frame(width: 50)
@@ -253,6 +254,71 @@ struct FilmScreen: View {
                 .glassEffect(.regular.interactive(), in: .circle)
         }
         .frame(height: 50)
+    }
+
+    // MARK: - Downloading
+
+    private var downloadId: String {
+        PhoneDownloads.id(store.movieId, store.selection?.selectedSeason, store.selection?.selectedEpisode)
+    }
+
+    /// In its own circle: what to download, how far it is, or the file that's already here.
+    private func downloadButton(_ details: MovieDetailed) -> some View {
+        let item = PhoneDownloads.shared.item(downloadId)
+        return Menu {
+            downloadMenu(item)
+        } label: {
+            DownloadFace(item: item)
+                .frame(width: 50, height: 50)
+                .contentShape(Circle())
+                .glassEffect(.regular.interactive(), in: .circle)
+                .fixedSize()
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("Скачать"))
+    }
+
+    @ViewBuilder
+    private func downloadMenu(_ item: PhoneDownloads.Item?) -> some View {
+        if let item {
+            switch item.phase {
+            case .done:
+                Button(L("Смотреть без интернета"), image: .hi("play.fill")) { OfflinePlayer.play(item) }
+                Button(L("Удалить с айфона"), image: .hi("trash"), role: .destructive) { PhoneDownloads.shared.remove(item.id) }
+            case .failed:
+                Button(L("Скачать ещё раз"), image: .hi("arrow.counterclockwise")) { PhoneDownloads.shared.retry(item.id) }
+                Button(L("Отменить"), image: .hi("xmark"), role: .destructive) { PhoneDownloads.shared.remove(item.id) }
+            case .queued, .downloading:
+                Button(L("Отменить загрузку"), image: .hi("xmark"), role: .destructive) { PhoneDownloads.shared.remove(item.id) }
+            }
+        } else {
+            qualities(store.selection?.selectedEpisode.map(Self.episodeName) ?? L("Качество")) { download($0) }
+        }
+        if store.selection?.selectedEpisode != nil {
+            Menu(L("Весь сезон")) {
+                qualities(L("Качество")) { download($0, season: true) }
+            }
+        }
+    }
+
+    private func qualities(_ title: String, action: @escaping (String) -> Void) -> some View {
+        let list: [String] = store.selection?.movie?.getAvailableQualities().reversed() ?? []
+        return Section(title) {
+            ForEach(list, id: \.self) { quality in
+                Button(quality) { action(quality) }
+            }
+        }
+    }
+
+    /// The voice-over chosen on the page; `season`: every episode of the season on screen.
+    private func download(_ quality: String, episode: MovieEpisode? = nil, season: Bool = false) {
+        guard let selection = store.selection, let details = selection.details, let acting = selection.selectedActing else { return }
+        let data = DownloadData(details: details, acting: acting, season: selection.selectedSeason, episode: episode ?? selection.selectedEpisode, quality: quality)
+        if season {
+            PhoneDownloads.shared.addSeason(data)
+        } else {
+            PhoneDownloads.shared.add(data)
+        }
     }
 
     private func tool(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
@@ -437,6 +503,11 @@ struct FilmScreen: View {
                                         watched: selection.isWatched(season, episode),
                                         progress: selection.progress(season, episode)
                                     ) { playEpisode(episode) }
+                                        .contextMenu {
+                                            if let quality = selection.selectedQuality {
+                                                Button(L("Скачать серию"), image: .hi("arrow.down.circle")) { download(quality, episode: episode) }
+                                            }
+                                        }
                                         .id(episode.id)
                                 }
                             }

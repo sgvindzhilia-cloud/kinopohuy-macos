@@ -18,11 +18,12 @@ struct PhoneFeature {
         case bookmarks(BookmarksFeature)
         case watchingLater(WatchingLaterFeature)
         case settings(PhoneSettingsFeature)
+        case downloads(PhoneDownloadsFeature)
     }
 
     /// A page of «Моё».
     enum MinePage {
-        case bookmarks, watchingLater, settings
+        case bookmarks, watchingLater, settings, downloads
     }
 
     @ObservableState
@@ -212,6 +213,7 @@ struct PhoneFeature {
                 case .bookmarks: push(.bookmarks(BookmarksFeature.State()), &state)
                 case .watchingLater: push(.watchingLater(WatchingLaterFeature.State()), &state)
                 case .settings: push(.settings(PhoneSettingsFeature.State()), &state)
+                case .downloads: push(.downloads(PhoneDownloadsFeature.State()), &state)
                 }
                 return .none
 
@@ -285,6 +287,19 @@ extension PhoneFeature.Path.Action {
 /// The settings page keeps nothing of its own: every switch is saved as it's turned.
 @Reducer
 struct PhoneSettingsFeature {
+    @ObservableState
+    struct State: Equatable {}
+
+    enum Action {}
+
+    var body: some ReducerOf<Self> {
+        EmptyReducer()
+    }
+}
+
+/// «Загрузки» are kept by PhoneDownloads.
+@Reducer
+struct PhoneDownloadsFeature {
     @ObservableState
     struct State: Equatable {}
 

@@ -34,6 +34,7 @@ struct MineScreen: View {
                 }
 
                 RowGroup {
+                    NavigationRow(title: L("Загрузки"), icon: "arrow.down.circle", detail: PhoneDownloads.shared.items.isEmpty ? nil : "\(PhoneDownloads.shared.items.count)") { store.send(.openMine(.downloads)) }
                     NavigationRow(title: L("Выбери за меня"), icon: "die.face.5") { store.send(.pickForMeTapped) }
                 }
 
@@ -58,15 +59,10 @@ struct MineScreen: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { if isLoggedIn { watching.send(.reload) } }
-        .kpPage()
-        .navigationTitle(L("Моё"))
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                BarButton("gearshape", L("Настройки")) { store.send(.openMine(.settings)) }
-            }
-            .sharedBackgroundVisibility(.hidden)
+        .kpHeader(L("Моё")) {
+            BarButton("gearshape", L("Настройки")) { store.send(.openMine(.settings)) }
         }
+        .kpPage()
         .onAppear { if isLoggedIn { watching.send(.onAppear) } }
     }
 }

@@ -52,19 +52,14 @@ struct CatalogScreen: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { store.send(.reload) }
-        .kpPage()
-        .navigationTitle(L("Каталог"))
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                BarMenu("line.3.horizontal.decrease", L("Списки")) {
-                    ForEach(Categories.allCases, id: \.self) { category in
-                        Button(category.localized) { push(.category(category)) }
-                    }
+        .kpHeader(L("Каталог")) {
+            BarMenu("line.3.horizontal.decrease", L("Списки")) {
+                ForEach(Categories.allCases, id: \.self) { category in
+                    Button(category.localized) { push(.category(category)) }
                 }
             }
-            .sharedBackgroundVisibility(.hidden)
         }
+        .kpPage()
         .onAppear { store.send(.onAppear) }
     }
 
@@ -213,19 +208,14 @@ struct SearchScreen: View {
             .padding(.vertical, 12)
         }
         .scrollDismissesKeyboard(.immediately)
-        .kpPage()
-        .navigationTitle(L("Поиск"))
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                BarMenu("line.3.horizontal.decrease", L("Фильтры")) {
-                    Picker(L("Фильтры"), selection: $kind) {
-                        ForEach(SearchKind.allCases, id: \.self) { Text(verbatim: $0.title).tag($0) }
-                    }
+        .kpHeader(L("Поиск")) {
+            BarMenu("line.3.horizontal.decrease", L("Фильтры")) {
+                Picker(L("Фильтры"), selection: $kind) {
+                    ForEach(SearchKind.allCases, id: \.self) { Text(verbatim: $0.title).tag($0) }
                 }
             }
-            .sharedBackgroundVisibility(.hidden)
         }
+        .kpPage(bar: BottomBar.height + 10 + BottomBar.fieldHeight)
         .onAppear { store.send(.onAppear) }
     }
 

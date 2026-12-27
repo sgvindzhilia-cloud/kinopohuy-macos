@@ -7,6 +7,7 @@ struct SettingsScreen: View {
     @Default(.isLoggedIn) private var isLoggedIn
     @Default(.snowfall) private var snowfall
     @Default(.defaultQuality) private var quality
+    @Default(.downloadsOnWiFi) private var onWiFi
     @Default(.automaticPictureInPicture) private var pictureInPicture
 
     @State private var language = AppLanguage.chosen
@@ -50,6 +51,11 @@ struct SettingsScreen: View {
                 Text(verbatim: L("Плеер"))
             } footer: {
                 Text(verbatim: L("Картинка в картинке включается, когда выходите из приложения во время фильма."))
+            }
+            .listRowBackground(KP.surface)
+
+            Section(L("Загрузки")) {
+                Toggle(L("Качать только по Wi-Fi"), isOn: $onWiFi)
             }
             .listRowBackground(KP.surface)
 
