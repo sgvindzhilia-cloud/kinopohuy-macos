@@ -11,6 +11,9 @@ struct BottomBar: View {
 
     static let height: CGFloat = 62
     static let fieldHeight: CGFloat = 52
+    /// A section's place in the bar: just wider than «Главная», so the bar is as wide as it needs, not as the screen.
+    private static let itemWidth: CGFloat = 74
+    private static var width: CGFloat { itemWidth * CGFloat(sections.count) + 8 }
     private static let sections: [PhoneFeature.Tab] = [.home, .catalog, .mine, .search]
 
     /// On the search's own page, not on what was opened from it.
@@ -19,7 +22,10 @@ struct BottomBar: View {
     var body: some View {
         VStack(spacing: 10) {
             if hasField {
-                field.transition(.opacity.combined(with: .move(edge: .bottom)))
+                field
+                    // As wide as the bar under it; the whole width to type in.
+                    .frame(maxWidth: isTyping ? .infinity : Self.width)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
             if !isTyping {
                 HStack(spacing: 0) {
@@ -49,7 +55,8 @@ struct BottomBar: View {
                 Text(verbatim: Self.title(tab)).font(.system(size: 10, weight: .semibold))
             }
             .foregroundStyle(selected ? Color.blue : Color.white)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(width: Self.itemWidth)
+            .frame(maxHeight: .infinity)
             .background {
                 if selected { Capsule().fill(Color.white.opacity(0.13)) }
             }

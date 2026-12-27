@@ -201,7 +201,8 @@ struct HomeScreen: View {
     }
 }
 
-/// Behind the logo and the bell: a soft shade over the film, and as the page moves up, the blur of the system's bars.
+/// Behind the logo and the bell: nothing while the film is at the top, and as the page moves up under them, a soft
+/// blur, as under the system's own bars.
 private struct TopGround: View {
     let strength: Double
 
@@ -210,7 +211,8 @@ private struct TopGround: View {
             Rectangle()
                 .fill(.ultraThinMaterial)
                 .opacity(strength)
-            LinearGradient(colors: [KP.bg.opacity(0.55 + 0.35 * strength), KP.bg.opacity(0.35 + 0.35 * strength)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [KP.bg.opacity(0.7), KP.bg.opacity(0.4)], startPoint: .top, endPoint: .bottom)
+                .opacity(strength)
         }
         // Melts away downwards, without an edge.
         .mask {
@@ -252,7 +254,7 @@ struct HeroPicture: View {
             .overlay {
                 LinearGradient(
                     stops: [
-                        .init(color: KP.bg.opacity(0.45), location: 0),
+                        .init(color: KP.bg.opacity(0.28), location: 0), // the clock stays readable
                         .init(color: KP.bg.opacity(0), location: 0.22),
                         .init(color: KP.bg.opacity(0), location: 0.42),
                         .init(color: KP.bg.opacity(0.78), location: 0.74),
