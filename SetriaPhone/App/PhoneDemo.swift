@@ -35,14 +35,15 @@
             return state
         }
 
-        static var player: PlayerData? {
+        /// One and the same each time it's asked for: a new one would open the player again.
+        static let player: PlayerData? = {
             guard page == "player" else { return nil }
             let video = MovieVideo(
                 videos: [.init(quality: "1080p", urls: [URL(string: "https://10.255.255.1/film.mp4")!], needAccount: false, needPremium: false)],
                 subtitles: [], needPremium: false, thumbnails: nil
             )
             return PlayerData(details: film, selectedActing: actings[0], seasons: nil, selectedSeason: nil, selectedEpisode: nil, selectedQuality: "1080p", movie: video)
-        }
+        }()
 
         private static let movies: [MovieSimple] = [
             ("Северный склон", "2026, Норвегия, Драмы"), ("Маяк", "2024, Норвегия, Триллеры"), ("Орбита", "2026, Япония, Фантастика"),

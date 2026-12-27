@@ -94,8 +94,8 @@ private struct PageView: View {
 }
 
 /// Opens a page in the tab on screen.
-struct PushAction {
-    var action: @MainActor (Destinations) -> Void = { _ in }
+struct PushAction: Sendable {
+    var action: @MainActor @Sendable (Destinations) -> Void = { _ in }
 
     @MainActor
     func callAsFunction(_ route: Destinations) { action(route) }
