@@ -1,8 +1,6 @@
 name: Phone
 # Macs are scarce: a try that got none is followed by the next one.
 on:
-  push:
-    branches: [apple-glass]
   workflow_dispatch:
 permissions:
   contents: read
